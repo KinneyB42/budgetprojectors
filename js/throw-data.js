@@ -112,6 +112,7 @@ window.THROW_DATA = [
   {b: "Anker Nebula", m: "P1", t: [1.2, 1.2], lm: 650},
   {b: "Anker Nebula", m: "P1i", t: [1.25, 1.25], lm: 380},
   {b: "Anker Nebula", m: "X1", t: [0.9, 1.5], lm: 3500},
+  {b: "Anker Nebula", m: "X1S", t: [0.9, 1.5], lm: 6000},
   {b: "ASUS", m: "ZenBeam L2", t: [1.2, 1.2], lm: 400},
   {b: "AWOL Vision", m: "Aetherion Pro", t: [0.2, 0.2], lm: 2600},
   {b: "AWOL Vision", m: "Aetherion Max", t: [0.2, 0.2], lm: 3300},
