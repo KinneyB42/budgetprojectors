@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ADL Image Analyzer | Budget Projectors</title>
+  <meta name="description" content="Free ADL image analyzer: drop in a screenshot or movie frame to get its average display luminance, a luminance histogram, and its place on the standard ADL ladder, plus a test pattern generator for measuring projector contrast at a known ADL. Runs entirely in your browser.">
+  <link rel="stylesheet" href="css/style.css?v=20261209a">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="index.html">Budget Projectors</a>
+    <div><button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button></div>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="buying-guides.html">Buying Guides</a>
+      <a href="reviews.html">Reviews</a>
+      <a href="current-deals.html">Current Deals</a>
+      <a href="classifieds.html">Classifieds</a>
+      <a href="recommended-setups.html">Recommended Setups</a>
+      <a href="calculators.html">Calculator</a>
+      <a href="book-a-consultation.html">Book a Consultation</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="section">
+  <div class="wrap">
+    <p class="label">Tools</p>
+    <h1>ADL Image Analyzer</h1>
+    <p class="lede">Drop in a screenshot or a movie frame and get its ADL: the average brightness of the picture, and the number reviewers are really talking about when they argue about contrast in dark scenes. There is also a test pattern generator below, for measuring a projector's contrast at a known ADL.</p>
+
+    <div class="prose" style="margin-top: 40px;">
+      <h2>What ADL means</h2>
+      <p>ADL stands for Average Display Luminance. It is the average brightness of the whole picture, written as a percentage. Take every pixel in a frame, work out its brightness, average the lot, and that number is the frame's ADL. A frame at 2% ADL is a dark scene: mostly black, with a few bright highlights. A frame at 50% ADL is a bright image, like a daylight exterior.</p>
+
+      <h2>Why reviewers measure it</h2>
+      <p>The contrast number on a projector's spec sheet is almost always on/off contrast: a full white screen measured against a full black screen. That is the best case the projector will ever produce, and it is not what you watch. Real movie frames sit in between, and most of them sit near the dark end. Frame by frame, most films spend most of their time at low ADL, in the low single digits up to around 10%. So the contrast a projector can hold at 1%, 2%, or 5% ADL is what decides whether a night scene looks deep and punchy or grey and washed out. Two projectors with the same on/off number can look very different down there, and a dynamic iris that helps on a black screen may do much less once there is a bright window in the frame. That is why serious reviews measure contrast across a ladder of ADL levels instead of quoting one number.</p>
+
+      <h2>The standard ladder</h2>
+      <p>Reviewers use the same set of levels so results can be compared from one review to the next: 0.25%, 0.5%, 1%, 2%, 5%, 10%, 20%, and 50% ADL. The analyzer below tells you where any frame lands on that ladder, and the pattern generator further down builds the test image for any step on it.</p>
+    </div>
+
+    <div class="bright-panel" id="adl-tool">
+      <div>
+        <div class="calc__step">1 &middot; Add images</div>
+        <div class="adl-dropzone" id="adl-dropzone" role="button" tabindex="0" aria-label="Choose images to analyze">
+          <p class="adl-dropzone__big">Drag and drop images here, or click to choose files</p>
+          <p class="adl-dropzone__small">PNG, JPG, or WebP. Add as many as you like and compare them side by side.</p>
+        </div>
+        <input type="file" id="adl-file" accept="image/png,image/jpeg,image/webp" multiple hidden>
+        <div class="calc__label" style="margin-top: 20px;">No image handy? Run a sample scene:</div>
+        <div class="calc__chips">
+          <button type="button" class="calc__chip" id="adl-sample-dark">Dark scene (about 1&ndash;2% ADL)</button>
+          <button type="button" class="calc__chip" id="adl-sample-mid">Mid scene (about 15&ndash;20% ADL)</button>
+          <button type="button" class="calc__chip" id="adl-sample-bright">Bright scene (about 50% ADL)</button>
+        </div>
+        <p class="calc__hint">Everything runs in your browser, on your device. Your images are never uploaded or sent anywhere.</p>
+      </div>
+
+      <div id="adl-results-wrap" style="display: none; margin-top: 12px;">
+        <div class="adl-results-head">
+          <div class="calc__step" style="margin: 0;">2 &middot; Your results</div>
+          <button type="button" class="calc__chip" id="adl-clear">Clear all</button>
+        </div>
+        <div class="adl-results" id="adl-results"></div>
+        <div class="compare-table-wrap" id="adl-table-wrap" style="display: none;">
+          <table class="compare-table adl-table">
+            <thead>
+              <tr><th scope="col"></th><th scope="col">ADL</th><th scope="col">Near black</th><th scope="col">Near white</th><th scope="col">Closest ladder step</th></tr>
+            </thead>
+            <tbody id="adl-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+      <p class="calc__hint" id="adl-empty" style="margin-top: 16px;">No images analyzed yet. Drop one in above, or try a sample scene.</p>
+
+      <div class="calc__export-row">
+        <span class="calc__export-label">Export</span>
+        <button type="button" class="calc__chip" id="adl-share">Share link</button>
+        <button type="button" class="calc__chip" id="adl-export-png">Export PNG</button>
+        <label class="calc__export-name">File name
+          <input id="adl-export-name" type="text" maxlength="80" placeholder="budgetprojectors-adl-analysis" autocomplete="off" spellcheck="false">
+        </label>
+      </div>
+      <p class="calc__hint">The share link carries the pattern generator's target ADL below, so the person opening it lands on the same pattern. Image data itself never goes in a link. Results are computed from each image file as supplied, on a copy downscaled to at most 512 pixels across for speed. A compressed screenshot is an approximation of the picture on screen, not a measurement of it.</p>
+    </div>
+
+    <div class="bright-panel" style="margin-top: 32px;">
+      <div class="calc__step" style="margin-top: 0;">Test pattern generator</div>
+      <p>Pick a target ADL from the standard ladder and the tool builds the pattern reviewers use: a white rectangle centered on a black frame, sized so the frame averages out to that ADL. Display it on the projector, measure, step up the ladder, and repeat.</p>
+      <div class="calc__label" style="margin-top: 18px;">Target ADL</div>
+      <div class="calc__chips" id="adl-ladder">
+        <button type="button" class="calc__chip" data-adl="0.25">0.25%</button>
+        <button type="button" class="calc__chip" data-adl="0.5">0.5%</button>
+        <button type="button" class="calc__chip" data-adl="1">1%</button>
+        <button type="button" class="calc__chip" data-adl="2">2%</button>
+        <button type="button" class="calc__chip chosen" data-adl="5">5%</button>
+        <button type="button" class="calc__chip" data-adl="10">10%</button>
+        <button type="button" class="calc__chip" data-adl="20">20%</button>
+        <button type="button" class="calc__chip" data-adl="50">50%</button>
+      </div>
+      <div class="adl-stage-wrap">
+        <div class="adl-stage" id="adl-stage">
+          <div class="adl-patch" id="adl-patch"></div>
+        </div>
+      </div>
+      <p class="calc__verdict-line" id="adl-target-line" style="margin-top: 14px;"></p>
+      <div class="calc__chips" style="margin-top: 6px;">
+        <button type="button" class="calc__chip" id="adl-fullscreen">Display full screen</button>
+        <button type="button" class="calc__chip" id="adl-download">Download PNG (1920&times;1080)</button>
+        <button type="button" class="calc__chip" id="adl-analyze-pattern">Run it through the analyzer</button>
+      </div>
+      <p class="calc__hint">Full screen shows the pattern on its own; press Esc to come back. The method: on an ideal display, a white patch covering X% of the screen on a black background gives a frame of about X% ADL, because the black contributes nothing and the white contributes its full share of the area. The patch keeps the frame's shape, so it covers that same share of the width and the height. On a real projector, black is never perfectly black, so the picture on screen runs slightly brighter than the target. That difference is part of what the measurement is for.</p>
+    </div>
+
+    <div class="prose" style="margin-top: 48px;">
+      <h2>Measuring contrast at a known ADL</h2>
+      <p>Put a pattern up full screen, take your light reading the way you normally would for a contrast measurement, then step up the ladder and repeat. Plot contrast against ADL and you have the curve that actually describes how the projector behaves in real scenes: strongest at the bottom of the ladder, falling as the picture gets brighter. The analyzer at the top closes the loop the other way. Grab a frame from a film, run it through, and see which rung of the ladder it belongs on. Most of the time it will be one of the low ones, which is the whole point.</p>
+      <h2>Now put the numbers to work</h2>
+      <p>ADL tells you how much contrast matters in the scenes you watch. The rest of the buying decision is fit and brightness: whether the projector can fill your screen from where it has to sit, and whether it is bright enough for your room. Run your setup through the <a href="distance-guide.html">throw distance calculator</a> and the <a href="brightness.html">brightness calculator</a>, or <a href="book-a-consultation.html">book a consultation</a> and get the whole recommendation done for you.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--panel center">
+  <div class="wrap">
+    <p class="label">Next Steps</p>
+    <h2>Run the Numbers, Then Shop What Fits</h2>
+    <p class="lede">The calculators tell you what fits your room. These are where the projectors that fit actually turn up, at today's prices.</p>
+    <p style="margin-top: 20px;">
+      <a class="btn" href="current-deals.html">See Current Deals</a>
+      <a class="btn btn--ghost" href="classifieds.html">Browse the Classifieds</a>
+      <a class="btn btn--ghost" href="book-a-consultation.html">Book a Consultation</a>
+    </p>
+    <p style="margin-top: 16px;">Want the whole recommendation done for you? Consultations start at $25: tell me the room and the budget, and get the projector, screen, and placement picked out.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>Disclosure:</strong> As an Amazon Associate, I earn from qualifying purchases. I also earn affiliate commissions on qualifying purchases made through links to AV Access, Abt Electronics, AliExpress, B&amp;H Photo Video, BenQ, BLUETTI, EcoFlow, JMGO, Nothing Projector, UGREEN, Valerion, WUPRO Buy, and XGIMI. Links open in a new tab.</p>
+    <p>&copy; 2026 BudgetProjectors</p>
+    <p>All trademarks are the property of their respective owners.</p>
+    <div class="footer-legal">
+      <a href="glossary.html">Glossary</a>
+      <a href="privacy.html">Privacy</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js?v=20261018a"></script>
+<script src="js/a11y.js?v=20261022c"></script>
+<script src="js/tool-export.js?v=20261209a"></script>
+<script src="js/adl-analyzer.js?v=20261209a"></script>
+</body>
+</html>

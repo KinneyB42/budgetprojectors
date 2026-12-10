@@ -1375,10 +1375,50 @@ a, button, input, select, textarea, [tabindex] { scroll-margin-top: 130px; }
 .plan-email { margin-top: 44px; border-top: 1px solid var(--line); padding-top: 28px; max-width: 700px; }
 .plan-email h3 { font-family: var(--serif); color: var(--navy); font-size: 22px; margin: 0 0 8px; }
 
+/* ADL Image Analyzer */
+.adl-dropzone {
+  border: 2px dashed var(--navy);
+  border-radius: 12px;
+  background: var(--panel);
+  padding: clamp(24px, 4vw, 40px);
+  text-align: center;
+  cursor: pointer;
+}
+.adl-dropzone:hover, .adl-dropzone.drag { background: #eee9db; border-style: solid; }
+.adl-dropzone__big { font-size: var(--fs-lede); font-weight: 700; color: var(--navy); margin: 0 0 6px; }
+.adl-dropzone__small { font-size: var(--fs-sm); color: var(--muted); margin: 0; }
+.adl-results-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+.adl-results { display: grid; grid-template-columns: 1fr; gap: 20px; margin-top: 18px; }
+@media (min-width: 760px) { .adl-results { grid-template-columns: 1fr 1fr; } }
+.adl-card { border: 1px solid var(--line); border-radius: 12px; padding: 18px; background: var(--white); }
+.adl-card__head { display: flex; align-items: flex-start; gap: 14px; }
+.adl-card__thumb { width: 84px; height: auto; border-radius: 6px; border: 1px solid var(--line); flex: none; }
+.adl-card__titles { flex: 1; min-width: 0; }
+.adl-card__name { font-weight: 700; color: var(--navy); margin: 0; overflow-wrap: anywhere; }
+.adl-card__adl { font-size: clamp(26px, 3.4vw, 36px); font-weight: 800; letter-spacing: -0.01em; margin: 2px 0 0; line-height: 1.15; }
+.adl-card__adl span { font-size: 15px; font-weight: 700; color: var(--muted); letter-spacing: 0.08em; }
+.adl-hist { width: 100%; height: auto; display: block; margin-top: 14px; border: 1px solid var(--line-soft); border-radius: 6px; }
+.adl-card__cap { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+.adl-card__stats { font-size: var(--fs-sm); margin: 10px 0 0; }
+.adl-table { min-width: 480px; }
+.adl-stage-wrap { margin-top: 8px; }
+.adl-stage {
+  background: #000;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.adl-stage:fullscreen { aspect-ratio: auto; border-radius: 0; }
+.adl-patch { background: #fff; flex: none; }
+
 /* Print: calculator pages print as a clean plan sheet. The throw and golf
    calculators build their own print sheets (body.printing-calc /
    body.printing-golf above); these generic rules cover direct printing of
-   the placement, brightness and size-comparison pages. */
+   the placement, brightness, size-comparison and ADL analyzer pages. */
 @media print {
   body:not(.printing-calc):not(.printing-golf) .site-header,
   body:not(.printing-calc):not(.printing-golf) .site-footer,
@@ -1387,6 +1427,9 @@ a, button, input, select, textarea, [tabindex] { scroll-margin-top: 130px; }
   body:not(.printing-calc):not(.printing-golf) input[type="range"],
   body:not(.printing-calc):not(.printing-golf) .calc__export-row,
   body:not(.printing-calc):not(.printing-golf) .plan-email,
+  body:not(.printing-calc):not(.printing-golf) .adl-dropzone,
+  body:not(.printing-calc):not(.printing-golf) .adl-stage-wrap,
+  body:not(.printing-calc):not(.printing-golf) input[type="file"],
   body:not(.printing-calc):not(.printing-golf) .hero { display: none !important; }
   body:not(.printing-calc):not(.printing-golf) { background: #fff; color: #111; }
   body:not(.printing-calc):not(.printing-golf) svg { max-width: 100%; height: auto; }
