@@ -272,13 +272,15 @@
   }
 
   /* Compose the branded PNG sheet for the analyzer: the shared header
-     and footer from the site's export pattern (js/tool-export.js), then
-     one panel per analyzed image with the image itself on the left and
-     its numbers plus a compact luminance histogram on the right. Panels
-     stack vertically, so the sheet grows with each added image. Returns
-     the canvas; the caller turns it into a download. (drawHistogram is
-     defined in the UI section below; as a function declaration it is
-     hoisted, so this works even when called from the tests.) */
+     and footer from the site's export pattern (js/tool-export.js), a
+     short "About this sheet" block so the sheet explains itself when
+     shared on its own, then one panel per analyzed image with the image
+     itself on the left and its numbers plus a compact luminance
+     histogram on the right. Panels stack vertically, so the sheet grows
+     with each added image. Returns the canvas; the caller turns it into
+     a download. (drawHistogram is defined in the UI section below; as a
+     function declaration it is hoisted, so this works even when called
+     from the tests.) */
   function buildExportSheet(list, target) {
     var CW = 1240, M = 56, HDR = 140, FOOT = 92;
     var IMG_MAX_W = 480, IMG_MAX_H = 520, GAP = 32;
@@ -293,6 +295,27 @@
     else intro.push('No images analyzed yet.');
     intro.push('Test pattern target: ' + fmtStep(target) + ' ADL');
     var introH = intro.length * 36 + 18;
+
+    /* "About this sheet": what ADL is, why it matters, and how to read
+       each figure in the panels, in the same words the analyzer page
+       uses. Lines are wrapped once here (at the body font) and the
+       wrapped arrays drive both the height math and the drawing, so
+       the two cannot drift apart. */
+    meas.font = '400 22px Arial, sans-serif';
+    var aboutParas = [
+      'ADL stands for Average Display Luminance: the average brightness of the whole picture, written as a percentage. Each pixel\u2019s brightness is worked out with Rec. 709 luma and averaged, so a dark scene reads just a few percent and a bright daylight shot reads around 50%.',
+      'It matters because most movie frames sit at low ADL, in the low single digits up to around 10%. The contrast a projector can hold down there is what decides whether a night scene looks deep and punchy or grey and washed out, which is why reviewers measure contrast across the ADL ladder instead of quoting one number.'
+    ].map(function (p) { return wrapText(meas, p, CW - M * 2); });
+    var readLines = [
+      'ADL %: the average brightness of this image. It is the headline number for the frame.',
+      'Near black: the share of the picture that is almost black (brightness under 2%).',
+      'Near white: the share of the picture that is almost white (brightness over 98%).',
+      'Closest ADL step: where this image falls on the standard review ladder: 0.25%, 0.5%, 1%, 2%, 5%, 10%, 20%, 50%.',
+      'Histogram: how this picture\u2019s pixels spread from black on the left to white on the right. The gold line marks the average, which is the ADL.'
+    ].map(function (l) { return wrapText(meas, l, CW - M * 2); });
+    var aboutH = 44 + 38 + 12 + 36 + 24;
+    aboutParas.forEach(function (ls) { aboutH += ls.length * 30 + 14; });
+    readLines.forEach(function (ls) { aboutH += ls.length * 30; });
 
     var panels = list.map(function (r) {
       var sw = (r.source && r.source.width) || r.width || IMG_MAX_W;
@@ -311,7 +334,7 @@
     });
     var panelsH = 0;
     panels.forEach(function (p) { panelsH += p.h; });
-    var CH = HDR + introH + panelsH + FOOT;
+    var CH = HDR + introH + aboutH + panelsH + FOOT;
 
     var cv = document.createElement('canvas');
     cv.width = CW; cv.height = CH;
@@ -342,8 +365,31 @@
     var iy = HDR + 44;
     intro.forEach(function (l) { cx.fillText(l, M, iy); iy += 36; });
 
+    /* "About this sheet" block (heights mirror aboutH above) */
+    var ay = HDR + introH + 44;
+    cx.fillStyle = '#0c2244';
+    cx.font = '700 27px Arial, sans-serif';
+    cx.fillText('About this sheet', M, ay);
+    ay += 38;
+    cx.fillStyle = '#222222';
+    cx.font = '400 22px Arial, sans-serif';
+    aboutParas.forEach(function (ls) {
+      ls.forEach(function (l) { cx.fillText(l, M, ay); ay += 30; });
+      ay += 14;
+    });
+    ay += 12;
+    cx.fillStyle = '#0c2244';
+    cx.font = '700 24px Arial, sans-serif';
+    cx.fillText('How to read this sheet', M, ay);
+    ay += 36;
+    cx.fillStyle = '#222222';
+    cx.font = '400 22px Arial, sans-serif';
+    readLines.forEach(function (ls) {
+      ls.forEach(function (l) { cx.fillText(l, M, ay); ay += 30; });
+    });
+
     /* one panel per image */
-    var py = HDR + introH;
+    var py = HDR + introH + aboutH;
     panels.forEach(function (p, idx) {
       var r = p.r;
       var top = py + 26;
