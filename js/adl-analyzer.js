@@ -90,6 +90,9 @@
     stats.width = w;
     stats.height = h;
     stats.thumb = cv.toDataURL('image/png');
+    /* Keep the analysis canvas itself: the PNG export draws it next to
+       the numbers, so the sheet shows the actual image that was measured. */
+    stats.source = cv;
     return stats;
   }
 
@@ -255,6 +258,143 @@
     return cv;
   }
 
+  /* ---------- Export sheet: the image itself, with its data ---------- */
+
+  function wrapText(cx, text, maxWidth) {
+    var words = String(text).split(/\s+/), lines = [], cur = '';
+    words.forEach(function (w) {
+      var test = cur ? cur + ' ' + w : w;
+      if (cx.measureText(test).width > maxWidth && cur) { lines.push(cur); cur = w; }
+      else cur = test;
+    });
+    if (cur) lines.push(cur);
+    return lines;
+  }
+
+  /* Compose the branded PNG sheet for the analyzer: the shared header
+     and footer from the site's export pattern (js/tool-export.js), then
+     one panel per analyzed image with the image itself on the left and
+     its numbers plus a compact luminance histogram on the right. Panels
+     stack vertically, so the sheet grows with each added image. Returns
+     the canvas; the caller turns it into a download. (drawHistogram is
+     defined in the UI section below; as a function declaration it is
+     hoisted, so this works even when called from the tests.) */
+  function buildExportSheet(list, target) {
+    var CW = 1240, M = 56, HDR = 140, FOOT = 92;
+    var IMG_MAX_W = 480, IMG_MAX_H = 520, GAP = 32;
+    var RX = M + IMG_MAX_W + GAP;
+    var RW = CW - M - RX;
+    var HIST_H = 120;
+
+    var meas = document.createElement('canvas').getContext('2d');
+
+    var intro = [];
+    if (list.length) intro.push('Images analyzed: ' + list.length);
+    else intro.push('No images analyzed yet.');
+    intro.push('Test pattern target: ' + fmtStep(target) + ' ADL');
+    var introH = intro.length * 36 + 18;
+
+    var panels = list.map(function (r) {
+      var sw = (r.source && r.source.width) || r.width || IMG_MAX_W;
+      var sh = (r.source && r.source.height) || r.height || 270;
+      var scale = Math.min(IMG_MAX_W / sw, IMG_MAX_H / sh);
+      var imgW = Math.max(1, Math.round(sw * scale));
+      var imgH = Math.max(1, Math.round(sh * scale));
+      meas.font = '700 26px Arial, sans-serif';
+      var nameLines = wrapText(meas, r.name || 'Image', RW);
+      if (nameLines.length > 2) nameLines = nameLines.slice(0, 2);
+      var statsH = nameLines.length * 34 + 58 + 4 * 32 + 14 + 18 + 8 + HIST_H;
+      return {
+        r: r, imgW: imgW, imgH: imgH, nameLines: nameLines,
+        h: Math.max(imgH, statsH) + 52
+      };
+    });
+    var panelsH = 0;
+    panels.forEach(function (p) { panelsH += p.h; });
+    var CH = HDR + introH + panelsH + FOOT;
+
+    var cv = document.createElement('canvas');
+    cv.width = CW; cv.height = CH;
+    var cx = cv.getContext('2d');
+    cx.fillStyle = '#ffffff';
+    cx.fillRect(0, 0, CW, CH);
+    /* branded header (same as js/tool-export.js) */
+    cx.fillStyle = '#0c2244';
+    cx.fillRect(0, 0, CW, HDR);
+    cx.fillStyle = '#ffffff';
+    cx.font = '700 48px Arial, sans-serif';
+    cx.fillText('BudgetProjectors', M, 76);
+    cx.fillStyle = '#8fa3c8';
+    cx.font = '400 20px Arial, sans-serif';
+    cx.fillText('ADL Image Analyzer', M, 118);
+    var dateStr = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    cx.textAlign = 'right';
+    cx.fillStyle = '#ffffff';
+    cx.font = '600 22px Arial, sans-serif';
+    cx.fillText('budgetprojectors.org', CW - M, 76);
+    cx.fillStyle = '#8fa3c8';
+    cx.font = '400 18px Arial, sans-serif';
+    cx.fillText(dateStr, CW - M, 118);
+    cx.textAlign = 'left';
+    /* intro lines */
+    cx.fillStyle = '#0c2244';
+    cx.font = '400 24px Arial, sans-serif';
+    var iy = HDR + 44;
+    intro.forEach(function (l) { cx.fillText(l, M, iy); iy += 36; });
+
+    /* one panel per image */
+    var py = HDR + introH;
+    panels.forEach(function (p, idx) {
+      var r = p.r;
+      var top = py + 26;
+      if (idx > 0) {
+        cx.fillStyle = '#e7e2d6';
+        cx.fillRect(M, py + 2, CW - M * 2, 1);
+      }
+      if (r.source) {
+        cx.drawImage(r.source, M, top, p.imgW, p.imgH);
+        cx.strokeStyle = '#e7e2d6';
+        cx.strokeRect(M, top, p.imgW, p.imgH);
+      }
+      var ty = top + 26;
+      cx.fillStyle = '#0c2244';
+      cx.font = '700 26px Arial, sans-serif';
+      p.nameLines.forEach(function (l, i) {
+        if (i > 0) ty += 34;
+        cx.fillText(l, RX, ty);
+      });
+      ty += 58;
+      cx.font = '700 46px Arial, sans-serif';
+      cx.fillText(fmtPct(r.adl) + ' ADL', RX, ty);
+      cx.font = '400 23px Arial, sans-serif';
+      [
+        'Near black (under 2%): ' + fmtPct(r.nearBlack),
+        'Near white (over 98%): ' + fmtPct(r.nearWhite),
+        'Closest ladder step: ' + fmtStep(r.ladder) + ' ADL',
+        'Image size: ' + r.width + ' x ' + r.height + ' px'
+      ].forEach(function (l) { ty += 32; cx.fillText(l, RX, ty); });
+      ty += 14 + 18;
+      cx.fillStyle = '#5c5c5c';
+      cx.font = '400 18px Arial, sans-serif';
+      cx.fillText('Luminance histogram (gold line = the ADL)', RX, ty);
+      ty += 8;
+      var hist = document.createElement('canvas');
+      hist.width = RW; hist.height = HIST_H;
+      drawHistogram(hist, r.bins, r.adl);
+      cx.drawImage(hist, RX, ty, RW, HIST_H);
+      py += p.h;
+    });
+
+    /* footer (same as js/tool-export.js) */
+    cx.fillStyle = '#0c2244';
+    cx.font = '700 20px Arial, sans-serif';
+    cx.fillText('BudgetProjectors.org', M, CH - 52);
+    cx.fillStyle = '#5c5c5c';
+    cx.font = '400 15px Arial, sans-serif';
+    cx.fillText('Made with the BudgetProjectors ADL Image Analyzer', M, CH - 24);
+    return cv;
+  }
+
   window.BPADL = {
     LADDER: LADDER,
     luma: luma,
@@ -266,6 +406,7 @@
     makeBrightScene: makeBrightScene,
     patchFraction: patchFraction,
     makePatternCanvas: makePatternCanvas,
+    buildExportSheet: buildExportSheet,
     fmtPct: fmtPct,
     fmtStep: fmtStep
   };
@@ -522,12 +663,54 @@
   renderPattern();
   renderResults();
 
-  /* ---------- Export (site pattern, js/tool-export.js) ---------- */
+  /* ---------- Export ---------- */
+
+  /* The PNG export is custom to this tool (not BPExport's text sheet):
+     Brandon wants the analyzed image itself on the sheet, with its data
+     next to it, which buildExportSheet above composes. The file name
+     input and the sanitize/download steps follow the same pattern as
+     js/tool-export.js. BPExport still handles the Share link. */
+  function sanitizeExportName(raw) {
+    var s = String(raw == null ? '' : raw).replace(/[\\/:*?"<>|\u0000-\u001f]/g, '');
+    s = s.replace(/\s+/g, ' ').replace(/^[\s.]+|[\s.]+$/g, '');
+    s = s.replace(/\.(png|jpe?g|pdf)$/i, '').replace(/[\s.]+$/g, '');
+    if (s.length > 80) s = s.slice(0, 80).replace(/[\s.]+$/g, '');
+    return s || 'budgetprojectors-adl-analysis';
+  }
+
+  function downloadExportPng() {
+    var cv = buildExportSheet(results, state.target);
+    var name = sanitizeExportName(el('adl-export-name').value) + '.png';
+    function save(href) {
+      var a = document.createElement('a');
+      a.href = href;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () {
+        URL.revokeObjectURL(href);
+        if (a.parentNode) document.body.removeChild(a);
+      }, 400);
+    }
+    if (cv.toBlob) {
+      cv.toBlob(function (blob) {
+        if (blob) save(URL.createObjectURL(blob));
+      }, 'image/png');
+    } else {
+      var a = document.createElement('a');
+      a.href = cv.toDataURL('image/png');
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+  }
+  el('adl-export-png').addEventListener('click', downloadExportPng);
 
   if (window.BPExport) {
     BPExport.attach({
       shareBtn: el('adl-share'),
-      pngBtn: el('adl-export-png'),
+      pngBtn: null,
       nameInput: el('adl-export-name'),
       fallbackName: 'budgetprojectors-adl-analysis',
       title: 'ADL Image Analyzer',
