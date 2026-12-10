@@ -1,4 +1,7 @@
-/* Brightness calculator: screen size + lighting + gain -> ANSI lumens target. */
+/* Brightness calculator: screen size + lighting + gain -> ANSI lumens target.
+   Step 3 is a screen material picker (typical published gains) backed by a
+   manual gain input the visitor can override. The setup is shared with the
+   other calculators through js/room-state.js (window.BPRoom) when present. */
 (function () {
   'use strict';
 
@@ -17,31 +20,51 @@
 
   var sizeEl = document.getElementById('bright-size');
   var sizeVal = document.getElementById('bright-size-val');
+  var sizeMinEl = document.getElementById('bright-size-min');
+  var sizeMaxEl = document.getElementById('bright-size-max');
   var lightWrap = document.getElementById('bright-light');
-  var gainWrap = document.getElementById('bright-gain');
+  var materialEl = document.getElementById('bright-material');
+  var gainInput = document.getElementById('bright-gain-input');
   var resultEl = document.getElementById('bright-result');
   var verdictEl = document.getElementById('bright-verdict');
   var noteEl = document.getElementById('bright-note');
   var haveEl = document.getElementById('bright-have');
   var haveResultEl = document.getElementById('bright-have-result');
-  if (!sizeEl || !lightWrap || !gainWrap) return;
+  if (!sizeEl || !lightWrap) return;
 
   function chosen(wrap, attr) {
     var b = wrap.querySelector('.calc__chip.chosen');
     return b ? b.getAttribute(attr) : null;
   }
 
+  function units() {
+    return (window.BPRoom && BPRoom.get().units === 'm') ? 'm' : 'ft';
+  }
+
   function round50(n) { return Math.round(n / 50) * 50; }
 
   function fmt(n) { return n.toLocaleString('en-US'); }
 
+  function currentGain() {
+    var g = gainInput ? parseFloat(gainInput.value, 10) : NaN;
+    return (g > 0) ? g : 1.0;
+  }
+
+  function refreshUnitLabels() {
+    var m = units() === 'm';
+    if (sizeMinEl) sizeMinEl.textContent = m ? Math.round(40 * 2.54) + ' cm' : '40\u2033';
+    if (sizeMaxEl) sizeMaxEl.textContent = m ? Math.round(200 * 2.54) + ' cm' : '200\u2033';
+  }
+
   function update() {
     var diag = parseFloat(sizeEl.value, 10);
     var light = chosen(lightWrap, 'data-light') || 'dark';
-    var gain = parseFloat(chosen(gainWrap, 'data-gain') || '1.0', 10);
+    var gain = currentGain();
     var t = TARGETS[light];
 
-    sizeVal.textContent = diag + '\u2033 diagonal';
+    sizeVal.textContent = (units() === 'm')
+      ? Math.round(diag * 2.54) + ' cm diagonal (' + diag + '\u2033)'
+      : diag + '\u2033 diagonal';
 
     // 16:9 screen area in square feet from diagonal inches.
     var wIn = diag * 0.8716, hIn = diag * 0.4903;
@@ -59,6 +82,9 @@
     noteEl.textContent = t.note;
 
     updateHave(area, gain, t, lo, hi);
+
+    /* Share the setup with the other calculators. */
+    if (window.BPRoom) BPRoom.set({ diag: diag, light: light, gain: gain });
   }
 
   function updateHave(area, gain, t, lo, hi) {
@@ -92,6 +118,56 @@
   sizeEl.addEventListener('input', update);
   if (haveEl) haveEl.addEventListener('input', update);
   chipify(lightWrap);
-  chipify(gainWrap);
+
+  /* Material picker sets the gain; typing a gain switches the picker to
+     Custom. The manual input always wins. */
+  if (materialEl && gainInput) {
+    materialEl.addEventListener('change', function () {
+      if (materialEl.value !== 'custom') {
+        gainInput.value = materialEl.value;
+        update();
+      }
+    });
+    gainInput.addEventListener('input', function () {
+      var match = false;
+      Array.prototype.forEach.call(materialEl.options, function (o) {
+        if (o.value !== 'custom' && Math.abs(parseFloat(o.value, 10) - currentGain()) < 0.001) match = true;
+      });
+      materialEl.value = match ? String(currentGain()) : 'custom';
+      update();
+    });
+  } else if (gainInput) {
+    gainInput.addEventListener('input', update);
+  }
+
+  refreshUnitLabels();
   update();
+
+  /* Glue for js/room-sync.js */
+  window.BPBrightness = {
+    refresh: function () { refreshUnitLabels(); update(); },
+    getState: function () {
+      return {
+        diag: parseFloat(sizeEl.value, 10),
+        light: chosen(lightWrap, 'data-light') || 'dark',
+        gain: currentGain(),
+        have: haveEl ? haveEl.value : ''
+      };
+    },
+    applyState: function (s) {
+      if (!s) return;
+      if (isFinite(parseFloat(s.diag))) sizeEl.value = s.diag;
+      if (s.light) {
+        lightWrap.querySelectorAll('.calc__chip').forEach(function (c) {
+          c.classList.toggle('chosen', c.getAttribute('data-light') === s.light);
+        });
+      }
+      if (isFinite(parseFloat(s.gain)) && gainInput) {
+        gainInput.value = s.gain;
+        gainInput.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      if (s.have && haveEl) haveEl.value = s.have;
+      update();
+    }
+  };
 })();

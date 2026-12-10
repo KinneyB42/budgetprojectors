@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TV vs Projector Screen Size Comparison | Budget Projectors</title>
   <meta name="description" content="See how much bigger a projector screen really is than your TV: true picture area, viewing angles, and a to-scale diagram.">
-  <link rel="stylesheet" href="css/style.css?v=20261022d">
+  <link rel="stylesheet" href="css/style.css?v=20261209a">
 </head>
 <body>
 
@@ -75,6 +75,15 @@
         <svg id="cs-svg" viewBox="0 0 660 340" role="img" aria-label="TV and projector screen drawn to scale with a six-foot person for reference"></svg>
         <figcaption>Drawn to scale, with a 6-ft person for reference</figcaption>
       </figure>
+
+      <div class="calc__export-row">
+        <span class="calc__export-label">Export</span>
+        <button type="button" class="calc__chip" id="cs-share">Share link</button>
+        <button type="button" class="calc__chip" id="cs-export-png">Export PNG</button>
+        <label class="calc__export-name">File name
+          <input id="cs-export-name" type="text" maxlength="80" placeholder="budgetprojectors-size-comparison" autocomplete="off" spellcheck="false">
+        </label>
+      </div>
     </div>
 
     <div class="prose" style="margin-top: 48px;">
@@ -102,6 +111,9 @@
 
 <script src="js/main.js?v=20261018a"></script>
 <script src="js/a11y.js?v=20261022c"></script>
+<script src="js/room-state.js?v=20261209a"></script>
+<script src="js/tool-export.js?v=20261209a"></script>
 <script src="js/compare-sizes.js?v=20261005a"></script>
+<script src="js/room-sync.js?v=20261209a"></script>
 </body>
 </html>

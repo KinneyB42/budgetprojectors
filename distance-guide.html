@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Distance Guide | Budget Projectors</title>
   <meta name="description" content="Throw-distance calculator: find the right projector placement for your screen size, or the right screen size for your room.">
-  <link rel="stylesheet" href="css/style.css?v=20261022d">
+  <link rel="stylesheet" href="css/style.css?v=20261209a">
 </head>
 <body>
 
@@ -369,6 +369,25 @@
     </div>
     <p class="calc__disclaimer">This calculator is an estimation tool. Throw distances are based on published manufacturer specifications and standard screen math for the selected aspect ratio, and actual placement can vary with zoom position, lens shift, and mounting. Measure your room before buying or mounting, and refer to the manufacturer&rsquo;s specifications for further information.</p>
 
+    <div class="plan-email">
+      <h3>Email me my plan</h3>
+      <p class="calc__hint">Get a copy of this room plan by email: your projector, screen, and where the projector needs to sit. Handy for shopping or handing to an installer.</p>
+      <form class="cf-form plan-form" data-tool="Throw Distance Calculator" novalidate>
+        <div class="cf-field">
+          <label for="calc-plan-email">Your email *</label>
+          <input type="email" id="calc-plan-email" class="plan-email-input" autocomplete="email" required>
+        </div>
+        <input type="checkbox" name="botcheck" class="cf-botcheck" tabindex="-1" autocomplete="off">
+        <p class="cf-error cf-error--form plan-error" hidden></p>
+        <button type="submit" class="btn cf-submit plan-submit">Email My Plan</button>
+      </form>
+      <div class="cf-success plan-success" hidden>
+        <p class="label">Plan Sent</p>
+        <h3>Check your inbox.</h3>
+        <p>Your room plan is on its way to the email you entered. If it does not show up in a few minutes, check your spam folder.</p>
+      </div>
+    </div>
+
     <div class="prose" style="margin-top: 56px;">
       <h3>How throw ratio works</h3>
       <p>A projector's throw ratio (for example, 1.2x–1.5x) is the multiplier between image width and distance: a 1.5x throw needs 1.5 feet of distance for every foot of image width. Zoom lenses give you a range, which is why the calculator shows one. The calculator above uses your exact model's published throw ratio, pick it from the list and the math is done for you.</p>
@@ -575,6 +594,48 @@
   </div>
 </section>
 
+<section class="section" id="fit-finder">
+  <div class="wrap">
+    <p class="label">Tools</p>
+    <h2>Projectors That Fit Your Throw Distance</h2>
+    <p class="lede">Already know where the projector has to sit? Set the screen size you want and the throw distance you actually have, and this searches all <span id="fit2-count-total"></span> models in the database for the ones whose throw range covers that spot. It follows the screen size and aspect ratio set in the calculator above.</p>
+    <div class="calc">
+      <div class="calc__fitlist-row">
+        <label for="fit2-screen"><span class="calc__q">How big do you want the picture?</span> <span class="calc__val" id="fit2-screen-val"></span></label>
+        <div class="calc__slider-row">
+          <input type="range" id="fit2-screen" min="40" max="300" step="1" value="100">
+        </div>
+      </div>
+      <div class="calc__fitlist-row">
+        <label for="fit2-throw"><span class="calc__q">How far will the projector sit from the screen?</span> <span class="calc__val" id="fit2-throw-val"></span></label>
+        <div class="calc__slider-row">
+          <input type="range" id="fit2-throw" min="1" max="40" step="0.5" value="12">
+        </div>
+        <p class="calc__hint">Measure from the projector&rsquo;s lens to the screen or wall.</p>
+      </div>
+      <div class="bp-tools-row">
+        <div>
+          <label for="fit2-brand">Brand</label>
+          <select id="fit2-brand" class="bp-select">
+            <option value="all">All brands</option>
+          </select>
+        </div>
+        <div>
+          <label for="fit2-sort">Sort by</label>
+          <select id="fit2-sort" class="bp-select">
+            <option value="brand">Brand, A to Z</option>
+            <option value="zoom">Widest placement range</option>
+            <option value="lumens">Most lumens</option>
+          </select>
+        </div>
+      </div>
+      <div id="fit2-results" aria-live="polite"></div>
+      <p class="calc__hint" style="margin-top: 14px;">The model database does not carry prices, so there is no price filter here. Check what these models actually cost today on the deals page, or look for a used one in the classifieds.</p>
+      <p style="margin-top: 12px;"><a class="btn" href="current-deals.html">See Current Deals</a> <a class="btn" href="classifieds.html">Browse the Classifieds</a></p>
+    </div>
+  </div>
+</section>
+
 <section class="section golf-export-section" aria-label="Export your golf simulator plan">
   <div class="wrap">
     <p class="label">Take it with you</p>
@@ -605,9 +666,14 @@
 
 <script src="js/throw-data.js?v=20260921n"></script>
 <script src="js/ust-data.js?v=20261018a"></script>
+<script src="js/room-state.js?v=20261209a"></script>
 <script src="js/main.js?v=20261018a"></script>
 <script src="js/a11y.js?v=20261022c"></script>
 <script src="js/golf.js?v=20260924c"></script>
+<script src="js/tool-export.js?v=20261209a"></script>
+<script src="js/fit-finder.js?v=20261209a"></script>
+<script src="js/room-sync.js?v=20261209a"></script>
+<script src="js/email-plan.js?v=20261209a"></script>
 <div id="golf-print" aria-hidden="true"></div>
 <div id="calc-print" aria-hidden="true"></div>
 </body>

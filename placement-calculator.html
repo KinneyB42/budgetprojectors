@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Projector Placement Calculator | Budget Projectors</title>
   <meta name="description" content="See where a projector's image actually lands from next to the couch, behind the couch, the ceiling, or a corner, and whether lens shift or keystone can square it.">
-  <link rel="stylesheet" href="css/style.css?v=20261022d">
+  <link rel="stylesheet" href="css/style.css?v=20261209a">
 </head>
 <body>
 
@@ -65,6 +65,14 @@
     </style>
 
     <div class="calc" id="place-tool">
+      <div>
+        <div class="calc__label">Units</div>
+        <div class="calc__chips bp-units" id="place-units">
+          <button type="button" class="calc__chip chosen" data-unit="ft">Feet / inches</button>
+          <button type="button" class="calc__chip" data-unit="m">Meters / cm</button>
+        </div>
+      </div>
+
       <div class="calc__model">
         <div class="calc__step">1 &middot; Your projector</div>
         <label for="place-model"><span class="calc__q">Which projector are you placing?</span></label>
@@ -185,6 +193,15 @@
 
       <div class="calc__result show" id="place-result" aria-live="polite" style="margin-top: 24px;"></div>
 
+      <div class="calc__export-row">
+        <span class="calc__export-label">Export</span>
+        <button type="button" class="calc__chip" id="place-share">Share link</button>
+        <button type="button" class="calc__chip" id="place-export-png">Export PNG</button>
+        <label class="calc__export-name">File name
+          <input id="place-export-name" type="text" maxlength="80" placeholder="budgetprojectors-placement-plan" autocomplete="off" spellcheck="false">
+        </label>
+      </div>
+
       <div style="margin-top: 32px;">
         <div class="calc__step">4 &middot; The room from the side and above</div>
         <div class="place-views">
@@ -204,9 +221,74 @@
           <div id="place-details"></div>
         </details>
       </div>
+
+      <div style="margin-top: 32px;" id="place-seats">
+        <div class="calc__step">5 &middot; Your seats</div>
+        <p class="calc__hint" style="margin-top: 6px;">Standards bodies publish seating ranges, not just screen sizes. SMPTE calls for at least a 30&deg; viewing angle; THX aims for 36 to 40&deg;. This uses your picture size from above, and assumes a seated eye height of about 44 in with the top of a seated head at about 48 in.</p>
+
+        <div class="place-slider-block">
+          <label for="seats-dist"><span class="calc__q">How far is the front row from the screen?</span> <span class="calc__val" id="seats-dist-val"></span></label>
+          <div class="calc__slider-row">
+            <input type="range" id="seats-dist" min="4" max="30" step="0.5" value="12">
+          </div>
+          <div class="calc__slider-ends"><span>4 ft</span><span>30 ft</span></div>
+        </div>
+        <p class="calc__verdict-line" id="seats-angle" aria-live="polite"></p>
+        <div class="bp-rangebar" id="seats-bar" aria-hidden="true"></div>
+        <div class="bp-rangebar__scale"><span>Closer &middot; bigger viewing angle</span><span>Farther &middot; smaller viewing angle</span></div>
+        <div class="bp-legend">
+          <span><i class="sw-smpte"></i>Meets SMPTE 30&deg; or wider</span>
+          <span><i class="sw-thx"></i>THX range, 36 to 40&deg;</span>
+        </div>
+
+        <div style="margin-top: 24px;">
+          <span class="calc__q">How many rows?</span>
+          <div class="place-chips" id="seats-row2">
+            <button type="button" class="calc__chip chosen" data-rows="1">One row</button>
+            <button type="button" class="calc__chip" data-rows="2">Two rows</button>
+          </div>
+        </div>
+        <div id="seats-row2-controls" hidden>
+          <div class="place-slider-block">
+            <label for="seats-dist2"><span class="calc__q">How far is the second row from the screen?</span> <span class="calc__val" id="seats-dist2-val"></span></label>
+            <div class="calc__slider-row">
+              <input type="range" id="seats-dist2" min="4" max="30" step="0.5" value="17.5">
+            </div>
+            <div class="calc__slider-ends"><span>4 ft</span><span>30 ft</span></div>
+          </div>
+          <div class="place-slider-block">
+            <label for="seats-riser"><span class="calc__q">How tall is the riser under row 2?</span> <span class="calc__val" id="seats-riser-val"></span></label>
+            <div class="calc__slider-row">
+              <input type="range" id="seats-riser" min="0" max="24" step="1" value="0">
+            </div>
+            <div class="calc__slider-ends"><span>0 in</span><span>24 in</span></div>
+            <p class="calc__hint">Zero means row 2 sits on the same floor as row 1.</p>
+          </div>
+        </div>
+        <p class="calc__verdict-line" id="seats-verdict" aria-live="polite" style="margin-top: 12px;"></p>
+      </div>
     </div>
 
     <p class="calc__disclaimer">This calculator is an estimation tool. Image position, lens shift, and keystone figures are based on published manufacturer specifications and standard screen math, and actual results vary with zoom position, mounting, and each model&rsquo;s correction limits. Measure your room before buying or mounting, and refer to the manufacturer&rsquo;s specifications for further information.</p>
+
+    <div class="plan-email">
+      <h3>Email me my plan</h3>
+      <p class="calc__hint">Get a copy of this placement plan by email: the projector, where it sits, and the verdict. Handy for shopping or handing to an installer.</p>
+      <form class="cf-form plan-form" data-tool="Placement Calculator" novalidate>
+        <div class="cf-field">
+          <label for="place-plan-email">Your email *</label>
+          <input type="email" id="place-plan-email" class="plan-email-input" autocomplete="email" required>
+        </div>
+        <input type="checkbox" name="botcheck" class="cf-botcheck" tabindex="-1" autocomplete="off">
+        <p class="cf-error cf-error--form plan-error" hidden></p>
+        <button type="submit" class="btn cf-submit plan-submit">Email My Plan</button>
+      </form>
+      <div class="cf-success plan-success" hidden>
+        <p class="label">Plan Sent</p>
+        <h3>Check your inbox.</h3>
+        <p>Your placement plan is on its way to the email you entered. If it does not show up in a few minutes, check your spam folder.</p>
+      </div>
+    </div>
 
     <div class="prose" style="margin-top: 56px;">
       <h2>How to read this</h2>
@@ -242,6 +324,11 @@
 <script src="js/throw-data.js?v=20260921n"></script>
 <script src="js/main.js?v=20261018a"></script>
 <script src="js/a11y.js?v=20261022c"></script>
-<script src="js/placement.js?v=20261121a"></script>
+<script src="js/room-state.js?v=20261209a"></script>
+<script src="js/tool-export.js?v=20261209a"></script>
+<script src="js/placement.js?v=20261209a"></script>
+<script src="js/placement-seats.js?v=20261209a"></script>
+<script src="js/room-sync.js?v=20261209a"></script>
+<script src="js/email-plan.js?v=20261209a"></script>
 </body>
 </html>

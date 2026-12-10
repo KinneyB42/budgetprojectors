@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Brightness Calculator | Budget Projectors</title>
   <meta name="description" content="How many lumens does your projector actually need? Enter your screen size and room lighting to get a real ANSI lumens target.">
-  <link rel="stylesheet" href="css/style.css?v=20261022d">
+  <link rel="stylesheet" href="css/style.css?v=20261209a">
 </head>
 <body>
 
@@ -38,12 +38,20 @@
 
     <div class="bright-panel" id="bright-tool">
       <div>
+        <div class="calc__label">Units</div>
+        <div class="calc__chips bp-units" id="bright-units">
+          <button type="button" class="calc__chip chosen" data-unit="ft">Feet / inches</button>
+          <button type="button" class="calc__chip" data-unit="m">Meters / cm</button>
+        </div>
+      </div>
+
+      <div>
         <div class="calc__step">1 &middot; Your screen</div>
         <label for="bright-size"><span class="calc__q">How big is the picture, corner to corner?</span> <span class="calc__val" id="bright-size-val"></span></label>
         <div class="calc__slider-row">
           <input type="range" id="bright-size" min="40" max="200" step="1" value="100">
         </div>
-        <div class="calc__slider-ends"><span>40&Prime;</span><span>200&Prime;</span></div>
+        <div class="calc__slider-ends"><span id="bright-size-min">40&Prime;</span><span id="bright-size-max">200&Prime;</span></div>
       </div>
 
       <div style="margin-top: 28px;">
@@ -59,10 +67,19 @@
       <div style="margin-top: 28px;">
         <div class="calc__step">3 &middot; Your screen</div>
         <div class="calc__label">What screen material?</div>
-        <div class="calc__chips" id="bright-gain">
-          <button type="button" class="calc__chip" data-gain="0.8">Gray (0.8 gain)</button>
-          <button type="button" class="calc__chip chosen" data-gain="1.0">White (1.0 gain)</button>
-          <button type="button" class="calc__chip" data-gain="1.3">High gain (1.3)</button>
+        <select id="bright-material" class="bp-select" aria-label="Screen material">
+          <option value="1.0" selected>Matte white (typical gain 1.0)</option>
+          <option value="0.8">Matte grey (typical gain 0.8)</option>
+          <option value="0.7">ALR, ambient light rejecting (typical gain 0.7)</option>
+          <option value="1.3">High-gain white (typical gain 1.3)</option>
+          <option value="custom">Custom gain (type it below)</option>
+        </select>
+        <div style="margin-top: 12px;">
+          <label for="bright-gain-input"><span class="calc__q">Screen gain</span></label>
+          <div class="calc__slider-row">
+            <input type="number" id="bright-gain-input" min="0.3" max="3" step="0.05" value="1.0" inputmode="decimal" style="max-width: 12rem;">
+          </div>
+          <p class="calc__hint">The gains in the picker are typical published values for each material, and your screen&rsquo;s own spec sheet wins over them. Pick a material to set the gain, or type any gain here to fine tune it.</p>
         </div>
       </div>
 
@@ -81,6 +98,16 @@
         </div>
         <p class="calc__verdict-line" id="bright-have-result" style="margin-top: 12px;"></p>
       </div>
+
+      <div class="calc__export-row">
+        <span class="calc__export-label">Export</span>
+        <button type="button" class="calc__chip" id="bright-share">Share link</button>
+        <button type="button" class="calc__chip" id="bright-export-png">Export PNG</button>
+        <label class="calc__export-name">File name
+          <input id="bright-export-name" type="text" maxlength="80" placeholder="budgetprojectors-brightness-plan" autocomplete="off" spellcheck="false">
+        </label>
+      </div>
+      <p class="calc__hint">Your screen size, lighting and gain are shared with the other calculators on this site, so the setup you enter here is already filled in when you open them.</p>
     </div>
 
     <div class="prose" style="margin-top: 48px;">
@@ -113,6 +140,9 @@
 
 <script src="js/main.js?v=20261018a"></script>
 <script src="js/a11y.js?v=20261022c"></script>
-<script src="js/brightness.js?v=20261017a"></script>
+<script src="js/room-state.js?v=20261209a"></script>
+<script src="js/tool-export.js?v=20261209a"></script>
+<script src="js/brightness.js?v=20261209a"></script>
+<script src="js/room-sync.js?v=20261209a"></script>
 </body>
 </html>

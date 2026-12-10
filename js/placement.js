@@ -93,6 +93,51 @@
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
 
+  /* ---------- Metric display (units toggle) ----------
+     The math never changes; only the labels do. metricize() rewrites
+     "10.5 ft" / "24 in" / "100 inches" style measurements in rendered
+     output when the visitor picks metric. */
+  var units = (window.BPRoom && BPRoom.get().units === 'm') ? 'm' : 'ft';
+  function mNum(v) { return (parseFloat(v) * 0.3048).toFixed(2).replace(/\.?0+$/, ''); }
+  function cmNum(v) { return String(Math.round(parseFloat(v) * 2.54)); }
+  function metricize(s) {
+    if (units !== 'm' || s == null) return s;
+    s = String(s);
+    s = s.replace(/(\d+(?:\.\d+)?)\s*feet\b/g, function (x, v) { return mNum(v) + ' m'; });
+    s = s.replace(/(\d+(?:\.\d+)?)\s*ft\b/g, function (x, v) { return mNum(v) + ' m'; });
+    s = s.replace(/(\d+(?:\.\d+)?)\s*inches\b/g, function (x, v) { return cmNum(v) + ' cm'; });
+    s = s.replace(/(\d+(?:\.\d+)?)-inch\b/g, function (x, v) { return cmNum(v) + ' cm'; });
+    s = s.replace(/(\d+(?:\.\d+)?)\s*inch\b/g, function (x, v) { return cmNum(v) + ' cm'; });
+    s = s.replace(/(\d+(?:\.\d+)?)\s*in\b/g, function (x, v) { return cmNum(v) + ' cm'; });
+    return s;
+  }
+  function metricizeOutputs() {
+    if (units !== 'm') return;
+    resultEl.innerHTML = metricize(resultEl.innerHTML);
+    if (detailsEl) detailsEl.innerHTML = metricize(detailsEl.innerHTML);
+    if (tuneReadout) tuneReadout.textContent = metricize(tuneReadout.textContent);
+    if (zoomNote) zoomNote.textContent = metricize(zoomNote.textContent);
+    if (zoomVal) zoomVal.textContent = metricize(zoomVal.textContent);
+    if (sideSvg) sideSvg.innerHTML = metricize(sideSvg.innerHTML);
+  }
+  function setUnits(u) {
+    units = (u === 'm') ? 'm' : 'ft';
+    document.querySelectorAll('#place-tool .calc__slider-ends span').forEach(function (sp) {
+      if (!sp.dataset.orig) sp.dataset.orig = sp.textContent;
+      sp.textContent = (units === 'm') ? metricize(sp.dataset.orig) : sp.dataset.orig;
+    });
+    syncVals();
+    recalc();
+  }
+
+  /* Share the setup (screen size, model) with the other calculators. */
+  function shareState() {
+    if (!window.BPRoom) return;
+    var patch = { diag: state.size };
+    if (state.entry) patch.model = displayName(state.entry);
+    BPRoom.set(patch);
+  }
+
   /* ---------- Model data helpers ---------- */
   function displayName(e) { return e.b + ' ' + e.m; }
 
@@ -184,6 +229,14 @@
 
   /* ---------- Controls ---------- */
   function syncVals() {
+    if (units === 'm') {
+      VALS.dist.textContent = mNum(state.dist) + ' m';
+      VALS.size.textContent = cmNum(state.size) + ' cm';
+      VALS.offset.textContent = cmNum(state.offset) + ' cm';
+      VALS.height.textContent = cmNum(state.height) + ' cm';
+      VALS.screenBottom.textContent = cmNum(state.screenBottom) + ' cm';
+      return;
+    }
     VALS.dist.textContent = f1(state.dist) + ' ft';
     VALS.size.textContent = f0(state.size) + ' in';
     VALS.offset.textContent = f0(state.offset) + ' in';
@@ -447,6 +500,8 @@
       syncTune(0, 0, null);
       tuneReadout.textContent = '';
       drawViews(g, null, 'ok');
+      metricizeOutputs();
+      shareState();
       return;
     }
 
@@ -606,11 +661,49 @@
     }
 
     drawViews(g, correctedMode, tier);
+    metricizeOutputs();
+    shareState();
   }
+
+  /* ---------- Glue for js/room-sync.js ---------- */
+  window.BPPlacement = {
+    setUnits: setUnits,
+    getUnits: function () { return units; },
+    getState: function () {
+      return {
+        model: state.entry ? displayName(state.entry) : '',
+        size: state.size, dist: state.dist, offset: state.offset,
+        height: state.height, screenBottom: state.screenBottom, aim: state.aim
+      };
+    },
+    applyState: function (s) {
+      if (!s) return;
+      if (s.model) {
+        var found = null;
+        THROW.forEach(function (x) { if (displayName(x) === s.model) found = x; });
+        if (found) chooseModel(found);
+      }
+      ['size', 'dist', 'offset', 'height', 'screenBottom'].forEach(function (k) {
+        var v = parseFloat(s[k], 10);
+        if (isFinite(v) && SLIDERS[k]) {
+          state[k] = clamp(v, parseFloat(SLIDERS[k].min, 10), parseFloat(SLIDERS[k].max, 10));
+        }
+      });
+      syncSliders();
+      syncVals();
+      recalc();
+    }
+  };
 
   /* ---------- Init ---------- */
   if (countEl) countEl.textContent = THROW.length.toLocaleString('en-US');
   syncVals();
+  if (units === 'm') {
+    document.querySelectorAll('#place-tool .calc__slider-ends span').forEach(function (sp) {
+      if (!sp.dataset.orig) sp.dataset.orig = sp.textContent;
+      sp.textContent = metricize(sp.dataset.orig);
+    });
+  }
   var def = null;
   THROW.forEach(function (x) {
     if (x.b === 'XGIMI' && x.m === 'HORIZON 30 Pro') def = x;

@@ -1352,3 +1352,43 @@ html.a11y-motion { scroll-behavior: auto !important; }
 html { scroll-padding-top: 120px; }
 /* Keep every focusable element clear of the sticky header when scrolled into view */
 a, button, input, select, textarea, [tabindex] { scroll-margin-top: 130px; }
+
+/* ---------- Calculator upgrades (Dec 2026): shared setup, export, print ---------- */
+
+/* Seating standards range bar (placement calculator, step 5) */
+.bp-rangebar { position: relative; height: 34px; margin: 14px 0 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+.bp-rangebar__band { position: absolute; top: 0; bottom: 0; }
+.bp-rangebar__band--smpte { background: rgba(37, 99, 235, 0.14); border-radius: 8px 0 0 8px; }
+.bp-rangebar__band--thx { background: rgba(46, 125, 91, 0.30); }
+.bp-rangebar__marker { position: absolute; top: -5px; bottom: -5px; width: 3px; background: var(--navy); border-radius: 2px; }
+.bp-rangebar__marker::after { content: "You"; position: absolute; top: -17px; left: 50%; transform: translateX(-50%); font-size: 11px; font-weight: 700; color: var(--navy); letter-spacing: 0.04em; }
+.bp-rangebar__scale { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.bp-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); margin-top: 8px; }
+.bp-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.bp-legend .sw-smpte { background: rgba(37, 99, 235, 0.25); }
+.bp-legend .sw-thx { background: rgba(46, 125, 91, 0.45); }
+
+/* Fit finder + email-my-plan blocks */
+.bp-select { font: inherit; font-size: 15px; padding: 9px 12px; border: 1.5px solid var(--navy); border-radius: 8px; background: var(--white); color: var(--ink); max-width: 100%; }
+.bp-tools-row { display: flex; flex-wrap: wrap; gap: 16px 24px; margin: 14px 0 4px; }
+.bp-tools-row label { display: block; font-weight: 600; color: var(--navy); font-size: 14.5px; margin-bottom: 6px; }
+.plan-email { margin-top: 44px; border-top: 1px solid var(--line); padding-top: 28px; max-width: 700px; }
+.plan-email h3 { font-family: var(--serif); color: var(--navy); font-size: 22px; margin: 0 0 8px; }
+
+/* Print: calculator pages print as a clean plan sheet. The throw and golf
+   calculators build their own print sheets (body.printing-calc /
+   body.printing-golf above); these generic rules cover direct printing of
+   the placement, brightness and size-comparison pages. */
+@media print {
+  body:not(.printing-calc):not(.printing-golf) .site-header,
+  body:not(.printing-calc):not(.printing-golf) .site-footer,
+  body:not(.printing-calc):not(.printing-golf) .nav-toggle,
+  body:not(.printing-calc):not(.printing-golf) button,
+  body:not(.printing-calc):not(.printing-golf) input[type="range"],
+  body:not(.printing-calc):not(.printing-golf) .calc__export-row,
+  body:not(.printing-calc):not(.printing-golf) .plan-email,
+  body:not(.printing-calc):not(.printing-golf) .hero { display: none !important; }
+  body:not(.printing-calc):not(.printing-golf) { background: #fff; color: #111; }
+  body:not(.printing-calc):not(.printing-golf) svg { max-width: 100%; height: auto; }
+  body:not(.printing-calc):not(.printing-golf) .section { padding: 12px 0; }
+}
