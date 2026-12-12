@@ -1,0 +1,585 @@
+{
+  "verified": "December 11, 2026",
+  "deals": [
+    {
+      "id": "wupro-gallery-soft-gray-matte-fixed-frame",
+      "brand": "WUPRO Buy",
+      "model": "Gallery Soft Gray Matte Fixed Frame",
+      "category": "screens",
+      "regular": null,
+      "deal": 399,
+      "ends": null,
+      "updated": "2026-12-12T03:04:00Z"
+    },
+    {
+      "id": "wupro-leapex-cbsp-floor-rising",
+      "brand": "WUPRO Buy",
+      "model": "LeApex CBSP Floor Rising",
+      "category": "screens",
+      "regular": null,
+      "deal": 1399,
+      "ends": null,
+      "updated": "2026-12-12T03:04:00Z"
+    },
+    {
+      "id": "wupro-gallery-lenticular-lt-clr-120-inch",
+      "brand": "WUPRO Buy",
+      "model": "Gallery Lenticular LT CLR 120 Inch",
+      "category": "screens",
+      "regular": 1599,
+      "deal": 1199,
+      "ends": null,
+      "updated": "2026-12-12T03:04:00Z"
+    },
+    {
+      "id": "benq-th575i",
+      "brand": "BenQ",
+      "model": "TH575i",
+      "category": "projectors",
+      "regular": 649,
+      "deal": 499,
+      "ends": null,
+      "updated": "2026-12-11T17:53:00Z"
+    },
+    {
+      "id": "benq-tk705i",
+      "brand": "BenQ",
+      "model": "TK705i",
+      "category": "projectors",
+      "regular": 1599,
+      "deal": 1399,
+      "ends": null,
+      "updated": "2026-12-11T17:53:00Z"
+    },
+    {
+      "id": "benq-tk705sti",
+      "brand": "BenQ",
+      "model": "TK705STi",
+      "category": "projectors",
+      "regular": 1799,
+      "deal": 1599,
+      "ends": null,
+      "updated": "2026-12-11T17:53:00Z"
+    },
+    {
+      "id": "benq-x500i",
+      "brand": "BenQ",
+      "model": "X500i",
+      "category": "projectors",
+      "regular": 1699,
+      "deal": 1499,
+      "ends": null,
+      "updated": "2026-12-11T17:53:00Z"
+    },
+    {
+      "id": "benq-tk710",
+      "brand": "BenQ",
+      "model": "TK710",
+      "category": "projectors",
+      "regular": 1999,
+      "deal": 1799,
+      "ends": null,
+      "updated": "2026-12-11T17:53:00Z"
+    },
+    {
+      "id": "benq-x3100i",
+      "brand": "BenQ",
+      "model": "X3100i",
+      "category": "projectors",
+      "regular": 1999,
+      "deal": 1799,
+      "ends": null,
+      "updated": "2026-12-11T17:53:00Z"
+    },
+    {
+      "id": "benq-w2720i",
+      "brand": "BenQ",
+      "model": "W2720i",
+      "category": "projectors",
+      "regular": 1999,
+      "deal": 1799,
+      "ends": null,
+      "updated": "2026-12-11T17:53:00Z"
+    },
+    {
+      "id": "benq-lh830st",
+      "brand": "BenQ",
+      "model": "LH830ST",
+      "category": "projectors",
+      "regular": 1999,
+      "deal": 1899,
+      "ends": null,
+      "updated": "2026-12-11T17:53:00Z"
+    },
+    {
+      "id": "nothing-projector-black-series-fixed-frame-screen",
+      "brand": "Nothing Projector",
+      "model": "Black Series Fixed Frame Screen",
+      "category": "screens",
+      "regular": null,
+      "deal": 594.15,
+      "ends": null,
+      "updated": "2026-12-11T15:15:00Z"
+    },
+    {
+      "id": "nothing-projector-black-series-floor-rising-screen",
+      "brand": "Nothing Projector",
+      "model": "Black Series Floor Rising Screen",
+      "category": "screens",
+      "regular": null,
+      "deal": 1189.15,
+      "ends": null,
+      "updated": "2026-12-11T15:15:00Z"
+    },
+    {
+      "id": "nothing-projector-matte-white-floor-rising-screen",
+      "brand": "Nothing Projector",
+      "model": "Matte White Floor Rising Screen",
+      "category": "screens",
+      "regular": null,
+      "deal": 559.2,
+      "ends": null,
+      "updated": "2026-12-11T15:15:00Z"
+    },
+    {
+      "id": "nothing-projector-132-inch-lenticular-screen",
+      "brand": "Nothing Projector",
+      "model": "132 Inch Lenticular Screen",
+      "category": "screens",
+      "regular": null,
+      "deal": 1104.15,
+      "ends": null,
+      "updated": "2026-12-11T15:15:00Z"
+    },
+    {
+      "id": "nothing-projector-shore-smart-lift-cabinet",
+      "brand": "Nothing Projector",
+      "model": "Shore Smart Lift Cabinet",
+      "category": "accessories",
+      "regular": 859,
+      "deal": 799,
+      "ends": null,
+      "updated": "2026-12-11T15:15:00Z"
+    },
+    {
+      "id": "nothing-projector-shore-flip-design-matte-cabinet",
+      "brand": "Nothing Projector",
+      "model": "Shore Flip Design Matte Cabinet",
+      "category": "accessories",
+      "regular": 4599,
+      "deal": 4159,
+      "ends": null,
+      "updated": "2026-12-11T15:15:00Z"
+    },
+    {
+      "id": "nothing-projector-shore-black-flat-pack-cabinet",
+      "brand": "Nothing Projector",
+      "model": "Shore Black Flat Pack Cabinet",
+      "category": "accessories",
+      "regular": 1999,
+      "deal": 1799,
+      "ends": null,
+      "updated": "2026-12-11T15:15:00Z"
+    },
+    {
+      "id": "bluetti-elite-100-v2",
+      "brand": "BLUETTI",
+      "model": "Elite 100 V2",
+      "category": "power",
+      "regular": null,
+      "deal": 549,
+      "ends": "Dec 19",
+      "updated": "2026-12-11T15:15:00Z"
+    },
+    {
+      "id": "bluetti-elite-200-v2",
+      "brand": "BLUETTI",
+      "model": "Elite 200 V2",
+      "category": "power",
+      "regular": null,
+      "deal": 949,
+      "ends": "Dec 19",
+      "updated": "2026-12-11T15:15:00Z"
+    },
+    {
+      "id": "bluetti-elite-200-mini",
+      "brand": "BLUETTI",
+      "model": "Elite 200 mini",
+      "category": "power",
+      "regular": 899,
+      "deal": 799,
+      "ends": "Dec 15",
+      "updated": "2026-12-11T15:15:00Z"
+    },
+    {
+      "id": "bluetti-apex-300",
+      "brand": "BLUETTI",
+      "model": "Apex 300",
+      "category": "power",
+      "regular": null,
+      "deal": 1699,
+      "ends": "Dec 19",
+      "updated": "2026-12-11T15:15:00Z"
+    },
+    {
+      "id": "ecoflow-river-260-gen4",
+      "brand": "EcoFlow",
+      "model": "RIVER 260 Gen4",
+      "category": "power",
+      "regular": 399,
+      "deal": 229,
+      "ends": "Dec 25",
+      "updated": "2026-12-11T15:15:00Z"
+    },
+    {
+      "id": "ecoflow-river-520-gen4",
+      "brand": "EcoFlow",
+      "model": "RIVER 520 Gen4",
+      "category": "power",
+      "regular": 569,
+      "deal": 309,
+      "ends": "Dec 25",
+      "updated": "2026-12-11T15:15:00Z"
+    },
+    {
+      "id": "av-access-4kex70-arc-h2",
+      "brand": "AV Access",
+      "model": "4KEX70-ARC-H2 HDMI Extender",
+      "category": "accessories",
+      "regular": null,
+      "deal": 259.99,
+      "ends": null,
+      "updated": "2026-12-11T15:15:00Z"
+    },
+    {
+      "id": "av-access-earc100",
+      "brand": "AV Access",
+      "model": "eARC100 Audio Extender",
+      "category": "accessories",
+      "regular": null,
+      "deal": 149.99,
+      "ends": null,
+      "updated": "2026-12-11T15:15:00Z"
+    },
+    {
+      "id": "jmgo-n1s-4k",
+      "brand": "JMGO",
+      "model": "N1S 4K",
+      "category": "projectors",
+      "regular": 999,
+      "deal": 729,
+      "ends": null,
+      "updated": "2026-12-11T15:15:00Z"
+    },
+    {
+      "id": "jmgo-n1s-ultra",
+      "brand": "JMGO",
+      "model": "N1S Ultra",
+      "category": "projectors",
+      "regular": 2499,
+      "deal": 999,
+      "ends": null,
+      "updated": "2026-12-11T15:15:00Z"
+    },
+    {
+      "id": "jmgo-n1s-ultimate",
+      "brand": "JMGO",
+      "model": "N1S Ultimate",
+      "category": "projectors",
+      "regular": null,
+      "deal": 1199,
+      "ends": null,
+      "updated": "2026-12-11T15:15:00Z"
+    },
+    {
+      "id": "jmgo-n3-ultimate",
+      "brand": "JMGO",
+      "model": "N3 Ultimate",
+      "category": "projectors",
+      "regular": 2999,
+      "deal": 1899,
+      "ends": null,
+      "updated": "2026-12-11T15:15:00Z"
+    },
+    {
+      "id": "jmgo-iris-ultra",
+      "brand": "JMGO",
+      "model": "IRIS Ultra",
+      "category": "projectors",
+      "regular": null,
+      "deal": 1899,
+      "ends": null,
+      "updated": "2026-12-11T15:15:00Z"
+    },
+    {
+      "id": "jmgo-iris-ultra-max",
+      "brand": "JMGO",
+      "model": "IRIS Ultra Max",
+      "category": "projectors",
+      "regular": null,
+      "deal": 2999,
+      "ends": null,
+      "updated": "2026-12-11T15:15:00Z"
+    },
+    {
+      "id": "jmgo-picoplay",
+      "brand": "JMGO",
+      "model": "PicoPlay",
+      "category": "projectors",
+      "regular": 449,
+      "deal": 199,
+      "ends": null,
+      "updated": "2026-12-11T15:15:00Z"
+    },
+    {
+      "id": "jmgo-picoflix",
+      "brand": "JMGO",
+      "model": "PicoFlix",
+      "category": "projectors",
+      "regular": 599,
+      "deal": 279,
+      "ends": null,
+      "updated": "2026-12-11T15:15:00Z"
+    },
+    {
+      "id": "jmgo-n3-se",
+      "brand": "JMGO",
+      "model": "N3 SE",
+      "category": "projectors",
+      "regular": 749,
+      "deal": 549,
+      "ends": null,
+      "updated": "2026-12-11T15:15:00Z"
+    },
+    {
+      "id": "jmgo-o2s-ultra",
+      "brand": "JMGO",
+      "model": "O2S Ultra",
+      "category": "projectors",
+      "regular": 2999,
+      "deal": 1999,
+      "ends": null,
+      "updated": "2026-12-11T15:15:00Z"
+    },
+    {
+      "id": "xgimi-titan-noir",
+      "brand": "XGIMI",
+      "model": "TITAN Noir",
+      "category": "projectors",
+      "regular": 3999,
+      "deal": 2799,
+      "ends": "Dec 20",
+      "updated": "2026-12-11T15:15:00Z"
+    },
+    {
+      "id": "xgimi-titan-noir-pro",
+      "brand": "XGIMI",
+      "model": "TITAN Noir Pro",
+      "category": "projectors",
+      "regular": 4999,
+      "deal": 3699,
+      "ends": "Dec 20",
+      "updated": "2026-12-11T15:15:00Z"
+    },
+    {
+      "id": "xgimi-titan-noir-max",
+      "brand": "XGIMI",
+      "model": "TITAN Noir Max",
+      "category": "projectors",
+      "regular": 5999,
+      "deal": 4999,
+      "ends": "Dec 20",
+      "updated": "2026-12-11T15:15:00Z"
+    },
+    {
+      "id": "xgimi-horizon-20-pro",
+      "brand": "XGIMI",
+      "model": "HORIZON 20 Pro",
+      "category": "projectors",
+      "regular": 2499,
+      "deal": 1599,
+      "ends": "Dec 20",
+      "updated": "2026-12-11T15:15:00Z"
+    },
+    {
+      "id": "xgimi-horizon-20-max",
+      "brand": "XGIMI",
+      "model": "HORIZON 20 Max",
+      "category": "projectors",
+      "regular": 2999,
+      "deal": 2099,
+      "ends": "Dec 20",
+      "updated": "2026-12-11T15:15:00Z"
+    },
+    {
+      "id": "xgimi-mogo-4-laser",
+      "brand": "XGIMI",
+      "model": "MoGo 4 Laser",
+      "category": "projectors",
+      "regular": 799,
+      "deal": 539,
+      "ends": "Dec 20",
+      "updated": "2026-12-11T15:15:00Z"
+    },
+    {
+      "id": "xgimi-elfin-flip-4k",
+      "brand": "XGIMI",
+      "model": "Elfin Flip 4K",
+      "category": "projectors",
+      "regular": null,
+      "deal": 799,
+      "ends": "Dec 20",
+      "updated": "2026-12-11T15:15:00Z"
+    },
+    {
+      "id": "xgimi-elfin-flip-plus",
+      "brand": "XGIMI",
+      "model": "Elfin Flip Plus",
+      "category": "projectors",
+      "regular": null,
+      "deal": 299,
+      "ends": "Dec 20",
+      "updated": "2026-12-11T15:15:00Z"
+    },
+    {
+      "id": "valerion-visionmaster-pro-2",
+      "brand": "Valerion",
+      "model": "VisionMaster Pro 2",
+      "category": "projectors",
+      "regular": null,
+      "deal": 1899,
+      "ends": "Dec 25",
+      "updated": "2026-12-11T15:15:00Z"
+    },
+    {
+      "id": "valerion-visionmaster-max",
+      "brand": "Valerion",
+      "model": "VisionMaster Max",
+      "category": "projectors",
+      "regular": null,
+      "deal": 2899,
+      "ends": "Dec 25",
+      "updated": "2026-12-11T15:15:00Z"
+    },
+    {
+      "id": "optoma-pk32",
+      "brand": "Optoma",
+      "model": "PK32",
+      "category": "projectors",
+      "regular": 1299,
+      "deal": 599,
+      "ends": null,
+      "updated": "2026-12-11T15:15:00Z"
+    },
+    {
+      "id": "hisense-px4-pro",
+      "brand": "Hisense",
+      "model": "PX4 Pro",
+      "category": "projectors",
+      "regular": null,
+      "deal": 2999.99,
+      "ends": null,
+      "updated": "2026-12-11T15:15:00Z"
+    },
+    {
+      "id": "jvc-dla-nz500",
+      "brand": "JVC",
+      "model": "DLA-NZ500",
+      "category": "projectors",
+      "regular": 6999.95,
+      "deal": 5999.95,
+      "ends": null,
+      "updated": "2026-12-11T15:15:00Z"
+    },
+    {
+      "id": "jvc-dla-nz700",
+      "brand": "JVC",
+      "model": "DLA-NZ700",
+      "category": "projectors",
+      "regular": 9999.95,
+      "deal": 7999.95,
+      "ends": null,
+      "updated": "2026-12-11T15:15:00Z"
+    },
+    {
+      "id": "epson-pro-cinema-ls12000",
+      "brand": "Epson",
+      "model": "Pro Cinema LS12000",
+      "category": "projectors",
+      "regular": null,
+      "deal": 5999,
+      "ends": null,
+      "updated": "2026-12-11T15:15:00Z"
+    },
+    {
+      "id": "epson-qb1000",
+      "brand": "Epson",
+      "model": "QB1000",
+      "category": "projectors",
+      "regular": null,
+      "deal": 8499,
+      "ends": null,
+      "updated": "2026-12-11T15:15:00Z"
+    },
+    {
+      "id": "optoma-uhz36",
+      "brand": "Optoma",
+      "model": "UHZ36",
+      "category": "projectors",
+      "regular": null,
+      "deal": 1049,
+      "ends": "Dec 22",
+      "updated": "2026-12-11T15:15:00Z"
+    },
+    {
+      "id": "hisense-c3",
+      "brand": "Hisense",
+      "model": "C3",
+      "category": "projectors",
+      "regular": 1999.99,
+      "deal": 1499.99,
+      "ends": null,
+      "updated": "2026-12-02T00:00:00Z"
+    },
+    {
+      "id": "hisense-m2-pro",
+      "brand": "Hisense",
+      "model": "M2 Pro",
+      "category": "projectors",
+      "regular": 1299.99,
+      "deal": 949,
+      "ends": null,
+      "updated": "2026-12-02T00:00:00Z"
+    },
+    {
+      "id": "soundcore-nebula-p1",
+      "brand": "Soundcore",
+      "model": "Nebula P1",
+      "category": "projectors",
+      "regular": 799,
+      "deal": 599,
+      "ends": null,
+      "updated": "2026-12-02T00:00:00Z"
+    },
+    {
+      "id": "jmgo-iris-ultra-max-amazon",
+      "brand": "JMGO",
+      "model": "IRIS Ultra Max",
+      "category": "projectors",
+      "regular": 3499,
+      "deal": 2999,
+      "ends": null,
+      "updated": "2026-12-02T00:00:00Z"
+    },
+    {
+      "id": "xgimi-halo-plus-with-desktop-stand",
+      "brand": "XGIMI",
+      "model": "Halo+ with Desktop Stand",
+      "category": "projectors",
+      "regular": null,
+      "deal": 529.19,
+      "ends": null,
+      "updated": "2026-12-02T00:00:00Z"
+    }
+  ]
+}
