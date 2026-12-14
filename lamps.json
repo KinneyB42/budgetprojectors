@@ -98447,6 +98447,26 @@
       "manualUrl": null,
       "source": "https://projectorlampsusa.com/teklamps-compatible-lamp-for-the-dream-vision-starlight1.html",
       "discontinued": false
+    },
+    {
+      "id": "dream-vision-dv-lc-five",
+      "brand": "Dream Vision",
+      "model": "DV LC Five",
+      "lightSource": "lamp",
+      "lampPart": "LAMPLC5",
+      "lampPartAlt": [],
+      "lampSoldAs": "housing",
+      "lampWatts": 150,
+      "ratedHoursEco": null,
+      "ratedHoursNormal": null,
+      "replaceableByOwner": true,
+      "lampPrice": null,
+      "lampUrl": "https://projectorlampsusa.com/teklamps-compatible-lamp-for-the-dream-vision-dv-lc5.html",
+      "filterPart": null,
+      "filterIntervalHours": null,
+      "manualUrl": null,
+      "source": "https://projectorlampsusa.com/teklamps-compatible-lamp-for-the-dream-vision-dv-lc5.html",
+      "discontinued": false
     }
   ]
 }
