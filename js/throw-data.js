@@ -852,7 +852,7 @@ window.THROW_DATA = [
   {b: "Epson", m: "LightScene EV-105", t: [1.38, 2.19], lm: 2000},
   {b: "Epson", m: "PowerLite W75", t: [1.43, 1.43], lm: 2000},
   {b: "Epson", m: "PowerLite L210SF", t: [0.45, 0.45], lm: 4000},
-  {b: "Epson", m: "Pro Cinema LS9000", t: [1.35, 2.84], lm: 1300},
+  {b: "Epson", m: "Pro Cinema LS9000", t: [1.35, 2.84], lm: 2200},
   {b: "Epson", m: "QB1000B", t: [1.35, 2.84], lm: 3300},
   {b: "Epson", m: "PowerLite 1795F", t: [1.02, 1.23], lm: 3200},
   {b: "Epson", m: "PowerLite 685W", t: [0.28, 0.28], lm: 3500},
