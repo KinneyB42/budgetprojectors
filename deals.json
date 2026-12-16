@@ -1,6 +1,66 @@
 {
-  "verified": "December 15, 2026",
+  "verified": "December 16, 2026",
   "deals": [
+    {
+      "id": "nothing-projector-black-series-fixed-frame-screen",
+      "brand": "Nothing Projector",
+      "model": "Black Series Fixed Frame Screen",
+      "category": "screens",
+      "regular": null,
+      "deal": 559.2,
+      "ends": null,
+      "updated": "2026-12-16T15:15:00Z"
+    },
+    {
+      "id": "nothing-projector-132-inch-lenticular-screen",
+      "brand": "Nothing Projector",
+      "model": "132 Inch Lenticular Screen",
+      "category": "screens",
+      "regular": null,
+      "deal": 1039.2,
+      "ends": null,
+      "updated": "2026-12-16T15:15:00Z"
+    },
+    {
+      "id": "hisense-c3",
+      "brand": "Hisense",
+      "model": "C3",
+      "category": "projectors",
+      "regular": 1999.99,
+      "deal": 1599,
+      "ends": null,
+      "updated": "2026-12-16T15:15:00Z"
+    },
+    {
+      "id": "hisense-m2-pro",
+      "brand": "Hisense",
+      "model": "M2 Pro",
+      "category": "projectors",
+      "regular": 1299.99,
+      "deal": 997.99,
+      "ends": null,
+      "updated": "2026-12-16T15:15:00Z"
+    },
+    {
+      "id": "soundcore-nebula-p1",
+      "brand": "Soundcore",
+      "model": "Nebula P1",
+      "category": "projectors",
+      "regular": 799,
+      "deal": 549,
+      "ends": null,
+      "updated": "2026-12-16T15:15:00Z"
+    },
+    {
+      "id": "xgimi-halo-plus-with-desktop-stand",
+      "brand": "XGIMI",
+      "model": "Halo+ with Desktop Stand",
+      "category": "projectors",
+      "regular": null,
+      "deal": 458.63,
+      "ends": null,
+      "updated": "2026-12-16T15:15:00Z"
+    },
     {
       "id": "wupro-gallery-soft-gray-matte-fixed-frame",
       "brand": "WUPRO Buy",
@@ -112,16 +172,6 @@
       "updated": "2026-12-11T17:53:00Z"
     },
     {
-      "id": "nothing-projector-black-series-fixed-frame-screen",
-      "brand": "Nothing Projector",
-      "model": "Black Series Fixed Frame Screen",
-      "category": "screens",
-      "regular": null,
-      "deal": 594.15,
-      "ends": null,
-      "updated": "2026-12-11T15:15:00Z"
-    },
-    {
       "id": "nothing-projector-black-series-floor-rising-screen",
       "brand": "Nothing Projector",
       "model": "Black Series Floor Rising Screen",
@@ -138,16 +188,6 @@
       "category": "screens",
       "regular": null,
       "deal": 559.2,
-      "ends": null,
-      "updated": "2026-12-11T15:15:00Z"
-    },
-    {
-      "id": "nothing-projector-132-inch-lenticular-screen",
-      "brand": "Nothing Projector",
-      "model": "132 Inch Lenticular Screen",
-      "category": "screens",
-      "regular": null,
-      "deal": 1104.15,
       "ends": null,
       "updated": "2026-12-11T15:15:00Z"
     },
@@ -199,16 +239,6 @@
       "regular": null,
       "deal": 949,
       "ends": "Dec 19",
-      "updated": "2026-12-11T15:15:00Z"
-    },
-    {
-      "id": "bluetti-elite-200-mini",
-      "brand": "BLUETTI",
-      "model": "Elite 200 mini",
-      "category": "power",
-      "regular": 899,
-      "deal": 799,
-      "ends": "Dec 15",
       "updated": "2026-12-11T15:15:00Z"
     },
     {
@@ -532,52 +562,12 @@
       "updated": "2026-12-11T15:15:00Z"
     },
     {
-      "id": "hisense-c3",
-      "brand": "Hisense",
-      "model": "C3",
-      "category": "projectors",
-      "regular": 1999.99,
-      "deal": 1499.99,
-      "ends": null,
-      "updated": "2026-12-02T00:00:00Z"
-    },
-    {
-      "id": "hisense-m2-pro",
-      "brand": "Hisense",
-      "model": "M2 Pro",
-      "category": "projectors",
-      "regular": 1299.99,
-      "deal": 949,
-      "ends": null,
-      "updated": "2026-12-02T00:00:00Z"
-    },
-    {
-      "id": "soundcore-nebula-p1",
-      "brand": "Soundcore",
-      "model": "Nebula P1",
-      "category": "projectors",
-      "regular": 799,
-      "deal": 599,
-      "ends": null,
-      "updated": "2026-12-02T00:00:00Z"
-    },
-    {
       "id": "jmgo-iris-ultra-max-amazon",
       "brand": "JMGO",
       "model": "IRIS Ultra Max",
       "category": "projectors",
       "regular": 3499,
       "deal": 2999,
-      "ends": null,
-      "updated": "2026-12-02T00:00:00Z"
-    },
-    {
-      "id": "xgimi-halo-plus-with-desktop-stand",
-      "brand": "XGIMI",
-      "model": "Halo+ with Desktop Stand",
-      "category": "projectors",
-      "regular": null,
-      "deal": 529.19,
       "ends": null,
       "updated": "2026-12-02T00:00:00Z"
     }
