@@ -1,6 +1,16 @@
 {
-  "verified": "December 16, 2026",
+  "verified": "December 17, 2026",
   "deals": [
+    {
+      "id": "nothing-projector-black-series-floor-rising-screen",
+      "brand": "Nothing Projector",
+      "model": "Black Series Floor Rising Screen",
+      "category": "screens",
+      "regular": null,
+      "deal": 1119.2,
+      "ends": null,
+      "updated": "2026-12-17T15:15:00Z"
+    },
     {
       "id": "nothing-projector-black-series-fixed-frame-screen",
       "brand": "Nothing Projector",
@@ -170,16 +180,6 @@
       "deal": 1899,
       "ends": null,
       "updated": "2026-12-11T17:53:00Z"
-    },
-    {
-      "id": "nothing-projector-black-series-floor-rising-screen",
-      "brand": "Nothing Projector",
-      "model": "Black Series Floor Rising Screen",
-      "category": "screens",
-      "regular": null,
-      "deal": 1189.15,
-      "ends": null,
-      "updated": "2026-12-11T15:15:00Z"
     },
     {
       "id": "nothing-projector-matte-white-floor-rising-screen",
