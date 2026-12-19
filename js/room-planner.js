@@ -39,7 +39,65 @@
     mountStyle: 'ceiling',
     layout: '5.1.4',
     rows: 1,
-    layers: { projector: true, speakers: true, seating: true, acoustics: true }
+    layers: { projector: true, speakers: true, seating: true, acoustics: true },
+    env: 'dedicated',
+    inventory: [],
+    spkType: 'box',
+    wiring: 'wired'
+  };
+
+  /* Environment profiles: presentation targets on the same math. Each
+     profile sets the foot-lambert figure the brightness verdict aims
+     for, a default screen gain, and short notes. Dedicated keeps the
+     SMPTE 12-22 fL cinema band; golf follows the golf calculator's
+     foot-lambert guidance on a grey impact screen. */
+  var ENVS = {
+    dedicated: {
+      label: 'Dedicated theater', flTarget: 22, gainDefault: 1.0,
+      blurb: 'Judged on the SMPTE cinema range, 12\u201322 foot-lamberts.',
+      gainNote: 'For a dedicated theater, a 1.0 gain matte white screen is the standard suggestion.',
+      brightNote: '', spkNote: ''
+    },
+    living: {
+      label: 'Living room', flTarget: 30, gainDefault: 0.9,
+      blurb: 'Brighter target: about 30 foot-lamberts or more, and an ALR screen is the usual suggestion.',
+      gainNote: 'For a living room, an ALR screen around 0.8 to 1.0 gain is the usual suggestion.',
+      brightNote: 'Ambient light washes the picture out, so a living room needs more brightness than a dark theater.',
+      spkNote: ''
+    },
+    bedroom: {
+      label: 'Bedroom', flTarget: 25, gainDefault: 1.0,
+      blurb: 'Brighter target: about 25 foot-lamberts or more.',
+      gainNote: 'For a bedroom, a plain 1.0 gain white screen is the usual suggestion.',
+      brightNote: 'A bedroom rarely goes fully dark, so it needs more brightness than a dedicated theater.',
+      spkNote: ''
+    },
+    backyard: {
+      label: 'Backyard / outdoors', flTarget: 40, gainDefault: 1.0,
+      blurb: 'Brightest target: about 40 foot-lamberts or more, and really an after-dark setup.',
+      gainNote: 'Outdoors, a portable screen is the typical pick.',
+      brightNote: 'Outdoor projection is really an after-dark activity unless the projector is very bright.',
+      spkNote: 'Outdoors, a portable speaker or soundbar is typical \u2014 a full Dolby layout is not drawn.'
+    },
+    golf: {
+      label: 'Golf simulator', flTarget: 30, gainDefault: 1.0,
+      blurb: 'Judged on foot-lamberts like the golf simulator calculator: about 30 or more.',
+      gainNote: 'A golf sim uses an impact screen; brightness is judged on foot-lamberts, like the golf calculator.',
+      brightNote: 'On a grey impact screen with any light in the room, under about 30 foot-lamberts looks dim \u2014 the same guidance the golf simulator calculator uses.',
+      spkNote: 'In a golf sim, a portable speaker or soundbar is typical \u2014 a full Dolby layout is not drawn.'
+    }
+  };
+
+  var INV_LABELS = {
+    projector: 'Projector', receiver: 'Receiver', screen: 'Screen',
+    speakers: 'Speakers', subwoofer: 'Subwoofer', streamer: 'Streaming device'
+  };
+  var SPK_TYPE_LABELS = {
+    box: 'Regular box speakers (bookshelf/floor-standing)',
+    inceiling: 'In-ceiling', inwall: 'In-wall', mix: 'A mix'
+  };
+  var WIRING_LABELS = {
+    wired: 'Speaker wire (wired)', wireless: 'Wireless', unsure: 'Not sure yet'
   };
 
   /* ---------- Units / formatting (canonical values are imperial) ---------- */
@@ -127,6 +185,22 @@
     return (g.wIn / 2) / Math.tan(deg * Math.PI / 360) / 12;
   }
 
+  /* Brightness verdict for the chosen environment. Same foot-lambert
+     figure everywhere; only the target it is judged against changes. */
+  function brightnessBand(g) {
+    var env = ENVS[S.env] || ENVS.dedicated, fl = g.fl;
+    if (S.env === 'dedicated') {
+      if (fl < 12) return 'Under SMPTE\u2019s 12\u201322 fL cinema range \u2014 expect a dim picture in a dark room. A smaller screen or a brighter projector fixes it.';
+      if (fl <= 22) return 'Inside SMPTE\u2019s 12\u201322 fL cinema range \u2014 right where a dark theater should be.';
+      if (fl <= 35) return 'Brighter than the cinema range \u2014 in the dark you will likely run a lower lamp or eco mode.';
+      return 'Very bright for this screen \u2014 in the dark, contrast matters more than more lumens.';
+    }
+    var t = env.flTarget, name = env.label.toLowerCase();
+    if (fl >= t) return 'Bright enough for a ' + name + ' \u2014 the target here is about ' + t + ' foot-lamberts or more. ' + env.brightNote;
+    if (fl >= t * 0.75) return 'Close, but under the roughly ' + t + ' foot-lamberts a ' + name + ' wants. A smaller screen or a brighter projector gets you there. ' + env.brightNote;
+    return 'Not bright enough for a ' + name + ' \u2014 you want roughly ' + t + ' foot-lamberts or more here. ' + env.brightNote;
+  }
+
   /* ---------- Speakers (Dolby angles from the main listening position) ---------- */
   /* Room coords in feet: x = 0..roomW left to right facing the screen,
      z = 0 at the screen wall, growing toward the back wall. Angles are
@@ -166,10 +240,15 @@
       add('RR', rayPoint(mlp, 140, 60, g), 'surr');
     }
     if (S.layout === '5.1.4' || S.layout === '7.1.4') {
-      add('H', { x: L.x, z: 0.65 }, 'height');
-      add('H', { x: R.x, z: 0.65 }, 'height');
-      add('H', { x: L.x, z: Math.min(g.roomL - 0.6, g.seat + 2.5) }, 'height');
-      add('H', { x: R.x, z: Math.min(g.roomL - 0.6, g.seat + 2.5) }, 'height');
+      /* In-wall heights sit on the front and rear walls; every other
+         speaker type uses the ceiling positions. */
+      var hF = S.spkType === 'inwall' ? 0.15 : 0.65;
+      var hR = S.spkType === 'inwall' ? Math.max(0.15, g.roomL - 0.15)
+                                      : Math.min(g.roomL - 0.6, g.seat + 2.5);
+      add('H', { x: L.x, z: hF }, 'height');
+      add('H', { x: R.x, z: hF }, 'height');
+      add('H', { x: L.x, z: hR }, 'height');
+      add('H', { x: R.x, z: hR }, 'height');
     }
     return spk;
   }
@@ -381,13 +460,7 @@
         lines.push('<li style="color:' + RED + '"><strong>Past the back wall.</strong> The mount distance is longer than the room. The projector cannot sit there.</li>');
       }
       if (g.fl) {
-        var nits = Math.round(g.fl * 3.426);
-        var band;
-        if (g.fl < 12) band = 'Under SMPTE\u2019s 12\u201322 fL cinema range \u2014 expect a dim picture in a dark room. A smaller screen, a higher-gain screen, or a brighter projector fixes it.';
-        else if (g.fl <= 22) band = 'Inside SMPTE\u2019s 12\u201322 fL cinema range \u2014 right where a dark theater should be.';
-        else if (g.fl <= 35) band = 'Brighter than the cinema range \u2014 good for a living room with some light in it. In a dark room you will likely run it in a lower lamp or eco mode.';
-        else band = 'Very bright for this screen \u2014 plenty for lights-on viewing. In the dark, extra lumens past this point buy nothing; contrast matters more.';
-        lines.push('<li><strong>Brightness: about ' + Math.round(g.fl) + ' foot-lamberts</strong> (' + nits + ' nits) from ' + g.lumens.toLocaleString('en-US') + ' published lumens on a ' + f1(g.gain) + ' gain screen. ' + band + '</li>');
+        lines.push('<li><strong>Brightness: about ' + Math.round(g.fl) + ' foot-lamberts</strong> from ' + g.lumens.toLocaleString('en-US') + ' published lumens on a ' + f1(g.gain) + ' gain screen. ' + brightnessBand(g) + '</li>');
       } else {
         lines.push('<li>No published lumen figure for this model \u2014 type the manufacturer\u2019s number in the lumens box above and the brightness line appears here.</li>');
       }
@@ -410,7 +483,7 @@
     else bandTxt = 'That is under SMPTE\u2019s 30\u00B0 minimum \u2014 from here the picture will feel small. Move the seat closer or go bigger.';
     var seatWarn = g.seat > g.roomL - 0.5 ? ' <strong>Careful: the main seat is at or past the back wall of this room.</strong>' : '';
     $('rp-seat-readout').innerHTML = 'Viewing angle from the main seat: <strong>' + f1(ang) + '&deg;</strong>. ' + bandTxt +
-      '<br>SMPTE 30&deg; reaches out to ' + fmtFt(d30) + '. The THX range for this screen is ' + fmtFt(d40) + ' to ' + fmtFt(d36) + '.' + seatWarn;
+      '<br>THX range for this screen: ' + fmtFt(d40) + ' to ' + fmtFt(d36) + ' \u00B7 SMPTE 30&deg; out to ' + fmtFt(d30) + '.' + seatWarn;
 
     var AXMIN = 4, AXMAX = 30;
     function pct(v) { return clamp((v - AXMIN) / (AXMAX - AXMIN) * 100, 0, 100); }
@@ -454,8 +527,12 @@
       if (L) parts.push('front left and right land at <strong>' + Math.round(L.ang) + '&deg;</strong> (Dolby 22\u201330&deg;)');
       if (SL) parts.push('side surrounds at <strong>' + Math.round(SL.ang) + '&deg;</strong> (Dolby 90\u2013110&deg;)');
       if (RL) parts.push('rear surrounds at <strong>' + Math.round(RL.ang) + '&deg;</strong> (Dolby 135\u2013150&deg;)');
-      var hNote = (S.layout === '5.1.4' || S.layout === '7.1.4')
-        ? ' The four H markers are the height channels: front pair over the front speakers, rear pair just behind the main seat, mounted on or in the ceiling and angled down at the seats.' : '';
+      var hNote = '';
+      if (S.layout === '5.1.4' || S.layout === '7.1.4') {
+        if (S.spkType === 'inwall') hNote = ' The four H markers are the height channels, drawn on the front and rear walls for in-wall mounting.';
+        else if (S.spkType === 'inceiling') hNote = ' The four H markers are the in-ceiling height channels, at their ceiling positions.';
+        else hNote = ' The four H markers are the height channels: front pair over the front speakers, rear pair just behind the main seat, on or in the ceiling, angled down at the seats.';
+      }
       sk.innerHTML = 'Speaker angles from the main seat: ' + parts.join(' \u00B7 ') + '.' + hNote +
         ' Positions stop at the walls, so in a narrow room the angles land where the room allows.';
     }
@@ -479,6 +556,8 @@
   function specLines(g, spk, refl) {
     var lines = [];
     lines.push('Room: ' + fmtFt(g.roomL) + ' long \u00D7 ' + fmtFt(g.roomW) + ' wide, ceiling ' + fmtFt(g.ceil) + '.');
+    lines.push('Room type: ' + (ENVS[S.env] || ENVS.dedicated).label + '.');
+    lines.push('Already owned: ' + (S.inventory.length ? S.inventory.map(function (k) { return INV_LABELS[k] || k; }).join(', ') : 'nothing yet') + '.');
     lines.push('Screen: ' + fmtDiag(g.diag) + ' diagonal, ' + g.aspect + ', ' + f1(g.wFt) + ' ft wide \u00D7 ' + f1(g.hIn / 12) + ' ft tall, gain ' + f1(g.gain) + ', bottom edge ' + fmtIn(g.screenBottom) + ' off the floor.');
     if (S.entry && g.tWin) {
       lines.push('Projector: ' + displayName(S.entry) + ', throw ' + ratioLabel(g.tr) + ', mount window ' + fmtFt(g.tWin.lo) + '\u2013' + fmtFt(g.tWin.hi) + ' from the screen.');
@@ -492,6 +571,7 @@
     if (spk.length) {
       lines.push('---');
       lines.push('Speaker layout ' + S.layout + ' (distances from the screen wall, offset from room center):');
+      lines.push('Speaker type: ' + (SPK_TYPE_LABELS[S.spkType] || S.spkType) + '. Connection: ' + (WIRING_LABELS[S.wiring] || S.wiring) + '.');
       spk.forEach(function (s) {
         var off = s.x - g.roomW / 2;
         var offTxt = Math.abs(off) < 0.05 ? 'centered' : f1(Math.abs(off)) + ' ft ' + (off < 0 ? 'left' : 'right') + ' of center';
@@ -541,6 +621,18 @@
     $('rp-seat-val').textContent = fmtFt(g.seat);
     $('rp-dist2-val').textContent = fmtFt(g.dist2);
     $('rp-riser-val').textContent = fmtIn(g.riser);
+
+    var wn = $('rp-wire-note');
+    if (wn) {
+      wn.textContent = S.layout === 'none' ? '' :
+        S.wiring === 'wired' ? 'Wired speakers: plan speaker wire runs from the receiver to each drawn position.' :
+        S.wiring === 'wireless' ? 'Wireless speakers: the positions still follow the same Dolby angles \u2014 each speaker just needs power nearby instead of a wire run.' :
+        'Wiring undecided: wired speakers need a wire run to each drawn position; wireless speakers sit at the same angles but need power nearby.';
+    }
+    var gn = $('rp-gain-note');
+    if (gn) gn.textContent = (ENVS[S.env] || ENVS.dedicated).gainNote;
+    var esn = $('rp-env-spk-note');
+    if (esn) esn.textContent = (ENVS[S.env] || ENVS.dedicated).spkNote || '';
 
     drawTop(g, spk, refl);
     drawSide(g);
@@ -674,7 +766,9 @@
       lumens: $('rp-lumens').value, mount: $('rp-mount').value, mountStyle: S.mountStyle,
       layout: S.layout, seat: $('rp-seat').value, rows: S.rows,
       dist2: $('rp-dist2').value, riser: $('rp-riser').value,
-      layers: S.layers
+      layers: S.layers,
+      env: S.env, inventory: S.inventory.slice(),
+      spkType: S.spkType, wiring: S.wiring
     };
   }
   function setChips(id, attr, value) {
@@ -705,6 +799,16 @@
         c.classList.toggle('chosen', !!S.layers[c.getAttribute('data-layer')]);
       });
     }
+    if (s.env && ENVS[s.env]) {
+      S.env = s.env;
+      var es = $('rp-env');
+      if (es) es.value = s.env;
+    }
+    if (Object.prototype.toString.call(s.inventory) === '[object Array]') {
+      S.inventory = s.inventory.filter(function (k) { return !!INV_LABELS[k]; });
+    }
+    if (s.spkType && SPK_TYPE_LABELS[s.spkType]) S.spkType = s.spkType;
+    if (s.wiring && WIRING_LABELS[s.wiring]) S.wiring = s.wiring;
     var entry = findByName(s.model);
     if (entry) {
       S.entry = entry;
@@ -730,6 +834,71 @@
       getSvg: function () { return topSvg; }
     });
   }
+
+  /* ---------- Environment profile ---------- */
+  /* A user-picked environment also applies the profile defaults (screen
+     gain suggestion; backyard and golf sim drop the Dolby layout, since
+     a portable speaker or soundbar is typical there). Restoring a share
+     link sets S.env directly in applyState and never touches these. */
+  function setEnv(v, user) {
+    if (!ENVS[v]) return;
+    S.env = v;
+    var sel = $('rp-env');
+    if (sel) sel.value = v;
+    if (user) {
+      $('rp-gain').value = ENVS[v].gainDefault;
+      if (v === 'backyard' || v === 'golf') {
+        S.layout = 'none';
+        setChips('rp-layout', 'data-layout', 'none');
+      }
+    }
+    render();
+  }
+  var envSel = $('rp-env');
+  if (envSel) {
+    envSel.value = S.env;
+    envSel.addEventListener('change', function () { setEnv(envSel.value, true); });
+  }
+
+  /* ---------- API for the guided setup (js/room-planner-guided.js) ----------
+     The guided flow is a front end on this same state: it writes through
+     these setters and the manual form controls, so the diagrams, spec
+     sheet, BPRoom sync and share links all stay in sync. */
+  window.BPPlanner = {
+    S: S, ENVS: ENVS, THROW: THROW,
+    INV_LABELS: INV_LABELS, SPK_TYPE_LABELS: SPK_TYPE_LABELS, WIRING_LABELS: WIRING_LABELS,
+    geom: geom, throwRange: throwRange, displayName: displayName,
+    findByName: findByName, ratioLabel: ratioLabel,
+    render: render, specLines: specLines, speakerSet: speakerSet,
+    setEntry: function (e, setMount) { chooseModel(e, setMount); },
+    clearEntry: function () {
+      S.entry = null;
+      modelInput.value = '';
+      suggest.hidden = true;
+      suggest.innerHTML = '';
+      refreshSelectedLine();
+      render();
+    },
+    setEnv: function (v) { setEnv(v, true); },
+    setInventory: function (arr) { S.inventory = arr.slice(); render(); },
+    setSpkType: function (v) { if (SPK_TYPE_LABELS[v]) { S.spkType = v; render(); } },
+    setWiring: function (v) { if (WIRING_LABELS[v]) { S.wiring = v; render(); } },
+    setLayout: function (v) { S.layout = v; setChips('rp-layout', 'data-layout', v); render(); },
+    setRows: function (n) {
+      S.rows = n === 2 ? 2 : 1;
+      setChips('rp-rows', 'data-rows', S.rows);
+      $('rp-row2-controls').hidden = S.rows !== 2;
+      render();
+    },
+    setLayer: function (k, on) {
+      if (!(k in S.layers)) return;
+      S.layers[k] = !!on;
+      $('rp-layers').querySelectorAll('.calc__chip').forEach(function (c) {
+        if (c.getAttribute('data-layer') === k) c.classList.toggle('chosen', S.layers[k]);
+      });
+      render();
+    }
+  };
 
   /* ---------- Init: a share link (#bp=) applied by BPExport above wins
      over the carried-in BPRoom setup and the defaults, so only fill in
