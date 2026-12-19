@@ -328,6 +328,7 @@
         <section class="rp-g-step" data-step="8" hidden>
           <div class="calc__step" style="margin-top: 0;">Your plan</div>
           <ul class="rp-g-plan-list" id="rp-g-summary"></ul>
+          <div id="rp-g-views-slot"></div>
           <div class="rp-g-h">What you need</div>
           <ul class="rp-g-plan-list" id="rp-g-need"></ul>
           <div id="rp-g-fitwrap" hidden>
@@ -501,7 +502,7 @@
         <p class="rp-readout" id="rp-spk-readout" aria-live="polite"></p>
       </div>
 
-      <div style="margin-top: 28px;">
+      <div class="rp-manual-sec" id="rp-views-sec" style="margin-top: 28px;">
         <div class="calc__step">5 &middot; The room, drawn</div>
         <details class="rp-more">
           <summary>More options: drawing layers</summary>
@@ -530,9 +531,9 @@
         <p class="calc__hint" id="rp-wire-note"></p>
       </div>
 
-      <div class="calc__result show" id="rp-result" aria-live="polite" style="margin-top: 24px;"></div>
+      <div class="calc__result show rp-manual-sec" id="rp-result" aria-live="polite" style="margin-top: 24px;"></div>
 
-      <div class="calc__export-row">
+      <div class="calc__export-row rp-manual-sec">
         <span class="calc__export-label">Export</span>
         <button type="button" class="calc__chip" id="rp-share">Share link</button>
         <button type="button" class="calc__chip" id="rp-png">Export PNG</button>
@@ -542,7 +543,7 @@
         </label>
       </div>
 
-      <div class="prose" style="margin-top: 40px;">
+      <div class="prose rp-manual-sec" style="margin-top: 40px;">
         <h3>Next steps</h3>
         <p>Room planned? Check what the projector and screen cost right now on the <a href="current-deals.html">Current Deals</a> page, and check the projector&rsquo;s replacement lamp cost before you buy, a cheap projector with an expensive lamp is not cheap for long. If the plan flagged a tight throw window or a blocked second row and you want a second set of eyes on your exact room, <a href="book-a-consultation.html">book a consultation</a> and we will map it properly.</p>
       </div>

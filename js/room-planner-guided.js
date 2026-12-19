@@ -450,6 +450,28 @@
     }
   }
 
+  /* ---------- Plan-step diagrams ----------
+     The room views (top + side SVGs) live in the manual flow below the
+     guided panel, where the guided-mode CSS hides them along with the
+     rest of the manual sections. On the plan step the whole views
+     section moves into the results view (same nodes, one source of
+     truth for the SVGs) and moves back home when the user leaves the
+     step or switches to manual. */
+  var viewsSec = $('rp-views-sec');
+  var viewsHome = viewsSec ? viewsSec.parentNode : null;
+  var viewsNext = viewsSec ? viewsSec.nextSibling : null;
+  var viewsSlot = $('rp-g-views-slot');
+  function placeViews(inPlan) {
+    if (!viewsSec || !viewsHome || !viewsSlot) return;
+    if (inPlan) {
+      if (viewsSec.parentNode !== viewsSlot) viewsSlot.appendChild(viewsSec);
+      viewsSec.classList.remove('rp-manual-sec');
+    } else {
+      if (viewsSec.parentNode !== viewsHome) viewsHome.insertBefore(viewsSec, viewsNext);
+      viewsSec.classList.add('rp-manual-sec');
+    }
+  }
+
   /* ---------- Stepper + mode switch ---------- */
   var steps = Array.prototype.slice.call(tool.querySelectorAll('.rp-g-step'));
   var QSTEPS = steps.length - 1; /* last step is the plan */
@@ -459,6 +481,7 @@
     G.furthest = Math.max(G.furthest, G.step);
     steps.forEach(function (s, j) { s.hidden = j !== G.step; });
     var isPlan = G.step === steps.length - 1;
+    placeViews(isPlan);
     $('rp-g-progress').textContent = isPlan ? 'Your plan' : 'Step ' + (G.step + 1) + ' of ' + QSTEPS;
     $('rp-g-bar-fill').style.width = (isPlan ? 100 : (G.step / QSTEPS) * 100) + '%';
     $('rp-g-back').style.visibility = G.step === 0 ? 'hidden' : 'visible';
@@ -478,6 +501,11 @@
 
   function setMode(guided) {
     G.active = guided;
+    /* Manual mode shows the planner in its home layout: put the views
+       section back before the hiding class comes off. Entering guided
+       mode is covered by showStep, which places the views for the
+       current step. */
+    if (!guided) placeViews(false);
     tool.classList.toggle('rp-guided-on', guided);
     $('rp-mode-guided').classList.toggle('chosen', guided);
     $('rp-mode-manual').classList.toggle('chosen', !guided);
