@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home Theater Room Planner | Budget Projectors</title>
+  <meta name="description" content="Plan the whole room in one place: screen size, a real projector from the database with its throw window and foot-lamberts, Dolby speaker placement, seating distances and riser height, and first reflection points, drawn live from above and from the side.">
+  <link rel="stylesheet" href="css/style.css?v=20261209a">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="index.html">Budget Projectors</a>
+    <div><button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button></div>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="buying-guides.html">Buying Guides</a>
+      <a href="reviews.html">Reviews</a>
+      <a href="current-deals.html">Current Deals</a>
+      <a href="classifieds.html">Classifieds</a>
+      <a href="recommended-setups.html">Recommended Setups</a>
+      <a href="calculators.html">Calculator</a>
+      <a href="book-a-consultation.html">Book a Consultation</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="section page-intro">
+  <div class="wrap">
+    <p class="label">Tools</p>
+    <h1>Home Theater Room Planner</h1>
+    <p class="lede">One planner for the whole room. Set your room size, pick a screen, choose a real projector from the database, and this page draws the throw window, the brightness on your screen, Dolby speaker positions, seating distances, and first reflection points, from above and from the side, updating as you drag. When it looks right, print the spec sheet and hand it to whoever is helping you build it.</p>
+  </div>
+</section>
+
+<section class="section" id="roomplanner">
+  <div class="wrap">
+    <h2>Room Planner</h2>
+
+    <style>
+      #roomplanner .rp-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+      @media (max-width: 560px) { #roomplanner .rp-grid2 { grid-template-columns: 1fr; } }
+      #roomplanner .rp-views { display: grid; grid-template-columns: 1fr; gap: 24px; margin-top: 16px; }
+      @media (min-width: 900px) { #roomplanner .rp-views { grid-template-columns: 1fr 1fr; } }
+      #roomplanner figure.rp-fig { margin: 0; }
+      #roomplanner .rp-cap { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--navy); margin-bottom: 8px; }
+      #roomplanner svg.rp-svg { width: 100%; height: auto; display: block; border: 1px solid var(--line); background: var(--white); }
+      #roomplanner .rp-slider-block { margin-top: 18px; }
+      #roomplanner button.btn { font: inherit; cursor: pointer; border: 0; }
+      #roomplanner .rp-readout { margin-top: 12px; font-size: 15.5px; line-height: 1.6; }
+      #roomplanner .rp-readout ul { margin: 0 0 0 1.2em; padding: 0; }
+      #roomplanner .rp-readout li { margin-bottom: 0.4em; }
+      #roomplanner .rp-layers { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+      #rp-spec { display: none; }
+      @media print {
+        body > header, body > footer, main > section:not(#rp-spec-wrap) { display: none !important; }
+        #rp-spec { display: block !important; color: #000; }
+        #rp-spec h2 { font-size: 22px; margin-bottom: 4px; }
+        #rp-spec table { border-collapse: collapse; width: 100%; margin: 12px 0 20px; font-size: 13.5px; }
+        #rp-spec th, #rp-spec td { border: 1px solid #999; padding: 5px 8px; text-align: left; vertical-align: top; }
+        #rp-spec th { background: #eee; width: 34%; }
+        #rp-spec p { font-size: 13.5px; line-height: 1.55; }
+      }
+    </style>
+
+    <div class="calc" id="rp-tool">
+
+      <div>
+        <div class="calc__step">1 &middot; Your room</div>
+        <div class="rp-grid2">
+          <div class="rp-slider-block">
+            <label for="rp-roomlen"><span class="calc__q">Room length (screen wall to back wall)</span> <span class="calc__val" id="rp-roomlen-val"></span></label>
+            <div class="calc__slider-row"><input type="range" id="rp-roomlen" min="8" max="30" step="0.5" value="18"></div>
+            <div class="calc__slider-ends"><span>8 ft</span><span>30 ft</span></div>
+          </div>
+          <div class="rp-slider-block">
+            <label for="rp-roomwid"><span class="calc__q">Room width</span> <span class="calc__val" id="rp-roomwid-val"></span></label>
+            <div class="calc__slider-row"><input type="range" id="rp-roomwid" min="8" max="25" step="0.5" value="13"></div>
+            <div class="calc__slider-ends"><span>8 ft</span><span>25 ft</span></div>
+          </div>
+        </div>
+        <div class="rp-slider-block">
+          <label for="rp-ceil"><span class="calc__q">Ceiling height</span> <span class="calc__val" id="rp-ceil-val"></span></label>
+          <div class="calc__slider-row"><input type="range" id="rp-ceil" min="7" max="12" step="0.5" value="9"></div>
+          <div class="calc__slider-ends"><span>7 ft</span><span>12 ft</span></div>
+        </div>
+      </div>
+
+      <div style="margin-top: 28px;">
+        <div class="calc__step">2 &middot; Your screen</div>
+        <div class="rp-slider-block">
+          <label for="rp-diag"><span class="calc__q">Screen size, corner to corner</span> <span class="calc__val" id="rp-diag-val"></span></label>
+          <div class="calc__slider-row"><input type="range" id="rp-diag" min="60" max="180" step="1" value="120"></div>
+          <div class="calc__slider-ends"><span>60&Prime;</span><span>180&Prime;</span></div>
+        </div>
+        <div style="margin-top: 14px;">
+          <span class="calc__q">Screen shape</span>
+          <div class="calc__chips" id="rp-aspect">
+            <button type="button" class="calc__chip chosen" data-ar="16:9">16:9</button>
+            <button type="button" class="calc__chip" data-ar="2.35:1">2.35:1 scope</button>
+          </div>
+        </div>
+        <div class="rp-grid2">
+          <div class="rp-slider-block">
+            <label for="rp-gain"><span class="calc__q">Screen gain</span> <span class="calc__val" id="rp-gain-val"></span></label>
+            <div class="calc__slider-row"><input type="range" id="rp-gain" min="0.7" max="1.6" step="0.1" value="1.0"></div>
+            <div class="calc__slider-ends"><span>0.7 (gray)</span><span>1.6 (high gain)</span></div>
+            <p class="calc__hint">A plain white screen is 1.0. Gray screens run under 1.0, ALR and high-gain materials run over.</p>
+          </div>
+          <div class="rp-slider-block">
+            <label for="rp-screenbottom"><span class="calc__q">Height of the bottom of the screen</span> <span class="calc__val" id="rp-screenbottom-val"></span></label>
+            <div class="calc__slider-row"><input type="range" id="rp-screenbottom" min="0" max="48" step="1" value="24"></div>
+            <div class="calc__slider-ends"><span>0 in</span><span>48 in</span></div>
+            <p class="calc__hint">Floor to the bottom edge of the picture. 24 inches is typical.</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 28px;">
+        <div class="calc__step">3 &middot; Your projector</div>
+        <div class="calc__model">
+          <label for="rp-model"><span class="calc__q">Which projector are you planning around?</span></label>
+          <input type="text" id="rp-model" placeholder="Start typing your model&hellip;" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="rp-suggest">
+          <div class="calc__suggest" id="rp-suggest" role="listbox" hidden></div>
+          <p class="calc__selected" id="rp-selected" hidden></p>
+          <p class="calc__hint">Search <span id="rp-model-count"></span> models in the database. Real throw ratios and published lumens, not a ratio you have to look up yourself.</p>
+        </div>
+        <div id="rp-lumens-wrap" hidden>
+          <label for="rp-lumens"><span class="calc__q">Published lumens for this model</span></label>
+          <input type="number" id="rp-lumens" min="100" max="20000" step="50" placeholder="e.g. 2500" style="max-width: 200px;">
+          <p class="calc__hint">This model has no published lumen figure in the database. Type the manufacturer&rsquo;s number and the brightness math below will use it.</p>
+        </div>
+        <div class="rp-grid2">
+          <div class="rp-slider-block">
+            <label for="rp-mount"><span class="calc__q">Mount distance (lens to screen)</span> <span class="calc__val" id="rp-mount-val"></span></label>
+            <div class="calc__slider-row"><input type="range" id="rp-mount" min="3" max="30" step="0.25" value="10"></div>
+            <div class="calc__slider-ends"><span>3 ft</span><span>30 ft</span></div>
+            <p class="calc__hint" id="rp-mount-note"></p>
+          </div>
+          <div style="margin-top: 14px;">
+            <span class="calc__q">How is it mounted?</span>
+            <div class="calc__chips" id="rp-mountstyle">
+              <button type="button" class="calc__chip chosen" data-style="ceiling">Ceiling mount</button>
+              <button type="button" class="calc__chip" data-style="shelf">Rear shelf</button>
+            </div>
+            <p class="calc__hint">Sets the lens height in the side view: just under the ceiling, or on a shelf about 4 feet up.</p>
+          </div>
+        </div>
+        <p class="rp-readout" id="rp-pj-readout" aria-live="polite"></p>
+      </div>
+
+      <div style="margin-top: 28px;">
+        <div class="calc__step">4 &middot; Speakers and seats</div>
+        <div>
+          <span class="calc__q">Speaker layout</span>
+          <div class="calc__chips" id="rp-layout">
+            <button type="button" class="calc__chip" data-layout="none">None</button>
+            <button type="button" class="calc__chip" data-layout="5.1">5.1</button>
+            <button type="button" class="calc__chip" data-layout="7.1">7.1</button>
+            <button type="button" class="calc__chip chosen" data-layout="5.1.4">5.1.4 Atmos</button>
+            <button type="button" class="calc__chip" data-layout="7.1.4">7.1.4 Atmos</button>
+          </div>
+          <p class="calc__hint">Positions follow Dolby&rsquo;s published angles from the main seat: front left and right at 22 to 30 degrees, side surrounds at 90 to 110, rear surrounds at 135 to 150. Height channels (the .4) are drawn at their floor-plan spots; mount them on or in the ceiling, angled toward the seats.</p>
+        </div>
+
+        <div class="rp-slider-block">
+          <label for="rp-seat"><span class="calc__q">Main seat distance from the screen</span> <span class="calc__val" id="rp-seat-val"></span></label>
+          <div class="calc__slider-row"><input type="range" id="rp-seat" min="4" max="25" step="0.5" value="12"></div>
+          <div class="calc__slider-ends"><span>4 ft</span><span>25 ft</span></div>
+        </div>
+        <p class="calc__verdict-line" id="rp-seat-readout" aria-live="polite"></p>
+        <div class="bp-rangebar" id="rp-seatbar" aria-hidden="true"></div>
+        <div class="bp-rangebar__scale"><span>Closer &middot; bigger viewing angle</span><span>Farther &middot; smaller viewing angle</span></div>
+        <div class="bp-legend">
+          <span><i class="sw-smpte"></i>Meets SMPTE 30&deg; or wider</span>
+          <span><i class="sw-thx"></i>THX range, 36 to 40&deg;</span>
+        </div>
+
+        <div style="margin-top: 24px;">
+          <span class="calc__q">How many rows?</span>
+          <div class="calc__chips" id="rp-rows">
+            <button type="button" class="calc__chip chosen" data-rows="1">One row</button>
+            <button type="button" class="calc__chip" data-rows="2">Two rows</button>
+          </div>
+        </div>
+        <div id="rp-row2-controls" hidden>
+          <div class="rp-grid2">
+            <div class="rp-slider-block">
+              <label for="rp-dist2"><span class="calc__q">Second row distance from the screen</span> <span class="calc__val" id="rp-dist2-val"></span></label>
+              <div class="calc__slider-row"><input type="range" id="rp-dist2" min="5" max="28" step="0.5" value="17.5"></div>
+              <div class="calc__slider-ends"><span>5 ft</span><span>28 ft</span></div>
+            </div>
+            <div class="rp-slider-block">
+              <label for="rp-riser"><span class="calc__q">Riser height under row 2</span> <span class="calc__val" id="rp-riser-val"></span></label>
+              <div class="calc__slider-row"><input type="range" id="rp-riser" min="0" max="24" step="1" value="12"></div>
+              <div class="calc__slider-ends"><span>0 in</span><span>24 in</span></div>
+            </div>
+          </div>
+          <p class="calc__verdict-line" id="rp-row2-readout" aria-live="polite" style="margin-top: 12px;"></p>
+        </div>
+        <p class="rp-readout" id="rp-spk-readout" aria-live="polite"></p>
+      </div>
+
+      <div style="margin-top: 28px;">
+        <div class="calc__step">5 &middot; The room, drawn</div>
+        <div>
+          <span class="calc__q">Layers</span>
+          <div class="rp-layers" id="rp-layers">
+            <button type="button" class="calc__chip chosen" data-layer="projector">Projector</button>
+            <button type="button" class="calc__chip chosen" data-layer="speakers">Speakers</button>
+            <button type="button" class="calc__chip chosen" data-layer="seating">Seating</button>
+            <button type="button" class="calc__chip chosen" data-layer="acoustics">Acoustics</button>
+          </div>
+          <p class="calc__hint">Turn layers off to declutter the drawing. The acoustics layer marks the first reflection points for the front speakers (gold diamonds on the side walls, where absorber panels go first) and the four corners, where bass traps do the most good.</p>
+        </div>
+        <div class="rp-views">
+          <figure class="rp-fig">
+            <figcaption class="rp-cap">Top view (room from above)</figcaption>
+            <svg class="rp-svg" id="rp-top" viewBox="0 0 640 460" role="img" aria-label="Top view of the room: screen, projector throw window, speaker positions, seating and reflection points"></svg>
+          </figure>
+          <figure class="rp-fig">
+            <figcaption class="rp-cap">Side view (room from the side)</figcaption>
+            <svg class="rp-svg" id="rp-side" viewBox="0 0 640 330" role="img" aria-label="Side view of the room: screen, projector mount position and beam, seating rows and sightline"></svg>
+          </figure>
+        </div>
+        <p class="calc__hint">Drawn to scale from the numbers above. Speaker labels: L, C, R across the front, SUB for the subwoofer, SL and SR for side surrounds, RL and RR for rear surrounds, H for ceiling height channels.</p>
+      </div>
+
+      <div class="calc__result show" id="rp-result" aria-live="polite" style="margin-top: 24px;"></div>
+
+      <div class="calc__export-row">
+        <span class="calc__export-label">Export</span>
+        <button type="button" class="calc__chip" id="rp-share">Share link</button>
+        <button type="button" class="calc__chip" id="rp-png">Export PNG</button>
+        <button type="button" class="calc__chip" id="rp-print">Print spec sheet</button>
+        <label class="calc__export-name">File name
+          <input id="rp-export-name" type="text" maxlength="80" placeholder="budgetprojectors-room-plan" autocomplete="off" spellcheck="false">
+        </label>
+      </div>
+
+      <div class="prose" style="margin-top: 40px;">
+        <h3>Next steps</h3>
+        <p>Room planned? Check what the projector and screen cost right now on the <a href="current-deals.html">Current Deals</a> page, and check the projector&rsquo;s replacement lamp cost before you buy, a cheap projector with an expensive lamp is not cheap for long. If the plan flagged a tight throw window or a blocked second row and you want a second set of eyes on your exact room, <a href="book-a-consultation.html">book a consultation</a> and we will map it properly.</p>
+      </div>
+    </div>
+
+    <p class="calc__disclaimer">This planner is an estimation tool. Throw distances, brightness, and speaker positions are based on published manufacturer specifications, Dolby&rsquo;s published placement angles, and THX and SMPTE seating guidance. Actual results vary with the specific model, screen material, and room. Measure your room before buying or mounting, and refer to the manufacturer&rsquo;s specifications for further information.</p>
+  </div>
+</section>
+
+<section id="rp-spec-wrap" aria-hidden="true">
+  <div id="rp-spec"></div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>Disclosure:</strong> As an Amazon Associate, I earn from qualifying purchases. I also earn affiliate commissions on qualifying purchases made through links to AV Access, Abt Electronics, AliExpress, B&amp;H Photo Video, BenQ, BLUETTI, eBay, EcoFlow, JMGO, Nothing Projector, SVS, UGREEN, Valerion, WUPRO Buy, and XGIMI. Links open in a new tab.</p>
+    <p>&copy; 2026 BudgetProjectors</p>
+    <p>All trademarks are the property of their respective owners.</p>
+    <div class="footer-legal">
+      <a href="glossary.html">Glossary</a>
+      <a href="privacy.html">Privacy</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/throw-data.js?v=20260921n"></script>
+<script src="js/main.js?v=20261018a"></script>
+<script src="js/a11y.js?v=20261022c"></script>
+<script src="js/room-state.js?v=20261209a"></script>
+<script src="js/tool-export.js?v=20261209a"></script>
+<script src="js/room-planner.js?v=20261219a"></script>
+</body>
+</html>
