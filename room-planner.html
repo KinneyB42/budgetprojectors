@@ -199,9 +199,18 @@
             <div class="rp-g-q">
               <span class="calc__q">How do you want to set the projector?</span>
               <div class="calc__chips" id="rp-g-pj-mode">
-                <button type="button" class="calc__chip chosen" data-v="list">Pick from the list</button>
+                <button type="button" class="calc__chip chosen" data-v="list">Enter the name of your projector</button>
+                <button type="button" class="calc__chip" data-v="pick">Let the calculator pick for me</button>
                 <button type="button" class="calc__chip" data-v="ratio">Enter a throw ratio</button>
               </div>
+            </div>
+          </div>
+          <div id="rp-g-pj-pick" hidden>
+            <div class="rp-g-q">
+              <span class="calc__q">Projectors that fit this room and screen</span>
+              <p class="calc__hint" id="rp-g-pick-note"></p>
+              <div class="calc__suggest" id="rp-g-pick-list" style="border-top: 1px solid var(--line);"></div>
+              <p class="calc__hint">From the database, by throw window and brightness for the room and screen you entered. Tap one to use it.</p>
             </div>
           </div>
           <div id="rp-g-pj-list">
@@ -229,7 +238,7 @@
           <div class="rp-g-q">
             <span class="calc__q">Mount distance, lens to screen</span> <span class="calc__val" id="rp-g-mount-val"></span>
             <div class="calc__slider-row"><input type="range" id="rp-g-mount" min="3" max="30" step="0.25" value="10"></div>
-            <div class="calc__slider-ends"><span>3 ft</span><span>30 ft</span></div>
+            <div class="calc__slider-ends" id="rp-g-mount-ends"><span>3 ft</span><span>30 ft</span></div>
             <p class="calc__hint" id="rp-g-mount-note"></p>
           </div>
         </section>
@@ -424,6 +433,13 @@
           <p class="calc__selected" id="rp-selected" hidden></p>
           <p class="calc__hint">Search <span id="rp-model-count"></span> models in the database. Real throw ratios and published lumens, not a ratio you have to look up yourself.</p>
         </div>
+        <div style="margin-bottom: 30px;">
+          <button type="button" class="calc__chip" id="rp-pick-btn">Let the calculator pick for me</button>
+          <div id="rp-pick-wrap" hidden>
+            <p class="calc__hint" id="rp-pick-note" style="margin-top: 12px;"></p>
+            <div class="calc__suggest" id="rp-pick-list" style="border-top: 1px solid var(--line);"></div>
+          </div>
+        </div>
         <div id="rp-lumens-wrap" hidden>
           <label for="rp-lumens"><span class="calc__q">Published lumens for this model</span></label>
           <input type="number" id="rp-lumens" min="100" max="20000" step="50" placeholder="e.g. 2500" style="max-width: 200px;">
@@ -432,7 +448,7 @@
         <div class="rp-slider-block">
           <label for="rp-mount"><span class="calc__q">Mount distance (lens to screen)</span> <span class="calc__val" id="rp-mount-val"></span></label>
           <div class="calc__slider-row"><input type="range" id="rp-mount" min="3" max="30" step="0.25" value="10"></div>
-          <div class="calc__slider-ends"><span>3 ft</span><span>30 ft</span></div>
+          <div class="calc__slider-ends" id="rp-mount-ends"><span>3 ft</span><span>30 ft</span></div>
           <p class="calc__hint" id="rp-mount-note"></p>
         </div>
         <details class="rp-more">
@@ -576,7 +592,7 @@
 <script src="js/a11y.js?v=20261022c"></script>
 <script src="js/room-state.js?v=20261209a"></script>
 <script src="js/tool-export.js?v=20261209a"></script>
-<script src="js/room-planner.js?v=20261219b"></script>
-<script src="js/room-planner-guided.js?v=20261219a"></script>
+<script src="js/room-planner.js?v=20261219c"></script>
+<script src="js/room-planner-guided.js?v=20261219b"></script>
 </body>
 </html>

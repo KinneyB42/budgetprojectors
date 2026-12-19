@@ -33,6 +33,25 @@
   var topSvg = $('rp-top'), sideSvg = $('rp-side');
   if (!topSvg || !sideSvg) return;
 
+  /* The mount distance can never exceed the depth of the room: the
+     slider's ceiling is the smaller of its hard max and the room
+     length, re-applied on every render (room changes, model changes,
+     share-link restores all flow through render). */
+  var MOUNT_HARD_MAX = parseFloat($('rp-mount').max, 10) || 30;
+  function mountCapFt() {
+    var rl = parseFloat($('rp-roomlen').value, 10);
+    return isFinite(rl) ? Math.min(MOUNT_HARD_MAX, rl) : MOUNT_HARD_MAX;
+  }
+  function syncMountCap() {
+    var cap = mountCapFt();
+    var mEl = $('rp-mount');
+    if (parseFloat(mEl.max, 10) !== cap) mEl.max = cap;
+    var v = parseFloat(mEl.value, 10);
+    if (isFinite(v) && v > cap) mEl.value = cap;
+    var ends = $('rp-mount-ends');
+    if (ends && ends.lastElementChild) ends.lastElementChild.textContent = f1(cap) + ' ft';
+  }
+
   var S = {
     entry: null,
     aspect: '16:9',
@@ -172,6 +191,9 @@
       wIn: wIn, hIn: hIn, wFt: wFt, area: area, gain: gain,
       seat: seat, mount: mount, screenBottom: screenBottom,
       tr: tr, tWin: tWin, lumens: lumens,
+      /* The model's nearest throw for this screen lands past the back
+         wall: it physically cannot fill the screen in this room. */
+      cantFit: !!(tWin && tWin.lo > roomL + 0.001),
       fl: lumens ? (lumens * gain) / area : null,
       dist2: parseFloat($('rp-dist2').value, 10),
       riser: parseFloat($('rp-riser').value, 10)
@@ -199,6 +221,33 @@
     if (fl >= t) return 'Bright enough for a ' + name + ' \u2014 the target here is about ' + t + ' foot-lamberts or more. ' + env.brightNote;
     if (fl >= t * 0.75) return 'Close, but under the roughly ' + t + ' foot-lamberts a ' + name + ' wants. A smaller screen or a brighter projector gets you there. ' + env.brightNote;
     return 'Not bright enough for a ' + name + ' \u2014 you want roughly ' + t + ' foot-lamberts or more here. ' + env.brightNote;
+  }
+
+  /* Up to three database projectors whose throw window fits this room
+     and screen, ranked brightness-target first, then closest to the
+     ideal mount spot. Shared by the guided "Your plan" results, the
+     guided pick-for-me list, and the manual pick-for-me list, so all
+     three always agree. */
+  function fittingModels(g) {
+    var env = ENVS[S.env] || ENVS.dedicated;
+    var target = env.flTarget;
+    var ideal = clamp(g.roomL * 0.68, 4, Math.max(4, g.roomL - 1.5));
+    var out = [];
+    THROW.forEach(function (e) {
+      var tr = throwRange(e);
+      if (!tr || !e.lm) return;
+      var lo = tr.tmin * g.wFt, hi = tr.tmax * g.wFt;
+      if (lo > g.roomL - 1 || hi < 4) return;
+      var mountAt = clamp(ideal, lo, hi);
+      var fl = e.lm * g.gain / g.area;
+      out.push({ e: e, tr: tr, lo: lo, hi: hi, off: Math.abs(mountAt - ideal), bright: fl >= target, fl: fl });
+    });
+    out.sort(function (a, b) {
+      if (a.bright !== b.bright) return a.bright ? -1 : 1;
+      if (a.off !== b.off) return a.off - b.off;
+      return b.fl - a.fl;
+    });
+    return out.slice(0, 3);
   }
 
   /* ---------- Speakers (Dolby angles from the main listening position) ---------- */
@@ -441,7 +490,7 @@
     /* Projector */
     var pj = $('rp-pj-readout'), lines = [];
     if (!S.entry) {
-      pj.innerHTML = 'Pick a projector above and the throw window, mount check, and brightness for your screen appear here.';
+      pj.innerHTML = 'Pick a projector to see throw and brightness for your screen.';
     } else if (!g.tr) {
       pj.innerHTML = 'No throw ratio is published for this model in the database, so there is no throw window to check against.';
     } else {
@@ -449,7 +498,9 @@
       lines.push('<li><strong>' + esc(name) + '</strong> \u00B7 throw ' + ratioLabel(g.tr) +
         (g.tr.lenses ? ' across ' + g.tr.count + ' lenses' : '') +
         '. For a ' + f1(g.wFt) + ' ft wide screen, the lens has to sit <strong>' + fmtFt(g.tWin.lo) + ' to ' + fmtFt(g.tWin.hi) + '</strong> from the screen.</li>');
-      if (g.mount < g.tWin.lo - 0.01) {
+      if (g.cantFit) {
+        lines.push('<li style="color:' + RED + '"><strong>This model can\u2019t fill your screen in a room this size</strong> \u2014 it needs at least ' + fmtFt(g.tWin.lo) + ' of throw and the room is ' + fmtFt(g.roomL) + ' deep. Pick a shorter-throw model, or go with a smaller screen.</li>');
+      } else if (g.mount < g.tWin.lo - 0.01) {
         lines.push('<li style="color:' + RED + '"><strong>Too close.</strong> At ' + fmtFt(g.mount) + ' the image cannot shrink enough to fit the screen, even at the widest zoom. Move the mount back or pick a shorter-throw model.</li>');
       } else if (g.mount > g.tWin.hi + 0.01) {
         lines.push('<li style="color:' + RED + '"><strong>Too far.</strong> At ' + fmtFt(g.mount) + ' the image cannot grow enough to fill the screen, even at full zoom. Move the mount forward or pick a longer-throw model.</li>');
@@ -470,7 +521,10 @@
       pj.innerHTML = '<ul>' + lines.join('') + '</ul>';
     }
     $('rp-mount-note').textContent = (S.entry && g.tWin)
-      ? 'This model\u2019s window for your screen: ' + fmtFt(g.tWin.lo) + ' to ' + fmtFt(g.tWin.hi) + '.'
+      ? 'This model\u2019s window for your screen: ' + fmtFt(g.tWin.lo) + ' to ' + fmtFt(g.tWin.hi) + '.' +
+        (g.cantFit
+          ? ' This model can\u2019t fill your screen in a room this size \u2014 it needs at least ' + fmtFt(g.tWin.lo) + ' and the room is ' + fmtFt(g.roomL) + ' deep.'
+          : '')
       : 'Pick a model and its throw window for your screen shows here.';
 
     /* Seating */
@@ -545,6 +599,10 @@
       var fits = g.mount >= g.tWin.lo - 0.01 && g.mount <= g.tWin.hi + 0.01 && g.mount <= g.roomL;
       span += ' Mount at ' + fmtFt(g.mount) + ' ' + (fits ? 'fits' : 'does NOT fit') +
         ' the throw window (' + fmtFt(g.tWin.lo) + '\u2013' + fmtFt(g.tWin.hi) + ').';
+      if (g.cantFit) {
+        span += ' This model can\u2019t fill the screen in a room this size \u2014 it needs at least ' +
+          fmtFt(g.tWin.lo) + ' of throw and the room is ' + fmtFt(g.roomL) + ' deep.';
+      }
     }
     if (g.fl) span += ' About ' + Math.round(g.fl) + ' fL on screen.';
     span += ' Main seat ' + fmtFt(g.seat) + ' \u00B7 ' + f1(ang) + '\u00B0 viewing angle.';
@@ -562,8 +620,13 @@
     if (S.entry && g.tWin) {
       lines.push('Projector: ' + displayName(S.entry) + ', throw ' + ratioLabel(g.tr) + ', mount window ' + fmtFt(g.tWin.lo) + '\u2013' + fmtFt(g.tWin.hi) + ' from the screen.');
       lines.push('Planned mount: ' + fmtFt(g.mount) + ' from the screen (' + (S.mountStyle === 'ceiling' ? 'ceiling mount' : 'rear shelf') + ').');
+      if (g.cantFit) {
+        lines.push('Fit check: this model can\u2019t fill the screen in this room \u2014 it needs at least ' + fmtFt(g.tWin.lo) + ' of throw and the room is ' + fmtFt(g.roomL) + ' deep.');
+      }
     } else if (S.entry) {
       lines.push('Projector: ' + displayName(S.entry) + ' (no published throw ratio in the database).');
+    } else {
+      lines.push('Projector: not selected yet.');
     }
     if (g.fl) lines.push('Brightness: about ' + Math.round(g.fl) + ' foot-lamberts (' + Math.round(g.fl * 3.426) + ' nits) from ' + g.lumens.toLocaleString('en-US') + ' lumens.');
     lines.push('Main seat: ' + fmtFt(g.seat) + ' from the screen, ' + f1(angleAt(g, g.seat)) + '\u00B0 viewing angle (SMPTE minimum 30\u00B0, THX range 36\u201340\u00B0).');
@@ -607,6 +670,7 @@
 
   /* ---------- Render ---------- */
   function render() {
+    syncMountCap();
     var g = geom();
     var spk = speakerSet(g);
     var refl = (S.layers.acoustics && spk.length) ? reflectionPoints(g, spk) : (spk.length ? reflectionPoints(g, spk) : []);
@@ -719,6 +783,44 @@
     if (!suggest.hidden && !suggest.contains(ev.target) && ev.target !== modelInput) suggest.hidden = true;
   });
   $('rp-lumens').addEventListener('input', render);
+
+  /* "Let the calculator pick for me" (manual mode): the same fitting-
+     models ranking the guided results use, surfaced next to the model
+     field. Tapping a model selects it like the search picker does. */
+  var pickBtn = $('rp-pick-btn'), pickWrap = $('rp-pick-wrap'),
+      pickList = $('rp-pick-list'), pickNote = $('rp-pick-note');
+  function renderPickList() {
+    var fits = fittingModels(geom());
+    pickList.innerHTML = '';
+    if (!fits.length) {
+      pickNote.textContent = 'No model in the database fits this room and screen. A smaller screen widens the choice.';
+      return;
+    }
+    pickNote.textContent = 'From the database, by throw window and brightness for your room and screen. Tap one to use it:';
+    fits.forEach(function (m) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      var brand = document.createElement('span');
+      brand.className = 'calc__suggest-brand';
+      brand.textContent = m.e.b;
+      btn.appendChild(brand);
+      btn.appendChild(document.createTextNode(
+        m.e.m + ' \u00B7 throw ' + ratioLabel(m.tr) + ', mounts ' + f1(m.lo) + '\u2013' + f1(m.hi) +
+        ' ft for your screen, ' + m.e.lm.toLocaleString('en-US') + ' lumens'
+      ));
+      btn.addEventListener('click', function () {
+        chooseModel(m.e, true);
+        pickWrap.hidden = true;
+      });
+      pickList.appendChild(btn);
+    });
+  }
+  if (pickBtn) {
+    pickBtn.addEventListener('click', function () {
+      pickWrap.hidden = !pickWrap.hidden;
+      if (!pickWrap.hidden) renderPickList();
+    });
+  }
 
   /* ---------- Controls ---------- */
   ['rp-roomlen', 'rp-roomwid', 'rp-ceil', 'rp-diag', 'rp-gain', 'rp-screenbottom',
@@ -869,6 +971,7 @@
     INV_LABELS: INV_LABELS, SPK_TYPE_LABELS: SPK_TYPE_LABELS, WIRING_LABELS: WIRING_LABELS,
     geom: geom, throwRange: throwRange, displayName: displayName,
     findByName: findByName, ratioLabel: ratioLabel,
+    fittingModels: fittingModels,
     render: render, specLines: specLines, speakerSet: speakerSet,
     setEntry: function (e, setMount) { chooseModel(e, setMount); },
     clearEntry: function () {
@@ -901,19 +1004,14 @@
   };
 
   /* ---------- Init: a share link (#bp=) applied by BPExport above wins
-     over the carried-in BPRoom setup and the defaults, so only fill in
-     what the link did not carry. ---------- */
+     over the carried-in BPRoom setup. There is NO default projector:
+     the model field starts empty and the readouts prompt for a pick
+     until the user chooses one (by name, by pick-for-me, or by throw
+     ratio). The only model that can pre-fill is the user's own, carried
+     in from another calculator through BPRoom or restored from a
+     share link. ---------- */
   var startEntry = null;
   if (hashApplied) {
-    if (!S.entry) {
-      var dft = findByName('BenQ TK705i') ||
-        THROW.filter(function (e) { return e.lm && throwRange(e); })[0] || THROW[0] || null;
-      if (dft) {
-        S.entry = dft;
-        modelInput.value = displayName(dft);
-        refreshSelectedLine();
-      }
-    }
     render();
     return;
   }
@@ -927,10 +1025,6 @@
       setChips('rp-aspect', 'data-ar', inc.aspect);
     }
     startEntry = findByName(inc.model);
-  }
-  if (!startEntry) {
-    startEntry = findByName('BenQ TK705i') ||
-      THROW.filter(function (e) { return e.lm && throwRange(e); })[0] || THROW[0] || null;
   }
   if (startEntry) {
     S.entry = startEntry;

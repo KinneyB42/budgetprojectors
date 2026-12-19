@@ -181,7 +181,42 @@
     $('rp-g-pj-how').hidden = own;
     var useList = own || G.pjMode === 'list';
     $('rp-g-pj-list').hidden = !useList;
-    $('rp-g-ratio').hidden = useList;
+    $('rp-g-pj-pick').hidden = own || G.pjMode !== 'pick';
+    $('rp-g-ratio').hidden = own || G.pjMode !== 'ratio';
+    if (!own && G.pjMode === 'pick') renderPickList();
+  }
+
+  /* "Let the calculator pick for me": the shared fitting-models
+     ranking, listed right in the step. Tapping one selects it and
+     drops the user back on the name path with the model filled in. */
+  function renderPickList() {
+    var fits = fittingModels(BP.geom());
+    var list = $('rp-g-pick-list');
+    list.innerHTML = '';
+    if (!fits.length) {
+      $('rp-g-pick-note').textContent = 'No model in the database fits this room and screen. A smaller screen widens the choice \u2014 or type the name of a model you have in mind.';
+      return;
+    }
+    $('rp-g-pick-note').textContent = '';
+    fits.forEach(function (m) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      var brand = document.createElement('span');
+      brand.className = 'calc__suggest-brand';
+      brand.textContent = m.e.b;
+      btn.appendChild(brand);
+      btn.appendChild(document.createTextNode(
+        m.e.m + ' \u00B7 throw ' + BP.ratioLabel(m.tr) + ', mounts ' + f1(m.lo) + '\u2013' + f1(m.hi) +
+        ' ft for your screen, ' + m.e.lm.toLocaleString('en-US') + ' lumens'
+      ));
+      btn.addEventListener('click', function () {
+        BP.setEntry(m.e, true);
+        G.pjMode = 'list';
+        refreshPjBranch();
+        syncGuided();
+      });
+      list.appendChild(btn);
+    });
   }
   singleChips('rp-g-pj-have', 'data-v', function (v) { G.pjHave = v; refreshPjBranch(); });
   singleChips('rp-g-pj-mode', 'data-v', function (v) { G.pjMode = v; refreshPjBranch(); });
@@ -329,9 +364,16 @@
     } else {
       gSelected.hidden = true;
     }
-    $('rp-g-mount').value = g.mount;
+    /* The guided mount slider shares the room cap: its max is the room
+       length, same as the manual slider it writes through to. */
+    var gMount = $('rp-g-mount');
+    var mCap = Math.min(30, g.roomL);
+    if (parseFloat(gMount.max, 10) !== mCap) gMount.max = mCap;
+    gMount.value = g.mount;
     $('rp-g-mount-val').textContent = fmtDist(g.mount);
     $('rp-g-mount-note').textContent = $('rp-mount-note').textContent;
+    var mEnds = $('rp-g-mount-ends');
+    if (mEnds && mEnds.lastElementChild) mEnds.lastElementChild.textContent = f1(mCap) + ' ft';
 
     var draw = G.spkDraw !== null ? G.spkDraw === 'yes' : S.layout !== 'none';
     markChip('rp-g-spk-draw', 'data-v', draw ? 'yes' : 'no');
@@ -356,27 +398,10 @@
   /* ---------- Step 8: Your plan ---------- */
   function owns(k) { return S.inventory.indexOf(k) !== -1; }
 
-  function fittingModels(g) {
-    var env = BP.ENVS[S.env] || BP.ENVS.dedicated;
-    var target = env.flTarget;
-    var ideal = clamp(g.roomL * 0.68, 4, Math.max(4, g.roomL - 1.5));
-    var out = [];
-    BP.THROW.forEach(function (e) {
-      var tr = BP.throwRange(e);
-      if (!tr || !e.lm) return;
-      var lo = tr.tmin * g.wFt, hi = tr.tmax * g.wFt;
-      if (lo > g.roomL - 1 || hi < 4) return;
-      var mountAt = clamp(ideal, lo, hi);
-      var fl = e.lm * g.gain / g.area;
-      out.push({ e: e, tr: tr, lo: lo, hi: hi, off: Math.abs(mountAt - ideal), bright: fl >= target, fl: fl });
-    });
-    out.sort(function (a, b) {
-      if (a.bright !== b.bright) return a.bright ? -1 : 1;
-      if (a.off !== b.off) return a.off - b.off;
-      return b.fl - a.fl;
-    });
-    return out.slice(0, 3);
-  }
+  /* The fitting-models ranking lives in js/room-planner.js
+     (BP.fittingModels) so the guided results, the guided pick-for-me
+     list, and the manual pick-for-me list always agree. */
+  function fittingModels(g) { return BP.fittingModels(g); }
 
   function renderPlan() {
     var g = BP.geom();
@@ -385,9 +410,12 @@
     sum.push('<li><strong>Room:</strong> ' + f1(g.roomL) + ' ft \u00D7 ' + f1(g.roomW) + ' ft, ' + f1(g.ceil) + ' ft ceiling \u00B7 ' + esc(env.label) + '</li>');
     sum.push('<li><strong>Screen:</strong> ' + Math.round(g.diag) + '\u2033 ' + g.aspect + ', gain ' + f1(g.gain) + '</li>');
     if (S.entry && g.tWin) {
-      sum.push('<li><strong>Projector:</strong> ' + esc(BP.displayName(S.entry)) + ' \u00B7 mount ' + f1(g.mount) + ' ft (window ' + f1(g.tWin.lo) + '\u2013' + f1(g.tWin.hi) + ' ft)</li>');
+      sum.push('<li><strong>Projector:</strong> ' + esc(BP.displayName(S.entry)) + ' \u00B7 mount ' + f1(g.mount) + ' ft (window ' + f1(g.tWin.lo) + '\u2013' + f1(g.tWin.hi) + ' ft)' +
+        (g.cantFit ? ' \u2014 <strong>can\u2019t fill your screen in a room this size</strong> (needs at least ' + f1(g.tWin.lo) + ' ft, room is ' + f1(g.roomL) + ' ft deep)' : '') + '</li>');
     } else if (S.entry) {
       sum.push('<li><strong>Projector:</strong> ' + esc(BP.displayName(S.entry)) + '</li>');
+    } else {
+      sum.push('<li><strong>Projector:</strong> not selected yet</li>');
     }
     if (g.fl) sum.push('<li><strong>Brightness:</strong> about ' + Math.round(g.fl) + ' foot-lamberts</li>');
     sum.push('<li><strong>Main seat:</strong> ' + f1(g.seat) + ' ft' + (S.rows === 2 ? ' \u00B7 row 2 at ' + f1(g.dist2) + ' ft on a ' + Math.round(g.riser) + ' in riser' : '') + '</li>');
@@ -397,7 +425,9 @@
     var need = [];
     function L(html) { need.push('<li>' + html + '</li>'); }
     if (!owns('projector')) {
-      if (S.entry && g.tWin) {
+      if (S.entry && g.tWin && g.cantFit) {
+        L('<strong>Projector</strong> \u2014 the ' + esc(BP.displayName(S.entry)) + ' you picked can\u2019t fill your screen in a room this size: it needs at least ' + f1(g.tWin.lo) + ' ft of throw and the room is ' + f1(g.roomL) + ' ft deep. The projectors listed below fit this room instead. <a href="compare.html">Compare projectors</a> \u00B7 <a href="current-deals.html">Current Deals</a> \u00B7 <a href="classifieds.html">Classifieds</a>');
+      } else if (S.entry && g.tWin) {
         L('<strong>Projector</strong> \u2014 ' + esc(BP.displayName(S.entry)) + ' fits this room at ' + f1(g.tWin.lo) + '\u2013' + f1(g.tWin.hi) + ' ft from the screen. <a href="compare.html">Compare projectors</a> \u00B7 <a href="current-deals.html">Current Deals</a> \u00B7 <a href="classifieds.html">Classifieds</a>');
       } else {
         L('<strong>Projector</strong> \u2014 sized for a ' + Math.round(g.diag) + '\u2033 screen in this room. <a href="compare.html">Compare projectors</a> \u00B7 <a href="current-deals.html">Current Deals</a> \u00B7 <a href="classifieds.html">Classifieds</a>');
