@@ -1,6 +1,166 @@
 {
-  "verified": "December 19, 2026",
+  "verified": "December 20, 2026",
   "deals": [
+    {
+      "id": "bluetti-elite-100-v2",
+      "brand": "BLUETTI",
+      "model": "Elite 100 V2",
+      "category": "power",
+      "regular": null,
+      "deal": 549,
+      "ends": null,
+      "updated": "2026-12-20T15:15:00Z"
+    },
+    {
+      "id": "bluetti-elite-200-v2",
+      "brand": "BLUETTI",
+      "model": "Elite 200 V2",
+      "category": "power",
+      "regular": null,
+      "deal": 949,
+      "ends": null,
+      "updated": "2026-12-20T15:15:00Z"
+    },
+    {
+      "id": "bluetti-apex-300",
+      "brand": "BLUETTI",
+      "model": "Apex 300",
+      "category": "power",
+      "regular": null,
+      "deal": 1699,
+      "ends": null,
+      "updated": "2026-12-20T15:15:00Z"
+    },
+    {
+      "id": "svs-sb-1000-pro-outlet",
+      "brand": "SVS",
+      "model": "SB-1000 Pro Subwoofer (Outlet)",
+      "category": "accessories",
+      "regular": 599.99,
+      "deal": 499.99,
+      "ends": null,
+      "updated": "2026-12-18T17:35:00Z"
+    },
+    {
+      "id": "svs-pb-1000-pro-outlet",
+      "brand": "SVS",
+      "model": "PB-1000 Pro Subwoofer (Outlet)",
+      "category": "accessories",
+      "regular": 849.99,
+      "deal": 699.99,
+      "ends": null,
+      "updated": "2026-12-18T17:35:00Z"
+    },
+    {
+      "id": "svs-sb-2000-pro-piano-outlet",
+      "brand": "SVS",
+      "model": "SB-2000 Pro Subwoofer Piano Gloss (Outlet)",
+      "category": "accessories",
+      "regular": 999.99,
+      "deal": 799.99,
+      "ends": null,
+      "updated": "2026-12-18T17:35:00Z"
+    },
+    {
+      "id": "svs-pb-2000-pro-outlet",
+      "brand": "SVS",
+      "model": "PB-2000 Pro Subwoofer (Outlet)",
+      "category": "accessories",
+      "regular": 1199.99,
+      "deal": 1049.99,
+      "ends": null,
+      "updated": "2026-12-18T17:35:00Z"
+    },
+    {
+      "id": "svs-3000-micro",
+      "brand": "SVS",
+      "model": "3000 Micro Subwoofer",
+      "category": "accessories",
+      "regular": 899.99,
+      "deal": 699.99,
+      "ends": null,
+      "updated": "2026-12-18T17:35:00Z"
+    },
+    {
+      "id": "svs-sb-1000-pro",
+      "brand": "SVS",
+      "model": "SB-1000 Pro Subwoofer",
+      "category": "accessories",
+      "regular": null,
+      "deal": 599.99,
+      "ends": null,
+      "updated": "2026-12-18T17:35:00Z"
+    },
+    {
+      "id": "svs-pb-1000-pro",
+      "brand": "SVS",
+      "model": "PB-1000 Pro Subwoofer",
+      "category": "accessories",
+      "regular": null,
+      "deal": 849.99,
+      "ends": null,
+      "updated": "2026-12-18T17:35:00Z"
+    },
+    {
+      "id": "svs-sb-2000-pro",
+      "brand": "SVS",
+      "model": "SB-2000 Pro Subwoofer",
+      "category": "accessories",
+      "regular": null,
+      "deal": 899.99,
+      "ends": null,
+      "updated": "2026-12-18T17:35:00Z"
+    },
+    {
+      "id": "svs-pb-2000-pro",
+      "brand": "SVS",
+      "model": "PB-2000 Pro Subwoofer",
+      "category": "accessories",
+      "regular": null,
+      "deal": 1199.99,
+      "ends": null,
+      "updated": "2026-12-18T17:35:00Z"
+    },
+    {
+      "id": "svs-sb-3000-revolution",
+      "brand": "SVS",
+      "model": "SB-3000 R|Evolution Subwoofer",
+      "category": "accessories",
+      "regular": null,
+      "deal": 1299.99,
+      "ends": null,
+      "updated": "2026-12-18T17:35:00Z"
+    },
+    {
+      "id": "svs-pb-3000-revolution",
+      "brand": "SVS",
+      "model": "PB-3000 R|Evolution Subwoofer",
+      "category": "accessories",
+      "regular": null,
+      "deal": 1799.99,
+      "ends": null,
+      "updated": "2026-12-18T17:35:00Z"
+    },
+    {
+      "id": "svs-sb-5000-revolution",
+      "brand": "SVS",
+      "model": "SB-5000 R|Evolution Subwoofer",
+      "category": "accessories",
+      "regular": null,
+      "deal": 1999.99,
+      "ends": null,
+      "updated": "2026-12-18T17:35:00Z"
+    },
+    {
+      "id": "svs-pb-5000-revolution",
+      "brand": "SVS",
+      "model": "PB-5000 R|Evolution Subwoofer",
+      "category": "accessories",
+      "regular": null,
+      "deal": 2599.99,
+      "ends": null,
+      "updated": "2026-12-18T17:35:00Z"
+    },
     {
       "id": "nothing-projector-black-series-floor-rising-screen",
       "brand": "Nothing Projector",
@@ -219,36 +379,6 @@
       "regular": 1999,
       "deal": 1799,
       "ends": null,
-      "updated": "2026-12-11T15:15:00Z"
-    },
-    {
-      "id": "bluetti-elite-100-v2",
-      "brand": "BLUETTI",
-      "model": "Elite 100 V2",
-      "category": "power",
-      "regular": null,
-      "deal": 549,
-      "ends": "Dec 19",
-      "updated": "2026-12-11T15:15:00Z"
-    },
-    {
-      "id": "bluetti-elite-200-v2",
-      "brand": "BLUETTI",
-      "model": "Elite 200 V2",
-      "category": "power",
-      "regular": null,
-      "deal": 949,
-      "ends": "Dec 19",
-      "updated": "2026-12-11T15:15:00Z"
-    },
-    {
-      "id": "bluetti-apex-300",
-      "brand": "BLUETTI",
-      "model": "Apex 300",
-      "category": "power",
-      "regular": null,
-      "deal": 1699,
-      "ends": "Dec 19",
       "updated": "2026-12-11T15:15:00Z"
     },
     {
@@ -570,136 +700,6 @@
       "deal": 2999,
       "ends": null,
       "updated": "2026-12-02T00:00:00Z"
-    },
-    {
-      "id": "svs-sb-1000-pro-outlet",
-      "brand": "SVS",
-      "model": "SB-1000 Pro Subwoofer (Outlet)",
-      "category": "accessories",
-      "regular": 599.99,
-      "deal": 499.99,
-      "ends": null,
-      "updated": "2026-12-18T17:35:00Z"
-    },
-    {
-      "id": "svs-pb-1000-pro-outlet",
-      "brand": "SVS",
-      "model": "PB-1000 Pro Subwoofer (Outlet)",
-      "category": "accessories",
-      "regular": 849.99,
-      "deal": 699.99,
-      "ends": null,
-      "updated": "2026-12-18T17:35:00Z"
-    },
-    {
-      "id": "svs-sb-2000-pro-piano-outlet",
-      "brand": "SVS",
-      "model": "SB-2000 Pro Subwoofer Piano Gloss (Outlet)",
-      "category": "accessories",
-      "regular": 999.99,
-      "deal": 799.99,
-      "ends": null,
-      "updated": "2026-12-18T17:35:00Z"
-    },
-    {
-      "id": "svs-pb-2000-pro-outlet",
-      "brand": "SVS",
-      "model": "PB-2000 Pro Subwoofer (Outlet)",
-      "category": "accessories",
-      "regular": 1199.99,
-      "deal": 1049.99,
-      "ends": null,
-      "updated": "2026-12-18T17:35:00Z"
-    },
-    {
-      "id": "svs-3000-micro",
-      "brand": "SVS",
-      "model": "3000 Micro Subwoofer",
-      "category": "accessories",
-      "regular": 899.99,
-      "deal": 699.99,
-      "ends": null,
-      "updated": "2026-12-18T17:35:00Z"
-    },
-    {
-      "id": "svs-sb-1000-pro",
-      "brand": "SVS",
-      "model": "SB-1000 Pro Subwoofer",
-      "category": "accessories",
-      "regular": null,
-      "deal": 599.99,
-      "ends": null,
-      "updated": "2026-12-18T17:35:00Z"
-    },
-    {
-      "id": "svs-pb-1000-pro",
-      "brand": "SVS",
-      "model": "PB-1000 Pro Subwoofer",
-      "category": "accessories",
-      "regular": null,
-      "deal": 849.99,
-      "ends": null,
-      "updated": "2026-12-18T17:35:00Z"
-    },
-    {
-      "id": "svs-sb-2000-pro",
-      "brand": "SVS",
-      "model": "SB-2000 Pro Subwoofer",
-      "category": "accessories",
-      "regular": null,
-      "deal": 899.99,
-      "ends": null,
-      "updated": "2026-12-18T17:35:00Z"
-    },
-    {
-      "id": "svs-pb-2000-pro",
-      "brand": "SVS",
-      "model": "PB-2000 Pro Subwoofer",
-      "category": "accessories",
-      "regular": null,
-      "deal": 1199.99,
-      "ends": null,
-      "updated": "2026-12-18T17:35:00Z"
-    },
-    {
-      "id": "svs-sb-3000-revolution",
-      "brand": "SVS",
-      "model": "SB-3000 R|Evolution Subwoofer",
-      "category": "accessories",
-      "regular": null,
-      "deal": 1299.99,
-      "ends": null,
-      "updated": "2026-12-18T17:35:00Z"
-    },
-    {
-      "id": "svs-pb-3000-revolution",
-      "brand": "SVS",
-      "model": "PB-3000 R|Evolution Subwoofer",
-      "category": "accessories",
-      "regular": null,
-      "deal": 1799.99,
-      "ends": null,
-      "updated": "2026-12-18T17:35:00Z"
-    },
-    {
-      "id": "svs-sb-5000-revolution",
-      "brand": "SVS",
-      "model": "SB-5000 R|Evolution Subwoofer",
-      "category": "accessories",
-      "regular": null,
-      "deal": 1999.99,
-      "ends": null,
-      "updated": "2026-12-18T17:35:00Z"
-    },
-    {
-      "id": "svs-pb-5000-revolution",
-      "brand": "SVS",
-      "model": "PB-5000 R|Evolution Subwoofer",
-      "category": "accessories",
-      "regular": null,
-      "deal": 2599.99,
-      "ends": null,
-      "updated": "2026-12-18T17:35:00Z"
     }
   ]
 }
