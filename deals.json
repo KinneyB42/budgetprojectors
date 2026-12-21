@@ -1,5 +1,5 @@
 {
-  "verified": "December 20, 2026",
+  "verified": "December 21, 2026",
   "deals": [
     {
       "id": "bluetti-elite-100-v2",
@@ -519,86 +519,6 @@
       "regular": 2999,
       "deal": 1999,
       "ends": null,
-      "updated": "2026-12-11T15:15:00Z"
-    },
-    {
-      "id": "xgimi-titan-noir",
-      "brand": "XGIMI",
-      "model": "TITAN Noir",
-      "category": "projectors",
-      "regular": 3999,
-      "deal": 2799,
-      "ends": "Dec 20",
-      "updated": "2026-12-11T15:15:00Z"
-    },
-    {
-      "id": "xgimi-titan-noir-pro",
-      "brand": "XGIMI",
-      "model": "TITAN Noir Pro",
-      "category": "projectors",
-      "regular": 4999,
-      "deal": 3699,
-      "ends": "Dec 20",
-      "updated": "2026-12-11T15:15:00Z"
-    },
-    {
-      "id": "xgimi-titan-noir-max",
-      "brand": "XGIMI",
-      "model": "TITAN Noir Max",
-      "category": "projectors",
-      "regular": 5999,
-      "deal": 4999,
-      "ends": "Dec 20",
-      "updated": "2026-12-11T15:15:00Z"
-    },
-    {
-      "id": "xgimi-horizon-20-pro",
-      "brand": "XGIMI",
-      "model": "HORIZON 20 Pro",
-      "category": "projectors",
-      "regular": 2499,
-      "deal": 1599,
-      "ends": "Dec 20",
-      "updated": "2026-12-11T15:15:00Z"
-    },
-    {
-      "id": "xgimi-horizon-20-max",
-      "brand": "XGIMI",
-      "model": "HORIZON 20 Max",
-      "category": "projectors",
-      "regular": 2999,
-      "deal": 2099,
-      "ends": "Dec 20",
-      "updated": "2026-12-11T15:15:00Z"
-    },
-    {
-      "id": "xgimi-mogo-4-laser",
-      "brand": "XGIMI",
-      "model": "MoGo 4 Laser",
-      "category": "projectors",
-      "regular": 799,
-      "deal": 539,
-      "ends": "Dec 20",
-      "updated": "2026-12-11T15:15:00Z"
-    },
-    {
-      "id": "xgimi-elfin-flip-4k",
-      "brand": "XGIMI",
-      "model": "Elfin Flip 4K",
-      "category": "projectors",
-      "regular": null,
-      "deal": 799,
-      "ends": "Dec 20",
-      "updated": "2026-12-11T15:15:00Z"
-    },
-    {
-      "id": "xgimi-elfin-flip-plus",
-      "brand": "XGIMI",
-      "model": "Elfin Flip Plus",
-      "category": "projectors",
-      "regular": null,
-      "deal": 299,
-      "ends": "Dec 20",
       "updated": "2026-12-11T15:15:00Z"
     },
     {
