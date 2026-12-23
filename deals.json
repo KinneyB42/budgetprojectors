@@ -1,5 +1,5 @@
 {
-  "verified": "December 22, 2026",
+  "verified": "December 23, 2026",
   "deals": [
     {
       "id": "bluetti-elite-100-v2",
@@ -18,16 +18,6 @@
       "category": "power",
       "regular": null,
       "deal": 949,
-      "ends": null,
-      "updated": "2026-12-20T15:15:00Z"
-    },
-    {
-      "id": "bluetti-apex-300",
-      "brand": "BLUETTI",
-      "model": "Apex 300",
-      "category": "power",
-      "regular": null,
-      "deal": 1699,
       "ends": null,
       "updated": "2026-12-20T15:15:00Z"
     },
@@ -167,9 +157,9 @@
       "model": "Black Series Floor Rising Screen",
       "category": "screens",
       "regular": null,
-      "deal": 1119.2,
+      "deal": 1399,
       "ends": null,
-      "updated": "2026-12-17T15:15:00Z"
+      "updated": "2026-12-23T07:45:00Z"
     },
     {
       "id": "nothing-projector-black-series-fixed-frame-screen",
@@ -177,9 +167,9 @@
       "model": "Black Series Fixed Frame Screen",
       "category": "screens",
       "regular": null,
-      "deal": 559.2,
+      "deal": 699,
       "ends": null,
-      "updated": "2026-12-16T15:15:00Z"
+      "updated": "2026-12-23T07:45:00Z"
     },
     {
       "id": "nothing-projector-132-inch-lenticular-screen",
@@ -187,9 +177,9 @@
       "model": "132 Inch Lenticular Screen",
       "category": "screens",
       "regular": null,
-      "deal": 1039.2,
+      "deal": 1299,
       "ends": null,
-      "updated": "2026-12-16T15:15:00Z"
+      "updated": "2026-12-23T07:45:00Z"
     },
     {
       "id": "hisense-c3",
@@ -267,9 +257,9 @@
       "model": "TH575i",
       "category": "projectors",
       "regular": 649,
-      "deal": 499,
+      "deal": 599,
       "ends": null,
-      "updated": "2026-12-11T17:53:00Z"
+      "updated": "2026-12-23T07:45:00Z"
     },
     {
       "id": "benq-tk705i",
@@ -347,19 +337,19 @@
       "model": "Matte White Floor Rising Screen",
       "category": "screens",
       "regular": null,
-      "deal": 559.2,
+      "deal": 699,
       "ends": null,
-      "updated": "2026-12-11T15:15:00Z"
+      "updated": "2026-12-23T07:45:00Z"
     },
     {
       "id": "nothing-projector-shore-smart-lift-cabinet",
       "brand": "Nothing Projector",
       "model": "Shore Smart Lift Cabinet",
       "category": "accessories",
-      "regular": 859,
-      "deal": 799,
+      "regular": null,
+      "deal": 859,
       "ends": null,
-      "updated": "2026-12-11T15:15:00Z"
+      "updated": "2026-12-23T07:45:00Z"
     },
     {
       "id": "nothing-projector-shore-flip-design-matte-cabinet",
@@ -427,9 +417,9 @@
       "model": "N1S 4K",
       "category": "projectors",
       "regular": 999,
-      "deal": 729,
+      "deal": 768,
       "ends": null,
-      "updated": "2026-12-11T15:15:00Z"
+      "updated": "2026-12-23T07:45:00Z"
     },
     {
       "id": "jmgo-n1s-ultra",
@@ -478,16 +468,6 @@
       "category": "projectors",
       "regular": null,
       "deal": 2999,
-      "ends": null,
-      "updated": "2026-12-11T15:15:00Z"
-    },
-    {
-      "id": "jmgo-picoplay",
-      "brand": "JMGO",
-      "model": "PicoPlay",
-      "category": "projectors",
-      "regular": 449,
-      "deal": 199,
       "ends": null,
       "updated": "2026-12-11T15:15:00Z"
     },
@@ -557,9 +537,9 @@
       "model": "PX4 Pro",
       "category": "projectors",
       "regular": null,
-      "deal": 2999.99,
+      "deal": 3997.99,
       "ends": null,
-      "updated": "2026-12-11T15:15:00Z"
+      "updated": "2026-12-23T07:45:00Z"
     },
     {
       "id": "jvc-dla-nz500",
@@ -620,6 +600,296 @@
       "deal": 2999,
       "ends": null,
       "updated": "2026-12-02T00:00:00Z"
+    },
+    {
+      "id": "ebay-xgimi-elfin-flip-4k",
+      "brand": "XGIMI",
+      "model": "Elfin Flip 4K (Certified Refurbished)",
+      "category": "projectors",
+      "regular": 799,
+      "deal": 719.1,
+      "ends": "Dec 31",
+      "updated": "2026-12-23T07:45:00Z"
+    },
+    {
+      "id": "ebay-xgimi-mogo-4-laser",
+      "brand": "XGIMI",
+      "model": "MoGo 4 Laser with Battery (Certified Refurbished)",
+      "category": "projectors",
+      "regular": 451.99,
+      "deal": 406.79,
+      "ends": "Dec 31",
+      "updated": "2026-12-23T07:45:00Z"
+    },
+    {
+      "id": "ebay-xgimi-mogo-4-laser-outdoor",
+      "brand": "XGIMI",
+      "model": "MoGo 4 Laser Outdoor Collection (Certified Refurbished)",
+      "category": "projectors",
+      "regular": 606.99,
+      "deal": 546.29,
+      "ends": "Dec 31",
+      "updated": "2026-12-23T07:45:00Z"
+    },
+    {
+      "id": "ebay-xgimi-mogo-4-led",
+      "brand": "XGIMI",
+      "model": "MoGo 4 LED (Certified Refurbished)",
+      "category": "projectors",
+      "regular": 397.99,
+      "deal": 358.19,
+      "ends": "Dec 31",
+      "updated": "2026-12-23T07:45:00Z"
+    },
+    {
+      "id": "ebay-xgimi-halo-plus-gtv",
+      "brand": "XGIMI",
+      "model": "Halo+ GTV (Certified Refurbished)",
+      "category": "projectors",
+      "regular": 449,
+      "deal": 404.1,
+      "ends": "Dec 31",
+      "updated": "2026-12-23T07:45:00Z"
+    },
+    {
+      "id": "ebay-xgimi-mogo-3-pro-powerbase",
+      "brand": "XGIMI",
+      "model": "MoGo 3 Pro with PowerBase Stand (Certified Refurbished)",
+      "category": "projectors",
+      "regular": 379,
+      "deal": 341.1,
+      "ends": "Dec 31",
+      "updated": "2026-12-23T07:45:00Z"
+    },
+    {
+      "id": "ebay-xgimi-mogo-3-pro-travel-set",
+      "brand": "XGIMI",
+      "model": "MoGo 3 Pro Travel Set (Certified Refurbished)",
+      "category": "projectors",
+      "regular": 399,
+      "deal": 359.1,
+      "ends": "Dec 31",
+      "updated": "2026-12-23T07:45:00Z"
+    },
+    {
+      "id": "ebay-xgimi-mogo-2-pro",
+      "brand": "XGIMI",
+      "model": "MoGo 2 Pro (Certified Refurbished)",
+      "category": "projectors",
+      "regular": 302.99,
+      "deal": 272.69,
+      "ends": "Dec 31",
+      "updated": "2026-12-23T07:45:00Z"
+    },
+    {
+      "id": "ebay-xgimi-mogo-2-pro-stand",
+      "brand": "XGIMI",
+      "model": "MoGo 2 Pro with Multi-Angle Stand (Certified Refurbished)",
+      "category": "projectors",
+      "regular": 340.99,
+      "deal": 306.89,
+      "ends": "Dec 31",
+      "updated": "2026-12-23T07:45:00Z"
+    },
+    {
+      "id": "ebay-xgimi-horizon-20-pro",
+      "brand": "XGIMI",
+      "model": "HORIZON 20 Pro (Certified Refurbished)",
+      "category": "projectors",
+      "regular": 1649,
+      "deal": 1484.1,
+      "ends": "Dec 31",
+      "updated": "2026-12-23T07:45:00Z"
+    },
+    {
+      "id": "ebay-xgimi-horizon-20-max",
+      "brand": "XGIMI",
+      "model": "HORIZON 20 Max (Certified Refurbished)",
+      "category": "projectors",
+      "regular": 2129,
+      "deal": 1916.1,
+      "ends": "Dec 31",
+      "updated": "2026-12-23T07:45:00Z"
+    },
+    {
+      "id": "ebay-hisense-c2-pro",
+      "brand": "Hisense",
+      "model": "C2 Pro (Certified Refurbished)",
+      "category": "projectors",
+      "regular": 1099.99,
+      "deal": 989.99,
+      "ends": "Dec 31",
+      "updated": "2026-12-23T07:45:00Z"
+    },
+    {
+      "id": "ebay-hisense-c2",
+      "brand": "Hisense",
+      "model": "C2 (Certified Refurbished)",
+      "category": "projectors",
+      "regular": 1265,
+      "deal": 1138.5,
+      "ends": "Dec 31",
+      "updated": "2026-12-23T07:45:00Z"
+    },
+    {
+      "id": "ebay-hisense-100l8g",
+      "brand": "Hisense",
+      "model": "100L8G Laser TV (Certified Refurbished)",
+      "category": "projectors",
+      "regular": 1500,
+      "deal": 1350,
+      "ends": "Dec 31",
+      "updated": "2026-12-23T07:45:00Z"
+    },
+    {
+      "id": "ebay-hisense-100l5g-rb",
+      "brand": "Hisense",
+      "model": "100L5G-RB Laser Short Throw (Certified Refurbished)",
+      "category": "projectors",
+      "regular": 1750.99,
+      "deal": 1575.89,
+      "ends": "Dec 31",
+      "updated": "2026-12-23T07:45:00Z"
+    },
+    {
+      "id": "ebay-hisense-px2-pro",
+      "brand": "Hisense",
+      "model": "PX2-PRO (Certified Refurbished)",
+      "category": "projectors",
+      "regular": 2098.99,
+      "deal": 1889.09,
+      "ends": "Dec 31",
+      "updated": "2026-12-23T07:45:00Z"
+    },
+    {
+      "id": "ebay-hisense-100l9h-rb",
+      "brand": "Hisense",
+      "model": "100L9H-RB TriChroma (Certified Refurbished)",
+      "category": "projectors",
+      "regular": 2399.99,
+      "deal": 2159.99,
+      "ends": "Dec 31",
+      "updated": "2026-12-23T07:45:00Z"
+    },
+    {
+      "id": "ebay-jmgo-picoplay",
+      "brand": "JMGO",
+      "model": "PicoPlay (Certified Refurbished)",
+      "category": "projectors",
+      "regular": 199.99,
+      "deal": 179.99,
+      "ends": "Dec 31",
+      "updated": "2026-12-23T07:45:00Z"
+    },
+    {
+      "id": "ebay-jmgo-n1-ultra",
+      "brand": "JMGO",
+      "model": "N1 Ultra (Certified Refurbished)",
+      "category": "projectors",
+      "regular": 999.99,
+      "deal": 899.99,
+      "ends": "Dec 31",
+      "updated": "2026-12-23T07:45:00Z"
+    },
+    {
+      "id": "ebay-jmgo-n1-pro",
+      "brand": "JMGO",
+      "model": "N1 Pro (Certified Refurbished)",
+      "category": "projectors",
+      "regular": 999.99,
+      "deal": 899.99,
+      "ends": "Dec 31",
+      "updated": "2026-12-23T07:45:00Z"
+    },
+    {
+      "id": "ebay-wemax-laser",
+      "brand": "WEMAX",
+      "model": "Laser Projector (Certified Refurbished)",
+      "category": "projectors",
+      "regular": 319.99,
+      "deal": 287.99,
+      "ends": "Dec 31",
+      "updated": "2026-12-23T07:45:00Z"
+    },
+    {
+      "id": "ebay-ecoflow-delta-3-classic",
+      "brand": "EcoFlow",
+      "model": "DELTA 3 Classic (Certified Refurbished)",
+      "category": "power",
+      "regular": 388.99,
+      "deal": 350.09,
+      "ends": "Dec 31",
+      "updated": "2026-12-23T07:45:00Z"
+    },
+    {
+      "id": "ebay-ecoflow-delta-3",
+      "brand": "EcoFlow",
+      "model": "DELTA 3",
+      "category": "power",
+      "regular": 549.99,
+      "deal": 494.99,
+      "ends": "Dec 31",
+      "updated": "2026-12-23T07:45:00Z"
+    },
+    {
+      "id": "ebay-ecoflow-delta-3-max",
+      "brand": "EcoFlow",
+      "model": "DELTA 3 Max (Certified Refurbished)",
+      "category": "power",
+      "regular": 731.99,
+      "deal": 658.79,
+      "ends": "Dec 31",
+      "updated": "2026-12-23T07:45:00Z"
+    },
+    {
+      "id": "ebay-bluetti-elite-100-v2",
+      "brand": "BLUETTI",
+      "model": "Elite 100 V2 (Refurbished)",
+      "category": "power",
+      "regular": 387.78,
+      "deal": 349,
+      "ends": "Dec 31",
+      "updated": "2026-12-23T07:45:00Z"
+    },
+    {
+      "id": "ebay-bluetti-ac70",
+      "brand": "BLUETTI",
+      "model": "AC70 (Refurbished)",
+      "category": "power",
+      "regular": 298.89,
+      "deal": 269,
+      "ends": "Dec 31",
+      "updated": "2026-12-23T07:45:00Z"
+    },
+    {
+      "id": "ebay-bluetti-ac200pl",
+      "brand": "BLUETTI",
+      "model": "AC200PL (Refurbished)",
+      "category": "power",
+      "regular": 843.33,
+      "deal": 759,
+      "ends": "Dec 31",
+      "updated": "2026-12-23T07:45:00Z"
+    },
+    {
+      "id": "ebay-bluetti-elite-30-v2",
+      "brand": "BLUETTI",
+      "model": "Elite 30 V2 (Refurbished)",
+      "category": "power",
+      "regular": 199.99,
+      "deal": 179.99,
+      "ends": "Dec 31",
+      "updated": "2026-12-23T07:45:00Z"
+    },
+    {
+      "id": "ebay-allpowers-p1800",
+      "brand": "ALLPOWERS",
+      "model": "P1800",
+      "category": "power",
+      "regular": 378.99,
+      "deal": 341.09,
+      "ends": "Dec 31",
+      "updated": "2026-12-23T07:45:00Z"
     }
   ]
 }
