@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projector Pal App | Budget Projectors</title>
+  <meta name="description" content="Projector Pal is the Budget Projectors companion app for iPhone: projector deals, throw distance checks, test patterns, room measuring, and control of your projector and home theater gear.">
+  <link rel="stylesheet" href="css/style.css?v=20261022d">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="index.html">Budget Projectors</a>
+    <div><button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button></div>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="buying-guides.html">Buying Guides</a>
+      <a href="reviews.html">Reviews</a>
+      <a href="current-deals.html">Current Deals</a>
+      <a href="classifieds.html">Classifieds</a>
+      <a href="recommended-setups.html">Recommended Setups</a>
+      <a href="calculators.html">Calculator</a>
+      <a href="book-a-consultation.html">Book a Consultation</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="section">
+  <div class="wrap">
+    <p class="label">Projector Pal</p>
+    <h1>Your projector's best friend, on your iPhone</h1>
+    <div class="prose">
+      <p>Projector Pal is the companion app from Budget Projectors. It puts the tools I use every day into one place on your phone, and it is built for beginners and home theater folks alike. The app is in development now and is coming to the App Store.</p>
+      <p><img src="images/projector-pal-logo.jpg" alt="Projector Pal logo: a home theater with a big screen reading Projector Pal, a ceiling projector, speakers, and a viewer on a couch holding a phone" style="max-width: 420px; width: 100%; border-radius: 18px;"></p>
+
+      <h2>What it does</h2>
+      <ul>
+        <li><strong>Deals:</strong> the same projector deals I track on the Current Deals page, refreshed daily.</li>
+        <li><strong>Throw distance check:</strong> pick your projector and screen size and see if it fits your room before you buy.</li>
+        <li><strong>Test patterns:</strong> patterns for focus, convergence, and basic setup checks.</li>
+        <li><strong>Room measuring:</strong> measure your space with your phone and plan your setup.</li>
+        <li><strong>Your projector, saved:</strong> keep your model's info in one place, including lamp hours and the correct replacement lamp for your unit.</li>
+        <li><strong>Control:</strong> control your projector over your home network, with home theater gear control on the roadmap.</li>
+      </ul>
+
+      <p><img src="images/projector-pal-iphone.jpg" alt="Projector Pal on the App Store, shown on an iPhone" style="max-width: 300px; width: 100%; border-radius: 18px;"></p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="support">
+  <div class="wrap">
+    <p class="label">Support</p>
+    <h2>Questions or ideas? Email me</h2>
+    <div class="prose">
+      <p>Projector Pal is a small, independent app and I read every message myself. If something is not working, or you have an idea for it, email me at <a href="mailto:brandonkinney1@gmail.com">brandonkinney1@gmail.com</a> and I will get back to you.</p>
+      <h3>Common questions</h3>
+      <ul>
+        <li><strong>Does it work with my projector?</strong> Control features work with projectors that support network control. The deals, throw checker, test patterns, and measuring tools work for everyone, no matter what you own.</li>
+        <li><strong>Does it cost anything?</strong> The app will be free to download.</li>
+        <li><strong>Android?</strong> iPhone first. Nothing to announce for Android right now.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="privacy">
+  <div class="wrap">
+    <p class="label">App Privacy</p>
+    <h2>Projector Pal privacy policy</h2>
+    <div class="prose">
+      <p>Effective December 25, 2026. Short version: Projector Pal has no accounts, no ads, and no tracking. Your information stays on your phone.</p>
+
+      <h3>What the app collects</h3>
+      <p>Nothing is collected or sent to me. Projector Pal does not run analytics, does not include advertising or tracking software, and does not ask you to sign up for anything.</p>
+
+      <h3>What stays on your device</h3>
+      <p>Information you save in the app, such as your projector model and lamp hours, is stored on your device only. If you delete the app, that information goes with it.</p>
+
+      <h3>Network use</h3>
+      <p>The app connects to BudgetProjectors.org to download deals and projector data. Control features talk directly to your projector and gear over your own home network. Nothing about your setup or your usage is sent anywhere.</p>
+
+      <h3>Changes to this policy</h3>
+      <p>If this policy changes, the updated version will be posted here with a new effective date. Questions about the app or this policy: email me at <a href="mailto:brandonkinney1@gmail.com">brandonkinney1@gmail.com</a>.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>Disclosure:</strong> As an Amazon Associate, I earn from qualifying purchases. I also earn affiliate commissions on qualifying purchases made through links to AV Access, Abt Electronics, AliExpress, B&amp;H Photo Video, BenQ, BLUETTI, eBay, EcoFlow, JMGO, Nothing Projector, SVS, UGREEN, Valerion, WUPRO Buy, and XGIMI. Links open in a new tab.</p>
+    <p>&copy; 2026 BudgetProjectors</p>
+    <p>All trademarks are the property of their respective owners.</p>
+    <div class="footer-legal">
+      <a href="glossary.html">Glossary</a>
+      <a href="privacy.html">Privacy</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var toggle = document.querySelector('.nav-toggle');
+  var nav = document.querySelector('.site-nav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+})();
+</script>
+<script src="js/a11y.js?v=20261022c"></script>
+</body>
+</html>
