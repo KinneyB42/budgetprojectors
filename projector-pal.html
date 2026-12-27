@@ -57,7 +57,8 @@
     <p class="label">Support</p>
     <h2>Questions or ideas? Email me</h2>
     <div class="prose">
-      <p>Projector Pal is a small, independent app and I read every message myself. If something is not working, or you have an idea for it, email me at <a href="mailto:brandonkinney1@gmail.com">brandonkinney1@gmail.com</a> and I will get back to you.</p>
+      <p>Projector Pal is a small, independent app and I read every message myself. If something is not working, or you have an idea for it, tap the button below and I will get back to you.</p>
+      <p><button type="button" class="btn email-btn">Email me</button></p>
       <h3>Common questions</h3>
       <ul>
         <li><strong>Does it work with my projector?</strong> Control features work with projectors that support network control. The deals, throw checker, test patterns, and measuring tools work for everyone, no matter what you own.</li>
@@ -92,7 +93,8 @@
       <p>The app connects to BudgetProjectors.org to download deals and projector data, and to its advertising provider to load ads. Control features talk directly to your projector and gear over your own home network. Nothing about your projector setup is sent anywhere.</p>
 
       <h3>Changes to this policy</h3>
-      <p>If this policy changes, the updated version will be posted here with a new effective date. Questions about the app or this policy: email me at <a href="mailto:brandonkinney1@gmail.com">brandonkinney1@gmail.com</a>.</p>
+      <p>If this policy changes, the updated version will be posted here with a new effective date. If you have questions about the app or this policy, tap the button below.</p>
+      <p><button type="button" class="btn email-btn">Email me</button></p>
     </div>
   </div>
 </section>
@@ -113,6 +115,14 @@
 
 <script>
 (function () {
+  var emailBtns = document.querySelectorAll('.email-btn');
+  for (var i = 0; i < emailBtns.length; i++) {
+    emailBtns[i].addEventListener('click', function () {
+      var u = 'brandon' + 'kinney1';
+      var d = 'gmail' + '.com';
+      window.location.href = 'mail' + 'to:' + u + '@' + d;
+    });
+  }
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.querySelector('.site-nav');
   if (toggle && nav) {
