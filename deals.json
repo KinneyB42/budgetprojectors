@@ -72,16 +72,6 @@
       "updated": "2026-12-23T07:45:00Z"
     },
     {
-      "id": "benq-th575i",
-      "brand": "BenQ",
-      "model": "TH575i",
-      "category": "projectors",
-      "regular": 649,
-      "deal": 599,
-      "ends": null,
-      "updated": "2026-12-23T07:45:00Z"
-    },
-    {
       "id": "nothing-projector-matte-white-floor-rising-screen",
       "brand": "Nothing Projector",
       "model": "Matte White Floor Rising Screen",
@@ -342,72 +332,12 @@
       "updated": "2026-12-12T03:04:00Z"
     },
     {
-      "id": "benq-tk705i",
-      "brand": "BenQ",
-      "model": "TK705i",
-      "category": "projectors",
-      "regular": 1599,
-      "deal": 1399,
-      "ends": null,
-      "updated": "2026-12-11T17:53:00Z"
-    },
-    {
-      "id": "benq-tk705sti",
-      "brand": "BenQ",
-      "model": "TK705STi",
-      "category": "projectors",
-      "regular": 1799,
-      "deal": 1599,
-      "ends": null,
-      "updated": "2026-12-11T17:53:00Z"
-    },
-    {
-      "id": "benq-x500i",
-      "brand": "BenQ",
-      "model": "X500i",
-      "category": "projectors",
-      "regular": 1699,
-      "deal": 1499,
-      "ends": null,
-      "updated": "2026-12-11T17:53:00Z"
-    },
-    {
       "id": "benq-tk710",
       "brand": "BenQ",
       "model": "TK710",
       "category": "projectors",
       "regular": 1999,
       "deal": 1799,
-      "ends": null,
-      "updated": "2026-12-11T17:53:00Z"
-    },
-    {
-      "id": "benq-x3100i",
-      "brand": "BenQ",
-      "model": "X3100i",
-      "category": "projectors",
-      "regular": 1999,
-      "deal": 1799,
-      "ends": null,
-      "updated": "2026-12-11T17:53:00Z"
-    },
-    {
-      "id": "benq-w2720i",
-      "brand": "BenQ",
-      "model": "W2720i",
-      "category": "projectors",
-      "regular": 1999,
-      "deal": 1799,
-      "ends": null,
-      "updated": "2026-12-11T17:53:00Z"
-    },
-    {
-      "id": "benq-lh830st",
-      "brand": "BenQ",
-      "model": "LH830ST",
-      "category": "projectors",
-      "regular": 1999,
-      "deal": 1899,
       "ends": null,
       "updated": "2026-12-11T17:53:00Z"
     },
