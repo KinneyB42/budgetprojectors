@@ -2,6 +2,16 @@
   "verified": "January 1, 2027",
   "deals": [
     {
+      "id": "svs-sb-1000-pro-outlet",
+      "brand": "SVS",
+      "model": "SB-1000 Pro Subwoofer (Outlet)",
+      "category": "accessories",
+      "regular": 699.99,
+      "deal": 599.99,
+      "ends": null,
+      "updated": "2027-01-01T15:11:18Z"
+    },
+    {
       "id": "ecoflow-river-260-gen4",
       "brand": "EcoFlow",
       "model": "RIVER 260 Gen4",
@@ -130,16 +140,6 @@
       "deal": 949,
       "ends": null,
       "updated": "2026-12-20T15:15:00Z"
-    },
-    {
-      "id": "svs-sb-1000-pro-outlet",
-      "brand": "SVS",
-      "model": "SB-1000 Pro Subwoofer (Outlet)",
-      "category": "accessories",
-      "regular": 599.99,
-      "deal": 499.99,
-      "ends": null,
-      "updated": "2026-12-18T17:35:00Z"
     },
     {
       "id": "svs-pb-1000-pro-outlet",
