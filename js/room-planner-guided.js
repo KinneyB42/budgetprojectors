@@ -84,6 +84,24 @@
     $(pair[0] + '-ft').addEventListener('input', function () { ftIn(pair[0], pair[1]); });
     $(pair[0] + '-in').addEventListener('input', function () { ftIn(pair[0], pair[1]); });
   });
+  /* Room-size presets: one tap fills all three measurements, so nobody
+     has to type a number to get a plan. Exact measurements stay one tap
+     away, pre-filled from whichever preset was picked last. */
+  var ROOM_PRESETS = {
+    small: [12, 10, 8], medium: [18, 13, 9],
+    large: [20, 14, 9], xl: [24, 16, 10]
+  };
+  function applyRoomPreset(key) {
+    var p = ROOM_PRESETS[key];
+    $('rp-g-exact').hidden = !!p;
+    if (!p) return;
+    [['rp-g-roomlen', 'rp-roomlen', p[0]], ['rp-g-roomwid', 'rp-roomwid', p[1]], ['rp-g-ceil', 'rp-ceil', p[2]]].forEach(function (t) {
+      splitFt(t[0], t[2]);
+      ftIn(t[0], t[1]);
+    });
+  }
+  singleChips('rp-g-roomsize', 'data-size', applyRoomPreset);
+
   singleChips('rp-g-env', 'data-env', function (v) {
     BP.setEnv(v);
     syncGuided();
@@ -171,6 +189,18 @@
   $('rp-g-gain').addEventListener('input', function () {
     setRange('rp-gain', this.value);
     $('rp-g-gain-val').textContent = f1(parseFloat(this.value, 10));
+  });
+
+  /* Owned-screen size as tappable chips; the typed box stays for
+     sizes that are not on the list. */
+  singleChips('rp-g-diag-chips', 'data-d', function (v) {
+    G.screenAnswered = true;
+    $('rp-g-diag-other').hidden = v !== 'other';
+    if (v !== 'other') setRange('rp-diag', parseFloat(v, 10));
+  });
+  /* Screen gain in plain language: surface chips instead of a number. */
+  singleChips('rp-g-gain-chips', 'data-g', function (v) {
+    setRange('rp-g-gain', parseFloat(v, 10));
   });
 
   /* ---------- Step 4: projector ---------- */
@@ -353,6 +383,8 @@
     $('rp-g-diag-slider-val').textContent = fmtDiag(g.diag);
     $('rp-g-gain').value = g.gain;
     $('rp-g-gain-val').textContent = f1(g.gain);
+    markChip('rp-g-diag-chips', 'data-d', Math.round(g.diag));
+    markChip('rp-g-gain-chips', 'data-g', g.gain);
 
     if (S.entry) {
       gModel.value = BP.displayName(S.entry);

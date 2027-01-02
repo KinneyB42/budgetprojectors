@@ -112,6 +112,18 @@
 
         <section class="rp-g-step" data-step="1">
           <div class="rp-g-q">
+            <span class="calc__q">How big is the room?</span>
+            <div class="calc__chips" id="rp-g-roomsize">
+              <button type="button" class="calc__chip" data-size="small">Small &middot; about 10 &times; 12 ft</button>
+              <button type="button" class="calc__chip chosen" data-size="medium">Medium &middot; about 13 &times; 18 ft</button>
+              <button type="button" class="calc__chip" data-size="large">Large &middot; about 14 &times; 20 ft</button>
+              <button type="button" class="calc__chip" data-size="xl">Extra large &middot; about 16 &times; 24 ft</button>
+              <button type="button" class="calc__chip" data-size="exact">Enter exact measurements</button>
+            </div>
+            <p class="calc__hint">Pick the closest one and the plan builds from there. You can fine tune the numbers later in manual mode.</p>
+          </div>
+          <div id="rp-g-exact" hidden>
+          <div class="rp-g-q">
             <span class="calc__q">How long is the room, screen wall to back wall?</span>
             <div class="rp-g-ftin">
               <span class="rp-g-unit"><input type="number" class="rp-g-num" id="rp-g-roomlen-ft" min="8" max="30" step="1" inputmode="numeric"> ft</span>
@@ -131,6 +143,7 @@
               <span class="rp-g-unit"><input type="number" class="rp-g-num" id="rp-g-ceil-ft" min="7" max="12" step="1" inputmode="numeric"> ft</span>
               <span class="rp-g-unit"><input type="number" class="rp-g-num" id="rp-g-ceil-in" min="0" max="11" step="1" inputmode="numeric"> in</span>
             </div>
+          </div>
           </div>
           <div class="rp-g-q">
             <span class="calc__q">What kind of room is it?</span>
@@ -172,13 +185,31 @@
           <div id="rp-g-screen-yes" hidden>
             <div class="rp-g-q">
               <span class="calc__q">How big is it, corner to corner?</span>
+              <div class="calc__chips" id="rp-g-diag-chips">
+                <button type="button" class="calc__chip" data-d="84">84&Prime;</button>
+                <button type="button" class="calc__chip" data-d="100">100&Prime;</button>
+                <button type="button" class="calc__chip" data-d="110">110&Prime;</button>
+                <button type="button" class="calc__chip" data-d="120">120&Prime;</button>
+                <button type="button" class="calc__chip" data-d="135">135&Prime;</button>
+                <button type="button" class="calc__chip" data-d="150">150&Prime;</button>
+                <button type="button" class="calc__chip" data-d="other">Other size</button>
+              </div>
+            </div>
+            <div class="rp-g-q" id="rp-g-diag-other" hidden>
+              <span class="calc__q">Screen size, corner to corner</span>
               <span class="rp-g-unit"><input type="number" class="rp-g-num" id="rp-g-diag" min="60" max="180" step="1" inputmode="numeric"> in</span>
             </div>
             <div class="rp-g-q">
-              <span class="calc__q">Screen gain</span> <span class="calc__val" id="rp-g-gain-val"></span>
-              <div class="calc__slider-row"><input type="range" id="rp-g-gain" min="0.7" max="1.6" step="0.1" value="1"></div>
-              <div class="calc__slider-ends"><span>0.7 (gray)</span><span>1.6 (high gain)</span></div>
-              <p class="calc__hint">Plain white is 1.0. Not sure? Leave it at 1.0.</p>
+              <span class="calc__q">What is the screen surface?</span>
+              <div class="calc__chips" id="rp-g-gain-chips">
+                <button type="button" class="calc__chip chosen" data-g="1">Plain white</button>
+                <button type="button" class="calc__chip" data-g="0.8">Gray</button>
+                <button type="button" class="calc__chip" data-g="0.9">ALR (rejects room light)</button>
+                <button type="button" class="calc__chip" data-g="1.3">High gain</button>
+                <button type="button" class="calc__chip" data-g="1.0">Not sure</button>
+              </div>
+              <p class="calc__hint">Not sure almost always means plain white. Gray and ALR screens trade a little brightness for better contrast when the room is not fully dark.</p>
+              <input type="hidden" id="rp-g-gain" value="1"><span class="calc__val" id="rp-g-gain-val" hidden></span>
             </div>
           </div>
           <div id="rp-g-screen-no">
@@ -603,7 +634,7 @@
 <script src="js/a11y.js?v=20261022c"></script>
 <script src="js/room-state.js?v=20261209a"></script>
 <script src="js/tool-export.js?v=20261209a"></script>
-<script src="js/room-planner.js?v=20261219c"></script>
-<script src="js/room-planner-guided.js?v=20261219b"></script>
+<script src="js/room-planner.js?v=20270101a"></script>
+<script src="js/room-planner-guided.js?v=20270101a"></script>
 </body>
 </html>
