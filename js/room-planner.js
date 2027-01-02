@@ -176,7 +176,8 @@
     var seat = parseFloat($('rp-seat').value, 10);
     var mount = parseFloat($('rp-mount').value, 10);
     var screenBottom = parseFloat($('rp-screenbottom').value, 10);
-    var tr = S.entry ? throwRange(S.entry) : null;
+    var bandE = S.entry || S.bandEntry;
+    var tr = bandE ? throwRange(bandE) : null;
     var tWin = tr ? { lo: tr.tmin * wFt, hi: tr.tmax * wFt } : null;
     var lumens = null;
     if (S.entry) {
@@ -191,6 +192,8 @@
       wIn: wIn, hIn: hIn, wFt: wFt, area: area, gain: gain,
       seat: seat, mount: mount, screenBottom: screenBottom,
       tr: tr, tWin: tWin, lumens: lumens,
+      bandFromPick: !S.entry && !!S.bandEntry,
+      bandName: bandE ? displayName(bandE) : null,
       /* The model's nearest throw for this screen lands past the back
          wall: it physically cannot fill the screen in this room. */
       cantFit: !!(tWin && tWin.lo > roomL + 0.001),
@@ -350,15 +353,17 @@
     out += '<text x="' + f1(X(cx)) + '" y="' + f1(oy - 10) + '" font-size="11" fill="' + MUTED + '" text-anchor="middle">SCREEN ' + Math.round(g.diag) + '\u2033 \u00B7 ' + f1(g.wFt) + ' ft wide</text>';
 
     /* Projector layer */
-    if (S.layers.projector && S.entry && g.tWin) {
+    if (S.layers.projector && g.tWin) {
       var wz1 = Z(Math.min(g.tWin.lo, g.roomL)), wz2 = Z(Math.min(g.tWin.hi, g.roomL));
       out += '<rect x="' + f1(X(cx) - 13) + '" y="' + f1(wz1) + '" width="26" height="' + f1(Math.max(2, wz2 - wz1)) + '" fill="' + BEAM_FILL + '" stroke="' + BEAM_STROKE + '" stroke-width="1" stroke-dasharray="4 3"/>';
-      out += '<polygon points="' + f1(X(cx)) + ',' + f1(Z(g.mount)) + ' ' + f1(sx1) + ',' + f1(oy + 4) + ' ' + f1(sx2) + ',' + f1(oy + 4) + '" fill="' + BEAM_FILL + '" stroke="' + BEAM_STROKE + '" stroke-width="1"/>';
-      var inWin = g.mount >= g.tWin.lo - 0.01 && g.mount <= g.tWin.hi + 0.01;
-      out += '<rect x="' + f1(X(cx) - 10) + '" y="' + f1(Z(g.mount) - 7) + '" width="20" height="14" rx="2" fill="' + NAVY + '" stroke="' + (inWin ? NAVY : RED) + '" stroke-width="' + (inWin ? 1 : 2.5) + '"/>';
-      out += '<circle cx="' + f1(X(cx)) + '" cy="' + f1(Z(g.mount) - 8) + '" r="2.8" fill="#ffffff" stroke="' + NAVY + '" stroke-width="1.2"/>';
-      out += '<text x="' + f1(X(cx)) + '" y="' + f1(Z(g.mount) + 22) + '" font-size="10" fill="' + MUTED + '" text-anchor="middle">PROJECTOR \u00B7 ' + f1(g.mount) + ' ft back</text>';
-      out += '<text x="' + f1(X(cx) + 20) + '" y="' + f1((wz1 + wz2) / 2 + 3) + '" font-size="9.5" fill="' + MUTED + '">mount window</text>';
+      if (S.entry) {
+        out += '<polygon points="' + f1(X(cx)) + ',' + f1(Z(g.mount)) + ' ' + f1(sx1) + ',' + f1(oy + 4) + ' ' + f1(sx2) + ',' + f1(oy + 4) + '" fill="' + BEAM_FILL + '" stroke="' + BEAM_STROKE + '" stroke-width="1"/>';
+        var inWin = g.mount >= g.tWin.lo - 0.01 && g.mount <= g.tWin.hi + 0.01;
+        out += '<rect x="' + f1(X(cx) - 10) + '" y="' + f1(Z(g.mount) - 7) + '" width="20" height="14" rx="2" fill="' + NAVY + '" stroke="' + (inWin ? NAVY : RED) + '" stroke-width="' + (inWin ? 1 : 2.5) + '"/>';
+        out += '<circle cx="' + f1(X(cx)) + '" cy="' + f1(Z(g.mount) - 8) + '" r="2.8" fill="#ffffff" stroke="' + NAVY + '" stroke-width="1.2"/>';
+        out += '<text x="' + f1(X(cx)) + '" y="' + f1(Z(g.mount) + 22) + '" font-size="10" fill="' + MUTED + '" text-anchor="middle">PROJECTOR \u00B7 ' + f1(g.mount) + ' ft back</text>';
+      }
+      out += '<text x="' + f1(X(cx) + 20) + '" y="' + f1((wz1 + wz2) / 2 + 3) + '" font-size="9.5" fill="' + MUTED + '">mount window' + (g.bandFromPick ? ' \u00B7 top pick' : '') + '</text>';
     }
 
     /* Seating layer */
@@ -446,12 +451,13 @@
     out += '<text x="' + backX + '" y="' + (floorY + 24) + '" font-size="10" fill="' + MUTED + '">BACK WALL</text>';
 
     var lensY = null, pjX = null;
-    if (S.layers.projector && S.entry && g.tWin) {
+    if (S.layers.projector && g.tWin) {
       /* Mount window band just under the ceiling */
       var bx1 = X(Math.min(g.tWin.hi, g.roomL)), bx2 = X(g.tWin.lo);
       out += '<rect x="' + f1(bx1) + '" y="' + f1(ceilY + 5) + '" width="' + f1(Math.max(3, bx2 - bx1)) + '" height="11" fill="' + BEAM_FILL + '" stroke="' + BEAM_STROKE + '" stroke-width="1"/>';
-      out += '<text x="' + f1((bx1 + bx2) / 2) + '" y="' + f1(ceilY + 30) + '" font-size="9.5" fill="' + MUTED + '" text-anchor="middle">mount window ' + f1(g.tWin.lo) + '\u2013' + f1(g.tWin.hi) + ' ft</text>';
+      out += '<text x="' + f1((bx1 + bx2) / 2) + '" y="' + f1(ceilY + 30) + '" font-size="9.5" fill="' + MUTED + '" text-anchor="middle">mount window ' + f1(g.tWin.lo) + '\u2013' + f1(g.tWin.hi) + ' ft' + (g.bandFromPick ? ' \u00B7 top pick' : '') + '</text>';
 
+      if (S.entry) {
       pjX = X(g.mount);
       lensY = S.mountStyle === 'ceiling' ? ceilY + (8 / 12) * scY : floorY - (48 / 12) * scY;
       out += '<polygon points="' + f1(pjX + 17) + ',' + f1(lensY) + ' ' + (wallX - 4) + ',' + f1(scrTop) + ' ' + (wallX - 4) + ',' + f1(scrBot) + '" fill="' + BEAM_FILL + '" stroke="' + BEAM_STROKE + '" stroke-width="1"/>';
@@ -464,6 +470,7 @@
       out += '<rect x="' + f1(pjX - 17) + '" y="' + f1(lensY - 9) + '" width="34" height="18" rx="3" fill="' + NAVY + '" stroke="' + (inWin ? NAVY : RED) + '" stroke-width="' + (inWin ? 1 : 2.5) + '"/>';
       out += '<circle cx="' + f1(pjX + 17) + '" cy="' + f1(lensY) + '" r="4" fill="#ffffff" stroke="' + NAVY + '" stroke-width="1.5"/>';
       out += '<text x="' + f1(pjX) + '" y="' + (floorY + 24) + '" font-size="10" fill="' + MUTED + '" text-anchor="middle">PROJECTOR \u00B7 ' + f1(g.mount) + ' ft back</text>';
+      }
     }
 
     /* Seating in profile + sightline */
@@ -714,6 +721,7 @@
     drawSide(g);
     renderReadouts(g, spk);
     renderSpec(g, spk, refl);
+    renderPanels(g, spk);
 
     if (window.BPRoom) {
       var patch = { diag: g.diag, seatFt: g.seat, gain: g.gain };
@@ -736,6 +744,46 @@
     selectedLine.textContent = txt;
     selectedLine.hidden = false;
     $('rp-lumens-wrap').hidden = !!e.lm;
+  }
+
+  /* Panasonic-style panels: a spec table for the projector in play
+     (yours, or the top pick) and a labeled plan summary. Both live
+     inside the views section, so the guided plan step shows them too. */
+  function specRow(k, v) { return '<tr><th>' + k + '</th><td>' + v + '</td></tr>'; }
+  function pctSigned(v) { return (v > 0 ? '+' : '') + Math.round(v) + '%'; }
+  function renderPanels(g, spk) {
+    var panel = $('rp-specpanel');
+    if (panel) {
+      var e = S.entry || S.bandEntry;
+      if (!e) { panel.hidden = true; panel.innerHTML = ''; }
+      else {
+        var trE = throwRange(e);
+        var rows = specRow('Model', esc(displayName(e)));
+        if (trE) rows += specRow('Throw ratio', ratioLabel(trE) + (trE.lenses ? ' \u00B7 ' + trE.count + ' interchangeable lenses' : ''));
+        if (e.l && e.l.length) rows += specRow('Lenses', e.l.map(function (L) { return esc(L[0]) + ' ' + L[1] + '\u2013' + L[2]; }).join('; '));
+        rows += specRow('Brightness', e.lm ? e.lm.toLocaleString('en-US') + ' lumens (published)' : 'Not published');
+        if (e.sv) rows += specRow('Lens shift, vertical', pctSigned(e.sv[0]) + ' to ' + pctSigned(e.sv[1]) + ' of image height');
+        if (e.sh) rows += specRow('Lens shift, horizontal', pctSigned(e.sh[0]) + ' to ' + pctSigned(e.sh[1]) + ' of image width');
+        if (g.tWin) rows += specRow('Throw window, this screen', fmtFt(g.tWin.lo) + ' \u2013 ' + fmtFt(g.tWin.hi) + ' from the screen');
+        if (e.lm) rows += specRow('Brightness at screen', Math.round(e.lm * g.gain / g.area) + ' fL at gain ' + f1(g.gain));
+        panel.innerHTML = '<div class="rp-panel-h">' + (S.entry ? 'Your projector' : 'Top pick for this room') + '<span class="rp-panel-sub">' + (S.entry ? 'from the database' : 'from the database') + '</span></div><table class="rp-spec-table">' + rows + '</table>';
+        panel.hidden = false;
+      }
+    }
+    var tbl = $('rp-result-table');
+    if (tbl) {
+      var pe = S.entry || S.bandEntry;
+      var r2 = specRow('Room', fmtFt(g.roomL) + ' long \u00D7 ' + fmtFt(g.roomW) + ' wide \u00B7 ' + fmtFt(g.ceil) + ' ceiling');
+      r2 += specRow('Screen', Math.round(g.diag) + '\u2033 \u00B7 ' + f1(g.wIn) + ' \u00D7 ' + f1(g.hIn) + ' in \u00B7 gain ' + f1(g.gain));
+      r2 += specRow('Projector', pe ? esc(displayName(pe)) + (S.entry ? '' : ' (top pick)') : 'Not chosen yet');
+      r2 += specRow('Mount distance', fmtFt(g.mount) + ' from the screen');
+      r2 += specRow('Throw window', g.tWin ? fmtFt(g.tWin.lo) + ' \u2013 ' + fmtFt(g.tWin.hi) : 'Choose a projector to see its window');
+      if (g.fl) r2 += specRow('Brightness at screen', Math.round(g.fl) + ' fL');
+      r2 += specRow('Front row', fmtFt(g.seat) + ' from the screen');
+      if (S.rows === 2) r2 += specRow('Second row', fmtFt(g.dist2) + ' \u00B7 ' + Math.round(g.riser) + ' in riser');
+      if (spk && spk.length) r2 += specRow('Speakers', spk.length + ' placed \u00B7 ' + esc(S.layout || ''));
+      tbl.innerHTML = '<div class="rp-panel-h">Plan summary</div><table class="rp-spec-table">' + r2 + '</table>';
+    }
   }
 
   function chooseModel(entry, setMount) {
@@ -803,6 +851,7 @@
       pickList = $('rp-pick-list'), pickNote = $('rp-pick-note');
   function renderPickList() {
     var fits = fittingModels(geom());
+    S.bandEntry = fits.length ? fits[0].e : null;
     pickList.innerHTML = '';
     if (!fits.length) {
       pickNote.textContent = 'No model in the database fits this room and screen. A smaller screen widens the choice.';

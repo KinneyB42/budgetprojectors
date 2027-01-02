@@ -60,6 +60,13 @@
     quad([0, 0, 0], [0, 0, L], [0, C, L], [0, C, 0], wallFill, LT.edge);
     quad([W, 0, 0], [W, 0, L], [W, C, L], [W, C, 0], wallFill, LT.edge);
 
+    /* Throw window band on the floor: everywhere the projector in
+       play (yours, or the top pick) can sit and still fill the screen. */
+    if (g.tWin) {
+      var bz1 = Math.max(0, g.tWin.lo), bz2 = Math.min(L, g.tWin.hi);
+      if (bz2 > bz1) quad([0, 0.01, bz1], [W, 0.01, bz1], [W, 0.01, bz2], [0, 0.01, bz2], 'rgba(184,134,11,0.20)', 'rgba(184,134,11,0.55)');
+    }
+
     /* Screen on the front wall, with a glow halo when the room is dark. */
     var sx = W / 2, sw = g.wFt, sh = g.hIn / 12, sb = g.screenBottom;
     if (LT.glow > 0) {

@@ -140,6 +140,14 @@
       #roomplanner input[type="range"] { accent-color: var(--navy); }
       #roomplanner .btn { border-radius: 99px; }
       #all-tools .calc__chip { border-radius: 99px; }
+      #rp-specpanel, #rp-result-table { background: var(--white); border: 1px solid #dde1e7; border-radius: 16px; box-shadow: 0 1px 2px rgba(12,34,68,0.05), 0 12px 32px rgba(12,34,68,0.05); padding: 16px 20px 10px; margin-top: 24px; }
+      .rp-panel-h { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--navy); border-bottom: 1px solid #eceef1; padding-bottom: 10px; margin-bottom: 6px; }
+      .rp-panel-h::before { content: ""; width: 22px; height: 3px; background: var(--amber); border-radius: 2px; flex: none; }
+      .rp-panel-h .rp-panel-sub { margin-left: auto; font-size: 12.5px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--muted); }
+      table.rp-spec-table { width: 100%; border-collapse: collapse; }
+      table.rp-spec-table th { text-align: left; color: var(--muted); font-weight: 600; font-size: 12.5px; letter-spacing: 0.06em; text-transform: uppercase; padding: 8px 14px 8px 0; width: 32%; vertical-align: top; }
+      table.rp-spec-table td { padding: 8px 0; font-weight: 600; color: var(--navy); font-size: 15px; }
+      table.rp-spec-table tr + tr th, table.rp-spec-table tr + tr td { border-top: 1px solid #eef0f2; }
       @media (max-width: 560px) { #rp-tool { padding: 16px; border-radius: 18px; } }
     </style>
 
@@ -651,6 +659,7 @@
             <p class="calc__hint">Turn layers off to declutter the drawing. On the acoustics layer, gold diamonds are the first reflection points, where absorber panels go first; the corners are where bass traps do the most good.</p>
           </div>
         </details>
+        <div id="rp-specpanel" hidden></div>
         <div class="rp-views">
           <figure class="rp-fig">
             <figcaption class="rp-cap">Top view (room from above)</figcaption>
@@ -687,6 +696,7 @@
             <p class="calc__hint">Drag to look around the room. Scroll or pinch to zoom. The blue pyramid is the projector&rsquo;s beam: if it lands on the screen, the picture fits.</p>
           </figure>
         </div>
+        <div id="rp-result-table"></div>
         <p class="calc__hint">Drawn to scale from the numbers above. Speaker labels: L, C, R across the front, SUB for the subwoofer, SL and SR for side surrounds, RL and RR for rear surrounds, H for ceiling height channels.</p>
         <p class="calc__hint" id="rp-wire-note"></p>
       </div>
@@ -1009,9 +1019,9 @@
 <script src="js/a11y.js?v=20261022c"></script>
 <script src="js/room-state.js?v=20261209a"></script>
 <script src="js/tool-export.js?v=20261209a"></script>
-<script src="js/room-planner.js?v=20270101a"></script>
-<script src="js/room-planner-guided.js?v=20270102b"></script>
-<script src="js/room-planner-3d.js?v=20270102b"></script>
+<script src="js/room-planner.js?v=20270102c"></script>
+<script src="js/room-planner-guided.js?v=20270102c"></script>
+<script src="js/room-planner-3d.js?v=20270102c"></script>
 <script src="js/conversions.js?v=20261005a"></script>
 <script src="js/compare-sizes.js?v=20261005a"></script>
 <script src="js/adl-analyzer.js?v=20261209a"></script>

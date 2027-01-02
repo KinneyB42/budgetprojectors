@@ -221,6 +221,8 @@
      drops the user back on the name path with the model filled in. */
   function renderPickList() {
     var fits = fittingModels(BP.geom());
+    BP.S.bandEntry = fits.length ? fits[0].e : null;
+    if (BP.S.bandEntry) BP.render();
     var list = $('rp-g-pick-list');
     list.innerHTML = '';
     if (!fits.length) {
