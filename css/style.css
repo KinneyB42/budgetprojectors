@@ -114,6 +114,15 @@ a { color: var(--navy); }
    at a capped height on every screen size. */
 .hero--poster { padding: 20px 16px 4px; text-align: center; }
 .hero--poster img { width: auto; max-width: 100%; height: auto; max-height: 540px; border-radius: 12px; }
+/* ---------- Hero fix 2027-01-02: heroes show the whole image ----------
+   The fixed-height cover strips kept slicing the tops and bottoms off
+   hero photos on desktop (Brandon's photos, Jan 2). Every hero is now a
+   centered, framed photo at its natural ratio. Nothing is cropped. */
+.hero { max-width: 1080px; margin: 0 auto; padding: 20px 16px 0; }
+.hero img { width: 100%; height: auto; border-radius: 12px; }
+.hero::after { display: none; }
+.hero--slim { max-width: 880px; margin: 0 auto; padding: 20px 16px 0; }
+.hero--slim img { width: 100%; height: auto; border-radius: 12px; }
 
 /* ---------- Sections ---------- */
 .section { padding: 84px 0; }
