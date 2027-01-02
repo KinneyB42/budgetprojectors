@@ -232,20 +232,32 @@
     var env = ENVS[S.env] || ENVS.dedicated;
     var target = env.flTarget;
     var ideal = clamp(g.roomL * 0.68, 4, Math.max(4, g.roomL - 1.5));
-    var out = [];
-    THROW.forEach(function (e) {
-      var tr = throwRange(e);
-      if (!tr || !e.lm) return;
-      var lo = tr.tmin * g.wFt, hi = tr.tmax * g.wFt;
-      if (lo > g.roomL - 1 || hi < 4) return;
-      var mountAt = clamp(ideal, lo, hi);
-      var fl = e.lm * g.gain / g.area;
-      out.push({ e: e, tr: tr, lo: lo, hi: hi, off: Math.abs(mountAt - ideal), bright: fl >= target, fl: fl });
-    });
+    /* Brightness sweet spot: enough headroom over the room's target
+       without rewarding sheer overkill, which is how commercial install
+       units (100,000+ lumens) used to top home-room pick lists. */
+    var sweet = target * 1.6;
+    function collect(cap) {
+      var out = [];
+      THROW.forEach(function (e) {
+        var tr = throwRange(e);
+        if (!tr || !e.lm) return;
+        if (cap && e.lm > cap) return;
+        var lo = tr.tmin * g.wFt, hi = tr.tmax * g.wFt;
+        if (lo > g.roomL - 1 || hi < 4) return;
+        var mountAt = clamp(ideal, lo, hi);
+        var fl = e.lm * g.gain / g.area;
+        out.push({ e: e, tr: tr, lo: lo, hi: hi, off: Math.abs(mountAt - ideal), bright: fl >= target, fl: fl, over: Math.abs(fl - sweet) });
+      });
+      return out;
+    }
+    /* Home and sim rooms are served first by models up to 12,000 lumens;
+       the full database is only consulted when nothing in that range fits. */
+    var out = collect(12000);
+    if (!out.length) out = collect(0);
     out.sort(function (a, b) {
       if (a.bright !== b.bright) return a.bright ? -1 : 1;
       if (a.off !== b.off) return a.off - b.off;
-      return b.fl - a.fl;
+      return a.over - b.over;
     });
     return out.slice(0, 3);
   }
