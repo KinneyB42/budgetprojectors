@@ -588,6 +588,14 @@
     refreshPjBranch();
     showStep(1);
   });
+  $('rp-path-golf').addEventListener('click', function () {
+    BP.setEnv('golf');
+    G.pjHave = 'no';
+    G.pjMode = 'pick';
+    refreshPjBranch();
+    syncGuided();
+    showStep(1);
+  });
   $('rp-path-demo').addEventListener('click', function () {
     BP.setEnv('living');
     applyRoomPreset('medium');
