@@ -2122,7 +2122,7 @@
     pinned.sort(function (a, b) { return pinIndex(a.x) - pinIndex(b.x); });
     rows = pinned.concat(rest).slice(0, 10);
     if (!rows.length) {
-      fitlistResults.innerHTML = '<p class="calc__hint">No models in the database cover a ' + Math.round(target) + '&Prime; screen within ' + dispDist(L) + ' of throw.</p>';
+      fitlistResults.innerHTML = '<p class="calc__hint">No models cover a ' + Math.round(target) + '&Prime; screen within ' + dispDist(L) + ' of throw.</p>';
       return;
     }
     fitListHasLinks = true;

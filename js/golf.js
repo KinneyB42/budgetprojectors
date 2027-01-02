@@ -270,7 +270,7 @@
     }
     try {
       if (!THROW.length) {
-        emptyNote('Loading projector database (' + THROW.length + ' models) - results will appear automatically.');
+        emptyNote('Loading projector data - results will appear automatically.');
       if (!suggestTimer) {
         suggestTimer = true;
         var s = document.createElement('script');
@@ -283,7 +283,7 @@
         };
         s.onerror = function () {
           suggestTimer = false;
-          emptyNote('Could not load the projector database - check your connection and refresh.');
+          emptyNote('Could not load the projector data - check your connection and refresh.');
         };
         document.head.appendChild(s);
       }

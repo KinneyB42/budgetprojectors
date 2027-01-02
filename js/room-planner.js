@@ -511,7 +511,7 @@
     if (!S.entry) {
       pj.innerHTML = 'Pick a projector to see throw and brightness for your screen.';
     } else if (!g.tr) {
-      pj.innerHTML = 'No throw ratio is published for this model in the database, so there is no throw window to check against.';
+      pj.innerHTML = 'No throw ratio is published for this model, so there is no throw window to check against.';
     } else {
       var name = displayName(S.entry);
       lines.push('<li><strong>' + esc(name) + '</strong> \u00B7 throw ' + ratioLabel(g.tr) +
@@ -643,7 +643,7 @@
         lines.push('Fit check: this model can\u2019t fill the screen in this room \u2014 it needs at least ' + fmtFt(g.tWin.lo) + ' of throw and the room is ' + fmtFt(g.roomL) + ' deep.');
       }
     } else if (S.entry) {
-      lines.push('Projector: ' + displayName(S.entry) + ' (no published throw ratio in the database).');
+      lines.push('Projector: ' + displayName(S.entry) + ' (no published throw ratio).');
     } else {
       lines.push('Projector: not selected yet.');
     }
@@ -732,7 +732,6 @@
 
   /* ---------- Model picker (mirrors js/placement.js) ---------- */
   var modelInput = $('rp-model'), suggest = $('rp-suggest'), selectedLine = $('rp-selected');
-  $('rp-model-count').textContent = THROW.length.toLocaleString('en-US');
 
   function refreshSelectedLine() {
     if (!S.entry) { selectedLine.hidden = true; $('rp-lumens-wrap').hidden = true; return; }
@@ -766,7 +765,7 @@
         if (e.sh) rows += specRow('Lens shift, horizontal', pctSigned(e.sh[0]) + ' to ' + pctSigned(e.sh[1]) + ' of image width');
         if (g.tWin) rows += specRow('Throw window, this screen', fmtFt(g.tWin.lo) + ' \u2013 ' + fmtFt(g.tWin.hi) + ' from the screen');
         if (e.lm) rows += specRow('Brightness at screen', Math.round(e.lm * g.gain / g.area) + ' fL at gain ' + f1(g.gain));
-        panel.innerHTML = '<div class="rp-panel-h">' + (S.entry ? 'Your projector' : 'Top pick for this room') + '<span class="rp-panel-sub">' + (S.entry ? 'from the database' : 'from the database') + '</span></div><table class="rp-spec-table">' + rows + '</table>';
+        panel.innerHTML = '<div class="rp-panel-h">' + (S.entry ? 'Your projector' : 'Top pick for this room') + '<span class="rp-panel-sub">' + 'Published figures' + '</span></div><table class="rp-spec-table">' + rows + '</table>';
         panel.hidden = false;
       }
     }
@@ -854,7 +853,7 @@
     S.bandEntry = fits.length ? fits[0].e : null;
     pickList.innerHTML = '';
     if (!fits.length) {
-      pickNote.textContent = 'No model in the database fits this room and screen. A smaller screen widens the choice.';
+      pickNote.textContent = 'No model fits this room and screen. A smaller screen widens the choice.';
       return;
     }
     pickNote.textContent = 'From the database, by throw window and brightness for your room and screen. Tap one to use it:';

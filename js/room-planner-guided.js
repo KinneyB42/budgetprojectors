@@ -226,7 +226,7 @@
     var list = $('rp-g-pick-list');
     list.innerHTML = '';
     if (!fits.length) {
-      $('rp-g-pick-note').textContent = 'No model in the database fits this room and screen. A smaller screen widens the choice \u2014 or type the name of a model you have in mind.';
+      $('rp-g-pick-note').textContent = 'No model fits this room and screen. A smaller screen widens the choice \u2014 or type the name of a model you have in mind.';
       return;
     }
     $('rp-g-pick-note').textContent = '';

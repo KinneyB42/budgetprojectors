@@ -92,7 +92,7 @@
     });
 
     if (!rows.length) {
-      resultsEl.innerHTML = '<p class="calc__hint">No models in the database can throw a ' +
+      resultsEl.innerHTML = '<p class="calc__hint">No models can throw a ' +
         Math.round(diag) + '&Prime; (' + esc(aspect) + ') picture from ' + fmtFt(distFt) +
         (brand !== 'all' ? ' from ' + esc(brand) : '') +
         '. Try a different distance, a smaller screen, or clear the brand filter.</p>';

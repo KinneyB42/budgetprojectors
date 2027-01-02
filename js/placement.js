@@ -495,7 +495,7 @@
 
     if (!state.entry) {
       resultEl.innerHTML = '<strong>Pick your projector to see where the image lands.</strong>' +
-        '<span>Search the database above, then set the placement. The verdict updates as you drag.</span>';
+        '<span>Search for your model above, then set the placement. The verdict updates as you drag.</span>';
       detailsEl.innerHTML = '';
       syncTune(0, 0, null);
       tuneReadout.textContent = '';
