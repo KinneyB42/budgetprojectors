@@ -83,6 +83,22 @@
       #roomplanner .rp-g-h { font-family: var(--serif); font-size: 20px; color: var(--navy); margin: 26px 0 10px; }
       #roomplanner .rp-more { margin-top: 18px; border: 1px solid var(--line); background: var(--white); padding: 2px 16px 12px; }
       #roomplanner .rp-more summary { cursor: pointer; font-weight: 700; color: var(--navy); padding: 12px 0; font-size: 15px; }
+      #rp-tool { background: #eef0f3; border-radius: 22px; padding: 22px; }
+      #rp-guided .rp-g-step:not(.rp-g-start-step) { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 4px 22px 22px; box-shadow: 0 1px 3px rgba(12,34,68,0.05); }
+      #rp-guided .rp-card { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 22px; box-shadow: 0 1px 3px rgba(12,34,68,0.05); }
+      #rp-guided .rp-card + .rp-card { margin-top: 16px; }
+      .rp-start-eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+      .rp-start-h { font-family: var(--serif); font-size: 27px; line-height: 1.2; color: var(--navy); margin: 0 0 6px; }
+      .rp-path { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; background: #f4f5f7; border: 1px solid #e3e6ea; border-radius: 14px; padding: 16px 18px; margin-top: 12px; cursor: pointer; font: inherit; }
+      .rp-path:hover { border-color: var(--navy); }
+      .rp-path-ic { color: var(--navy); display: inline-flex; flex: none; }
+      .rp-path-tx strong { display: block; font-size: 17px; color: var(--navy); }
+      .rp-path-tx small { display: block; font-size: 14px; color: var(--muted); margin-top: 2px; }
+      .rp-path-ch { margin-left: auto; font-size: 24px; line-height: 1; color: #8a94a3; flex: none; }
+      .rp-demo { background: none; border: 0; padding: 0; margin-top: 18px; font: inherit; font-weight: 700; color: var(--navy); text-decoration: underline; cursor: pointer; }
+      .rp-consult-tx { font-size: 16.5px; line-height: 1.5; color: var(--navy); margin: 0 0 16px; }
+      .rp-consult-btn { display: block; text-align: center; background: var(--navy); color: #fff; font-weight: 700; font-size: 16.5px; border-radius: 99px; padding: 14px 26px; text-decoration: none; }
+      #rp-guided .rp-g-nav .btn { border-radius: 99px; }
       #rp-spec { display: none; }
       @media print {
         body > header, body > footer, main > section:not(#rp-spec-wrap) { display: none !important; }
@@ -107,8 +123,31 @@
       </div>
 
       <div id="rp-guided">
-        <p class="rp-g-progress" id="rp-g-progress">Step 1 of 7</p>
-        <div class="rp-g-bar"><i id="rp-g-bar-fill"></i></div>
+        <p class="rp-g-progress" id="rp-g-progress">Start here</p>
+        <div class="rp-g-bar" id="rp-g-bar"><i id="rp-g-bar-fill"></i></div>
+
+        <section class="rp-g-step rp-g-start-step" data-step="0">
+          <div class="rp-card">
+            <p class="rp-start-eyebrow">&#10022; Start here</p>
+            <h3 class="rp-start-h">Where are you starting from?</h3>
+            <button type="button" class="rp-path" id="rp-path-looking">
+              <span class="rp-path-ic"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg></span>
+              <span class="rp-path-tx"><strong>I&rsquo;m looking for a projector</strong><small>Plan your room and find one that fits it.</small></span>
+              <span class="rp-path-ch">&rsaquo;</span>
+            </button>
+            <button type="button" class="rp-path" id="rp-path-have">
+              <span class="rp-path-ic"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 6.5a8 8 0 1 0 11.4 0"/></svg></span>
+              <span class="rp-path-tx"><strong>I already have a projector</strong><small>Check it fits your room and plan around it.</small></span>
+              <span class="rp-path-ch">&rsaquo;</span>
+            </button>
+            <button type="button" class="rp-demo" id="rp-path-demo">Just looking around? Try the demo.</button>
+          </div>
+          <div class="rp-card rp-consult">
+            <p class="rp-start-eyebrow">Need a hand choosing?</p>
+            <p class="rp-consult-tx">Not sure which projector fits your room? Book a one-on-one consult with Brandon.</p>
+            <a class="rp-consult-btn" href="book-a-consultation.html">Book a consult</a>
+          </div>
+        </section>
 
         <section class="rp-g-step" data-step="1">
           <div class="rp-g-q">
@@ -635,6 +674,6 @@
 <script src="js/room-state.js?v=20261209a"></script>
 <script src="js/tool-export.js?v=20261209a"></script>
 <script src="js/room-planner.js?v=20270101a"></script>
-<script src="js/room-planner-guided.js?v=20270101a"></script>
+<script src="js/room-planner-guided.js?v=20270102a"></script>
 </body>
 </html>

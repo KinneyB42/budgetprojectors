@@ -129,7 +129,7 @@
     BP.setInventory(owned);
     /* Until the user has moved past this step, the inventory pre-answers
        the screen and projector branch questions. */
-    if (G.furthest <= 1) {
+    if (G.furthest <= 2) {
       G.screenHave = owned.indexOf('screen') !== -1 ? 'yes' : 'no';
       G.pjHave = owned.indexOf('projector') !== -1 ? 'yes' : 'no';
       refreshScreenBranch();
@@ -536,24 +536,27 @@
 
   /* ---------- Stepper + mode switch ---------- */
   var steps = Array.prototype.slice.call(tool.querySelectorAll('.rp-g-step'));
-  var QSTEPS = steps.length - 1; /* last step is the plan */
+  var QSTEPS = steps.length - 2; /* first step is the start card, last is the plan */
 
   function showStep(i) {
     G.step = clamp(i, 0, steps.length - 1);
     G.furthest = Math.max(G.furthest, G.step);
     steps.forEach(function (s, j) { s.hidden = j !== G.step; });
     var isPlan = G.step === steps.length - 1;
+    var isStart = G.step === 0;
     placeViews(isPlan);
-    $('rp-g-progress').textContent = isPlan ? 'Your plan' : 'Step ' + (G.step + 1) + ' of ' + QSTEPS;
+    $('rp-g-progress').hidden = isStart;
+    $('rp-g-bar').hidden = isStart;
+    $('rp-g-progress').textContent = isPlan ? 'Your plan' : 'Step ' + G.step + ' of ' + QSTEPS;
     $('rp-g-bar-fill').style.width = (isPlan ? 100 : (G.step / QSTEPS) * 100) + '%';
     $('rp-g-back').style.visibility = G.step === 0 ? 'hidden' : 'visible';
-    $('rp-g-next').hidden = isPlan;
-    $('rp-g-next').textContent = G.step === QSTEPS - 1 ? 'See your plan' : 'Next';
+    $('rp-g-next').hidden = isPlan || isStart;
+    $('rp-g-next').textContent = G.step === QSTEPS ? 'See your plan' : 'Next';
     syncGuided();
     if (isPlan) renderPlan();
   }
   $('rp-g-next').addEventListener('click', function () {
-    if (G.step === 2) { /* leaving the screen step: apply the biggest-fit choice */
+    if (G.step === 3) { /* leaving the screen step: apply the biggest-fit choice */
       G.screenAnswered = true;
       if (G.screenHave !== 'yes') refreshBigNote(true);
     }
@@ -573,6 +576,32 @@
     $('rp-mode-manual').classList.toggle('chosen', !guided);
     if (guided) showStep(G.step);
   }
+  /* ---------- Start card: the two paths, like the app ---------- */
+  $('rp-path-looking').addEventListener('click', function () {
+    G.pjHave = 'no';
+    G.pjMode = 'pick';
+    refreshPjBranch();
+    showStep(1);
+  });
+  $('rp-path-have').addEventListener('click', function () {
+    G.pjHave = 'yes';
+    refreshPjBranch();
+    showStep(1);
+  });
+  $('rp-path-demo').addEventListener('click', function () {
+    BP.setEnv('living');
+    applyRoomPreset('medium');
+    G.screenHave = 'no';
+    G.screenAnswered = true;
+    refreshScreenBranch();
+    refreshBigNote(true);
+    G.pjHave = 'no';
+    G.pjMode = 'pick';
+    refreshPjBranch();
+    syncGuided();
+    showStep(steps.length - 1);
+  });
+
   $('rp-mode-guided').addEventListener('click', function () { setMode(true); });
   $('rp-mode-manual').addEventListener('click', function () { setMode(false); });
   $('rp-g-tomanual').addEventListener('click', function () { setMode(false); });
