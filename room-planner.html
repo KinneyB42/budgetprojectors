@@ -630,6 +630,27 @@
           </figure>
           <figure class="rp-fig" style="grid-column: 1 / -1;">
             <figcaption class="rp-cap">3D view <button type="button" class="calc__chip" id="rp-3d-reset" style="margin-left: 8px;">Reset view</button></figcaption>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 2px 0 10px;">
+              <span style="display: inline-flex; align-items: center; gap: 7px;"><span class="calc__q">Lighting</span>
+                <span class="calc__chips" id="rp3d-light">
+                  <button type="button" class="calc__chip chosen" data-v="on">Lights on</button>
+                  <button type="button" class="calc__chip" data-v="dim">Dim</button>
+                  <button type="button" class="calc__chip" data-v="dark">Movie dark</button>
+                </span></span>
+              <span style="display: inline-flex; align-items: center; gap: 7px;"><span class="calc__q">Walls</span>
+                <span class="calc__chips" id="rp3d-wall">
+                  <button type="button" class="calc__chip chosen" data-v="navy">Navy</button>
+                  <button type="button" class="calc__chip" data-v="charcoal">Charcoal</button>
+                  <button type="button" class="calc__chip" data-v="warm">Warm gray</button>
+                  <button type="button" class="calc__chip" data-v="burgundy">Burgundy</button>
+                </span></span>
+              <span style="display: inline-flex; align-items: center; gap: 7px;"><span class="calc__q">Floor</span>
+                <span class="calc__chips" id="rp3d-floor">
+                  <button type="button" class="calc__chip chosen" data-v="carpet">Dark carpet</button>
+                  <button type="button" class="calc__chip" data-v="wood">Wood</button>
+                  <button type="button" class="calc__chip" data-v="gray">Gray</button>
+                </span></span>
+            </div>
             <canvas id="rp-3d" width="640" height="460" style="width: 100%; height: auto; display: block; border: 1px solid var(--line); background: var(--white); border-radius: 6px; touch-action: none; cursor: grab;" role="img" aria-label="3D view of the room: screen, projector and its beam, seating and speakers. Drag to look around."></canvas>
             <p class="calc__hint">Drag to look around the room. Scroll or pinch to zoom. The blue pyramid is the projector&rsquo;s beam: if it lands on the screen, the picture fits.</p>
           </figure>
@@ -958,7 +979,7 @@
 <script src="js/tool-export.js?v=20261209a"></script>
 <script src="js/room-planner.js?v=20270101a"></script>
 <script src="js/room-planner-guided.js?v=20270102b"></script>
-<script src="js/room-planner-3d.js?v=20270102a"></script>
+<script src="js/room-planner-3d.js?v=20270102b"></script>
 <script src="js/conversions.js?v=20261005a"></script>
 <script src="js/compare-sizes.js?v=20261005a"></script>
 <script src="js/adl-analyzer.js?v=20261209a"></script>
